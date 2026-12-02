@@ -1,0 +1,454 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --hijau: #285C3A;
+    --hijau-gelap: #19452B;
+    --hijau-muda: #E5EDDF;
+    --krem: #F5EEDC;
+    --krem-terang: #FFFCF4;
+    --cokelat: #8B6245;
+    --cokelat-muda: #B58A65;
+    --teks: #26392C;
+    --teks-lembut: #788477;
+    --putih: #FFFFFF;
+    --bayangan: 0 12px 35px rgba(49, 67, 43, .09);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--krem);
+    color: var(--teks);
+    font-family: 'DM Sans', sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+.agro-navbar {
+    min-height: 76px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--hijau);
+    color: var(--putih);
+}
+
+.agro-logo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+.agro-logo span {
+    color: #E8D5A9;
+}
+
+.agro-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.agro-nav-links a {
+    color: rgba(255,255,255,.82);
+    font-size: 14px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.agro-nav-links a:hover,
+.agro-nav-links a.active {
+    color: #F2D9A5;
+}
+
+.agro-user {
+    padding: 10px 16px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 30px;
+    font-size: 13px;
+}
+
+.materi-container {
+    width: min(1160px, 88%);
+    margin: auto;
+}
+
+.materi-hero {
+    position: relative;
+    overflow: hidden;
+    margin-top: 38px;
+    padding: 54px 55px;
+    min-height: 310px;
+    display: flex;
+    align-items: center;
+    border-radius: 28px;
+    background: linear-gradient(115deg, #19452B 0%, #285C3A 65%, #52784D 100%);
+    color: white;
+    box-shadow: var(--bayangan);
+}
+
+.materi-hero::before {
+    content: "";
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    right: -75px;
+    top: -120px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 50%;
+}
+
+.materi-hero::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    right: 40px;
+    bottom: -155px;
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 50%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.13);
+    color: #F2D9A5;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.materi-hero h1 {
+    margin: 20px 0 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+.materi-hero p {
+    max-width: 560px;
+    margin: 0;
+    color: rgba(255,255,255,.78);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+    padding: 13px 21px;
+    border-radius: 12px;
+    background: #F2D9A5;
+    color: var(--hijau-gelap);
+    font-size: 14px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.hero-button:hover {
+    transform: translateY(-3px);
+    background: white;
+}
+
+.section-heading {
+    margin: 48px 0 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+}
+
+.section-heading h2 {
+    margin: 0 0 7px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 25px;
+    letter-spacing: -.7px;
+}
+
+.section-heading p {
+    margin: 0;
+    color: var(--teks-lembut);
+    font-size: 14px;
+}
+
+.jumlah-materi {
+    color: var(--cokelat);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.materi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    padding-bottom: 60px;
+}
+
+.materi-card {
+    overflow: hidden;
+    border: 1px solid rgba(139,98,69,.12);
+    border-radius: 21px;
+    background: var(--krem-terang);
+    box-shadow: 0 5px 20px rgba(49,67,43,.04);
+    transition: .25s ease;
+}
+
+.materi-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--bayangan);
+}
+
+.materi-card-top {
+    min-height: 145px;
+    padding: 24px;
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    background: var(--hijau-muda);
+}
+
+.materi-number {
+    color: var(--hijau);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 39px;
+    font-weight: 800;
+    opacity: .85;
+}
+
+.materi-icon {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    background: var(--krem-terang);
+    color: var(--cokelat);
+    font-size: 25px;
+}
+
+.materi-card-body {
+    padding: 23px;
+}
+
+.materi-card-body h3 {
+    min-height: 52px;
+    margin: 0 0 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.materi-card-body p {
+    min-height: 65px;
+    margin: 0;
+    color: var(--teks-lembut);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.materi-card-footer {
+    margin-top: 20px;
+    padding-top: 17px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #EDE6D8;
+}
+
+.materi-count {
+    color: var(--cokelat);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.materi-link {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--hijau);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.materi-link:hover {
+    background: var(--hijau-gelap);
+}
+
+.materi-footer {
+    padding: 27px 7%;
+    background: var(--hijau-gelap);
+    color: rgba(255,255,255,.75);
+    text-align: center;
+    font-size: 13px;
+}
+
+.detail-hero {
+    margin-top: 35px;
+    padding: 32px;
+    border-radius: 22px;
+    background: var(--hijau);
+    color: white;
+}
+
+.detail-hero a {
+    color: #F2D9A5;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.detail-hero h1 {
+    margin: 18px 0 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(26px, 4vw, 36px);
+}
+
+.detail-hero p {
+    color: rgba(255,255,255,.8);
+    line-height: 1.8;
+}
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 25px;
+    margin: 28px 0 60px;
+    align-items: start;
+}
+
+.detail-content,
+.detail-sidebar {
+    padding: 28px;
+    border: 1px solid rgba(139,98,69,.12);
+    border-radius: 20px;
+    background: var(--krem-terang);
+    box-shadow: 0 5px 20px rgba(49,67,43,.04);
+}
+
+.detail-content h2 {
+    color: var(--hijau);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 23px;
+}
+
+.detail-content h3 {
+    margin-top: 28px;
+    color: var(--cokelat);
+    font-size: 18px;
+}
+
+.detail-content p {
+    color: #536052;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.detail-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px;
+}
+
+.detail-content iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 15px;
+}
+
+.detail-sidebar h3 {
+    margin-top: 0;
+    color: var(--hijau);
+}
+
+.tujuan-box {
+    padding: 16px;
+    border-radius: 13px;
+    background: var(--hijau-muda);
+    color: var(--teks);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.sidebar-note {
+    margin-top: 15px;
+    color: var(--teks-lembut);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+@media (max-width: 850px) {
+    .materi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .detail-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .agro-navbar {
+        padding: 18px 6%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .agro-nav-links {
+        width: 100%;
+        gap: 18px;
+        overflow-x: auto;
+    }
+
+    .agro-user {
+        display: none;
+    }
+
+    .materi-container {
+        width: 90%;
+    }
+
+    .materi-hero {
+        min-height: 280px;
+        padding: 30px 25px;
+        border-radius: 20px;
+    }
+
+    .materi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .detail-content,
+    .detail-sidebar {
+        padding: 21px;
+    }
+}
