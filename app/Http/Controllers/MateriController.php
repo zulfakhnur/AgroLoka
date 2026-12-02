@@ -11,386 +11,503 @@ class MateriController extends Controller
                 'slug' => 'pengenalan-pengolahan-tanah',
                 'nomor' => '01',
                 'judul' => 'Pengenalan Pengolahan Tanah',
-                'kategori' => 'Dasar Pertanian',
+                'kategori' => 'Dasar Pembelajaran',
                 'ikon' => '🌱',
                 'durasi' => '10 menit',
-                'deskripsi' => 'Mengenal pengertian, tujuan, dan pentingnya pengolahan tanah sebelum kegiatan penanaman.',
-                'background' => 'pegunungan-sawah',
-                'background_judul' => 'Pegunungan dan Persawahan',
+                'deskripsi' => 'Kenali tanah, komponen penyusunnya, dan alasan tanah perlu diolah sebelum ditanami.',
                 'video' => 'OsY63IvgtYE',
-                'video_judul' => 'Pengenalan Pengolahan Tanah',
+                'video_judul' => 'Pengenalan Persiapan dan Pengolahan Lahan',
                 'video_durasi' => 'Video pembelajaran',
                 'tujuan' => [
-                    'Memahami pengertian pengolahan tanah.',
-                    'Mengetahui tujuan pengolahan tanah.',
-                    'Memahami manfaat pengolahan tanah bagi pertumbuhan tanaman.'
+                    'Menjelaskan pengertian pengolahan tanah.',
+                    'Mengenali komponen penyusun tanah.',
+                    'Memahami manfaat pengolahan tanah bagi tanaman sayuran.'
                 ],
                 'langkah' => [
                     [
-                        'judul' => 'Selamat Datang di AgroLoka!',
-                        'teks' => 'Halo, teman-teman! Selamat datang di AgroLoka. Saya Pak Tani. Hari ini kita akan belajar mengenal pengolahan tanah. Sebelum menanam, kita harus memastikan tanah dalam kondisi yang baik.',
-                        'visual' => '🌄',
-                        'visual_judul' => 'Mengenal Lingkungan Pertanian',
-                        'visual_teks' => 'Lingkungan pertanian yang baik dimulai dari tanah yang sehat dan terawat.',
-                        'background' => 'pegunungan-sawah',
-                        'poin' => [
-                            'Pertanian membutuhkan lahan yang sesuai.',
-                            'Tanah menjadi tempat tumbuh dan berkembangnya akar.',
-                            'Pengolahan tanah merupakan salah satu tahap persiapan lahan.'
-                        ]
-                    ],
-                    [
-                        'judul' => 'Apa Itu Pengolahan Tanah?',
-                        'teks' => 'Pengolahan tanah adalah kegiatan mempersiapkan tanah sebelum ditanami. Kegiatan ini dilakukan dengan cara mengolah, menggemburkan, membalik, atau meratakan tanah sesuai kebutuhan tanaman.',
-                        'visual' => '🚜',
-                        'visual_judul' => 'Proses Pengolahan Tanah',
-                        'visual_teks' => 'Petani mengolah tanah menggunakan alat sederhana maupun mesin pertanian.',
-                        'background' => 'sawah-hijau',
-                        'poin' => [
-                            'Menggemburkan tanah.',
-                            'Memperbaiki kondisi tanah.',
-                            'Mempersiapkan lahan untuk penanaman.'
-                        ]
-                    ],
-                    [
-                        'judul' => 'Tujuan Pengolahan Tanah',
-                        'teks' => 'Pengolahan tanah bertujuan menciptakan kondisi tanah yang sesuai untuk pertumbuhan tanaman. Tanah yang diolah dengan baik dapat membantu perkembangan akar dan mempermudah kegiatan penanaman.',
-                        'visual' => '🌱',
-                        'visual_judul' => 'Tanah Siap Ditanami',
-                        'visual_teks' => 'Tanah yang sesuai membantu tanaman tumbuh dengan lebih baik.',
-                        'background' => 'lahan-tanam',
-                        'poin' => [
-                            'Memperbaiki struktur tanah.',
-                            'Membantu sirkulasi udara di dalam tanah.',
-                            'Memudahkan akar berkembang.',
-                            'Membantu persiapan penanaman.'
-                        ]
-                    ],
-                    [
-                        'judul' => 'Manfaat Pengolahan Tanah',
-                        'teks' => 'Selain mempersiapkan lahan, pengolahan tanah juga dapat membantu mengendalikan gulma, mencampurkan sisa tanaman ke dalam tanah, dan memperbaiki kondisi permukaan lahan.',
+                        'judul' => 'Selamat datang di AgroLoka!',
+                        'teks' => 'Halo, teman-teman! Selamat datang di AgroLoka. Saya Pak Tani, dan hari ini kita akan belajar tentang pengolahan tanah. Sebelum menanam sayuran, kita harus mengenal tanah terlebih dahulu. Yuk, mulai petualangan belajar kita!',
                         'visual' => '🌾',
-                        'visual_judul' => 'Lahan Pertanian Terawat',
-                        'visual_teks' => 'Lahan yang dikelola dengan tepat akan lebih siap untuk kegiatan budidaya.',
-                        'background' => 'persawahan-hijau',
+                        'visual_judul' => 'Belajar bersama Pak Tani',
+                        'visual_teks' => 'Tanah yang baik menjadi awal pertumbuhan tanaman yang sehat.',
                         'poin' => [
-                            'Mengurangi pertumbuhan gulma tertentu.',
-                            'Membantu pencampuran bahan organik.',
-                            'Mempermudah pembuatan bedengan atau alur tanam.'
+                            'Tanah merupakan tempat tumbuh dan berkembangnya tanaman.',
+                            'Kondisi tanah memengaruhi pertumbuhan akar dan penyerapan unsur hara.',
+                            'Pengolahan tanah perlu dilakukan sesuai kebutuhan tanaman.'
+                        ]
+                    ],
+                    [
+                        'judul' => 'Apa itu tanah?',
+                        'teks' => 'Tanah bukan hanya kumpulan debu atau pasir, teman-teman. Tanah merupakan bagian penting dari lingkungan yang menjadi tempat hidup berbagai organisme dan tempat tumbuh tanaman. Di dalam tanah terdapat bahan organik, mineral, air, udara, serta makhluk hidup berukuran kecil.',
+                        'visual' => '🪱',
+                        'visual_judul' => 'Kehidupan di dalam tanah',
+                        'visual_teks' => 'Cacing tanah dan mikroorganisme membantu menjaga kehidupan tanah.',
+                        'poin' => [
+                            'Tanah menjadi tempat tumbuh akar tanaman.',
+                            'Tanah menyimpan air dan menyediakan unsur hara.',
+                            'Organisme tanah membantu proses penguraian bahan organik.'
+                        ]
+                    ],
+                    [
+                        'judul' => 'Komponen penyusun tanah',
+                        'teks' => 'Secara sederhana, tanah tersusun dari bahan organik dan bahan anorganik. Bahan organik berasal dari sisa tumbuhan, hewan, dan organisme yang mengalami penguraian. Sementara itu, bahan anorganik berasal dari mineral dan batuan yang telah mengalami pelapukan.',
+                        'visual' => '🪨',
+                        'visual_judul' => 'Dua kelompok komponen tanah',
+                        'visual_teks' => 'Bahan organik dan mineral bekerja bersama membentuk lingkungan tumbuh tanaman.',
+                        'poin' => [
+                            'Bahan organik: sisa daun, akar, hewan, dan organisme.',
+                            'Bahan anorganik: pasir, debu, liat, dan mineral.',
+                            'Air dan udara juga mengisi ruang di antara partikel tanah.'
+                        ]
+                    ],
+                    [
+                        'judul' => 'Mengapa tanah perlu diolah?',
+                        'teks' => 'Tanah yang terlalu padat dapat menghambat perkembangan akar. Dengan pengolahan yang tepat, tanah menjadi lebih gembur, sisa tanaman dapat dibersihkan, dan lahan lebih siap ditanami. Namun, pengolahan tidak boleh berlebihan karena organisme di dalam tanah juga perlu kita jaga.',
+                        'visual' => '🚜',
+                        'visual_judul' => 'Tanah siap ditanami',
+                        'visual_teks' => 'Pengolahan membantu memperbaiki kondisi fisik tanah sesuai kebutuhan tanaman.',
+                        'poin' => [
+                            'Membantu menggemburkan tanah.',
+                            'Memudahkan akar menembus tanah.',
+                            'Membantu mencampurkan bahan organik ke dalam tanah.',
+                            'Mempersiapkan lahan untuk proses penanaman.'
+                        ]
+                    ],
+                    [
+                        'judul' => 'Rangkuman pembelajaran',
+                        'teks' => 'Bagus sekali, teman-teman! Sekarang kalian sudah mengenal tanah dan pentingnya pengolahan tanah. Ingat, tanah yang sehat bukan hanya tanah yang gembur, tetapi juga tanah yang memiliki unsur hara, air, udara, dan organisme yang seimbang.',
+                        'visual' => '🌿',
+                        'visual_judul' => 'Ingat pesan Pak Tani',
+                        'visual_teks' => 'Rawat tanah dengan baik karena tanah yang sehat mendukung tanaman yang sehat.',
+                        'poin' => [
+                            'Tanah merupakan tempat tumbuh tanaman.',
+                            'Tanah memiliki komponen organik dan anorganik.',
+                            'Pengolahan tanah bertujuan menyiapkan kondisi lahan.',
+                            'Keseimbangan ekosistem tanah tetap harus dijaga.'
                         ]
                     ]
                 ]
             ],
-
             [
                 'slug' => 'sanitasi-dan-syarat-lahan',
                 'nomor' => '02',
                 'judul' => 'Sanitasi dan Syarat Lahan',
                 'kategori' => 'Persiapan Lahan',
                 'ikon' => '🧹',
-                'durasi' => '10 menit',
-                'deskripsi' => 'Mempelajari cara membersihkan lahan dan mengenali kondisi lahan yang sesuai untuk pertanian.',
-                'background' => 'lahan-bersih',
-                'background_judul' => 'Lahan Pertanian Bersih',
+                'durasi' => '15 menit',
+                'deskripsi' => 'Pelajari cara membersihkan lahan dari sumber gangguan dan mengenali kondisi lahan yang sesuai untuk sayuran.',
                 'video' => 'Ze0fPubP3-o',
-                'video_judul' => 'Persiapan dan Pengolahan Lahan',
+                'video_judul' => 'Persiapan Lahan agar Tanaman Tumbuh Optimal',
                 'video_durasi' => 'Video pembelajaran',
                 'tujuan' => [
-                    'Memahami pengertian sanitasi lahan.',
-                    'Mengetahui kegiatan pembersihan lahan.',
-                    'Memahami syarat lahan untuk kegiatan pertanian.'
+                    'Menjelaskan tujuan sanitasi lahan.',
+                    'Membedakan sampah organik dan anorganik.',
+                    'Menjelaskan syarat lahan untuk tanaman sayuran.'
                 ],
                 'langkah' => [
                     [
-                        'judul' => 'Mengapa Lahan Harus Dibersihkan?',
-                        'teks' => 'Sebelum mulai menanam, lahan harus dibersihkan terlebih dahulu. Sampah, batu, ranting, dan gulma yang mengganggu perlu ditangani agar kegiatan pengolahan tanah dapat berjalan dengan baik.',
+                        'judul' => 'Mengapa lahan harus dibersihkan?',
+                        'teks' => 'Sebelum menanam, kita perlu memastikan lahan dalam keadaan bersih dan aman. Kegiatan ini disebut sanitasi lahan. Sanitasi dilakukan untuk mengurangi sumber gangguan seperti gulma, sisa tanaman yang sakit, sampah, dan organisme penyebab penyakit.',
                         'visual' => '🧹',
-                        'visual_judul' => 'Membersihkan Lahan',
-                        'visual_teks' => 'Petani membersihkan area tanam dari benda-benda yang mengganggu.',
-                        'background' => 'lahan-bersih',
+                        'visual_judul' => 'Sanitasi lahan',
+                        'visual_teks' => 'Lahan yang bersih membantu mengurangi sumber gangguan bagi tanaman.',
                         'poin' => [
-                            'Membersihkan sampah dan benda pengganggu.',
-                            'Mengendalikan gulma yang tumbuh.',
-                            'Mempersiapkan area untuk pengolahan tanah.'
+                            'Sanitasi merupakan kegiatan membersihkan lingkungan lahan.',
+                            'Sumber gangguan perlu dikenali sebelum dibersihkan.',
+                            'Sanitasi membantu mengurangi risiko serangan hama dan penyakit.'
                         ]
                     ],
                     [
-                        'judul' => 'Pengertian Sanitasi Lahan',
-                        'teks' => 'Sanitasi lahan merupakan kegiatan menjaga kebersihan lahan dari gulma, sisa tanaman yang sakit, sampah, dan bahan lain yang dapat mengganggu kegiatan budidaya tanaman.',
-                        'visual' => '🌿',
-                        'visual_judul' => 'Lahan yang Sehat',
-                        'visual_teks' => 'Kebersihan lahan membantu mengurangi sumber gangguan bagi tanaman.',
-                        'background' => 'kebun-hijau',
+                        'judul' => 'Mengenali sumber pencemar',
+                        'teks' => 'Ada sumber gangguan yang berasal dari organisme dan ada yang berasal dari benda atau limbah. Organisme penyebab penyakit dapat berupa nematoda, bakteri, dan jamur. Sementara itu, sampah dapat berasal dari kegiatan rumah tangga, pertanian, perdagangan, maupun industri.',
+                        'visual' => '🦠',
+                        'visual_judul' => 'Sumber gangguan lahan',
+                        'visual_teks' => 'Kenali sumber gangguan agar penanganannya tepat.',
                         'poin' => [
-                            'Menghilangkan sumber gangguan tanaman.',
-                            'Mengurangi tempat berkembangnya organisme pengganggu.',
-                            'Menjaga kebersihan lingkungan pertanian.'
+                            'Sumber biologis: nematoda, bakteri, dan jamur patogen.',
+                            'Sumber nonbiologis: sampah dan benda yang tidak diperlukan.',
+                            'Limbah khusus seperti baterai dan bahan kimia perlu penanganan khusus.'
                         ]
                     ],
                     [
-                        'judul' => 'Syarat Lahan yang Baik',
-                        'teks' => 'Lahan pertanian harus disesuaikan dengan jenis tanaman yang akan dibudidayakan. Beberapa hal yang perlu diperhatikan adalah kondisi tanah, ketersediaan air, kemiringan lahan, dan akses menuju lokasi.',
-                        'visual' => '🏞️',
-                        'visual_judul' => 'Memilih Lahan Pertanian',
-                        'visual_teks' => 'Lahan yang baik perlu memiliki kondisi lingkungan yang mendukung tanaman.',
-                        'background' => 'pegunungan-sawah',
+                        'judul' => 'Sampah organik dan anorganik',
+                        'teks' => 'Teman-teman, sampah organik berasal dari bahan makhluk hidup, misalnya daun, sisa sayuran, kulit buah, dan sisa tanaman. Sampah ini dapat terurai secara alami. Sampah anorganik seperti plastik, kaleng, dan botol umumnya membutuhkan waktu sangat lama untuk terurai.',
+                        'visual' => '♻️',
+                        'visual_judul' => 'Pisahkan jenis sampah',
+                        'visual_teks' => 'Sampah organik dan anorganik membutuhkan cara pengelolaan yang berbeda.',
                         'poin' => [
-                            'Memiliki kondisi tanah yang sesuai.',
-                            'Memiliki sumber air yang cukup.',
-                            'Memperhatikan kondisi drainase.',
-                            'Mempertimbangkan kemiringan lahan.'
+                            'Organik: daun, sisa sayuran, dan kulit buah.',
+                            'Anorganik: plastik, botol, kaleng, dan aluminium.',
+                            'Sampah anorganik tidak boleh dibiarkan mencemari lahan.'
                         ]
                     ],
                     [
-                        'judul' => 'Pentingnya Saluran Drainase',
-                        'teks' => 'Drainase merupakan sistem pembuangan atau pengaturan kelebihan air dari lahan. Drainase yang baik membantu mencegah genangan berlebihan yang dapat mengganggu pertumbuhan tanaman.',
-                        'visual' => '💧',
-                        'visual_judul' => 'Saluran Air Pertanian',
-                        'visual_teks' => 'Saluran air membantu mengatur kondisi kelembapan lahan.',
-                        'background' => 'saluran-sawah',
+                        'judul' => 'Alat untuk sanitasi lahan',
+                        'teks' => 'Untuk membersihkan lahan, kita dapat menggunakan cangkul, kored, sekop, garpu tanah, sabit, parang, pisau, ember, dan karung. Setiap alat memiliki fungsi berbeda. Misalnya, kored untuk membersihkan gulma, sedangkan sekop membantu mengumpulkan sampah.',
+                        'visual' => '🪓',
+                        'visual_judul' => 'Peralatan sanitasi',
+                        'visual_teks' => 'Gunakan alat sesuai jenis pekerjaan dan tetap utamakan keselamatan.',
                         'poin' => [
-                            'Membantu mengatur kelebihan air.',
-                            'Mengurangi risiko genangan.',
-                            'Menyesuaikan kondisi air dengan kebutuhan tanaman.'
+                            'Cangkul: membantu membersihkan dan menggali tanah.',
+                            'Kored: membersihkan gulma.',
+                            'Sekop: mengumpulkan sampah dan sisa tanaman.',
+                            'Garpu tanah: menarik sisa tanaman.',
+                            'Sabit atau parang: memotong bagian tanaman.',
+                            'Ember dan karung: menampung hasil pembersihan.'
+                        ]
+                    ],
+                    [
+                        'judul' => 'Menangani sisa tanaman dan gulma',
+                        'teks' => 'Setelah panen, jangan langsung meninggalkan sisa tanaman di lahan. Sisa tanaman yang terserang penyakit dapat menjadi tempat bertahan hidup organisme penyebab penyakit. Tanaman yang sakit perlu dibuang dengan tepat, sedangkan gulma dibersihkan karena dapat menjadi tempat hidup hama.',
+                        'visual' => '🌱',
+                        'visual_judul' => 'Lahan bebas gulma',
+                        'visual_teks' => 'Bersihkan gulma dan sisa tanaman yang menjadi sumber gangguan.',
+                        'poin' => [
+                            'Singkirkan sisa tanaman setelah panen.',
+                            'Buang bagian tanaman yang terserang penyakit.',
+                            'Bersihkan gulma di sekitar bedengan.',
+                            'Pangkas bagian tanaman yang tidak produktif jika diperlukan.'
+                        ]
+                    ],
+                    [
+                        'judul' => 'Syarat lahan tanaman sayuran',
+                        'teks' => 'Lahan untuk sayuran daun sebaiknya memiliki tanah yang gembur, subur, kaya humus, dan memiliki drainase yang baik. Derajat keasaman atau pH tanah umumnya berada pada kisaran 6 sampai 7. Lahan juga perlu mendapatkan sinar matahari yang cukup dan bebas dari batu serta gulma.',
+                        'visual' => '☀️',
+                        'visual_judul' => 'Lahan yang sesuai',
+                        'visual_teks' => 'Tanah gembur, subur, tidak tergenang, dan memperoleh cahaya matahari.',
+                        'poin' => [
+                            'Tanah gembur dan kaya bahan organik.',
+                            'Drainase baik sehingga air tidak menggenang.',
+                            'pH tanah sekitar 6–7 untuk banyak sayuran daun.',
+                            'Kedalaman pengolahan umumnya sekitar 20–40 cm.',
+                            'Lahan memperoleh sinar matahari yang cukup.'
+                        ]
+                    ],
+                    [
+                        'judul' => 'Rangkuman pembelajaran',
+                        'teks' => 'Hebat! Kalian sudah belajar sanitasi dan syarat lahan. Ingat, lahan yang siap tanam harus bersih dari sumber gangguan dan memiliki kondisi tanah yang sesuai. Jangan lupa mengelola sampah dengan benar agar lingkungan pertanian tetap terjaga.',
+                        'visual' => '🌻',
+                        'visual_judul' => 'Lahan bersih, tanaman sehat',
+                        'visual_teks' => 'Sanitasi yang baik merupakan langkah awal budidaya sayuran.',
+                        'poin' => [
+                            'Sanitasi mengurangi sumber gangguan pada lahan.',
+                            'Sampah organik dan anorganik perlu dikelola dengan tepat.',
+                            'Gulma dan sisa tanaman sakit perlu ditangani.',
+                            'Tanah harus subur, gembur, dan memiliki drainase baik.'
                         ]
                     ]
                 ]
             ],
-
             [
                 'slug' => 'sistem-pengolahan-lahan',
                 'nomor' => '03',
                 'judul' => 'Sistem Pengolahan Lahan',
-                'kategori' => 'Teknik Pertanian',
-                'ikon' => '🌾',
+                'kategori' => 'Teknik Pengolahan',
+                'ikon' => '🚜',
                 'durasi' => '12 menit',
-                'deskripsi' => 'Mengenal berbagai sistem pengolahan lahan dan penerapannya dalam kegiatan pertanian.',
-                'background' => 'hamparan-persawahan',
-                'background_judul' => 'Hamparan Persawahan',
+                'deskripsi' => 'Kenali sistem bedengan dan sistem larikan atau pagar dalam menyiapkan lahan budidaya.',
                 'video' => 'PBiD3zo1_xc',
-                'video_judul' => 'Teknik Pengolahan Lahan',
-                'video_durasi' => 'Video pembelajaran',
+                'video_judul' => 'Pembuatan Guludan dan Bedengan dengan Rotary',
+                'video_durasi' => 'Video praktik',
                 'tujuan' => [
-                    'Mengetahui sistem pengolahan lahan.',
-                    'Memahami pengolahan tanah secara konvensional.',
-                    'Mengenal sistem pengolahan tanah minimum dan tanpa olah tanah.'
+                    'Mengenali sistem bedengan.',
+                    'Menjelaskan sistem larikan atau pagar.',
+                    'Memahami penggunaan pupuk kandang dalam persiapan lahan.'
                 ],
                 'langkah' => [
                     [
-                        'judul' => 'Mengenal Sistem Pengolahan Lahan',
-                        'teks' => 'Teman-teman, pengolahan lahan dapat dilakukan dengan beberapa sistem. Pemilihan sistem bergantung pada kondisi tanah, jenis tanaman, ketersediaan alat, dan tujuan budidaya.',
+                        'judul' => 'Memilih sistem pengolahan',
+                        'teks' => 'Setelah lahan dibersihkan, kita perlu menentukan bentuk lahan yang akan digunakan. Sistem pengolahan disesuaikan dengan jenis tanaman, kondisi lahan, dan cara penanaman. Dua contoh sistem yang dapat kita pelajari adalah sistem bedengan dan sistem larikan atau pagar.',
                         'visual' => '🌱',
-                        'visual_judul' => 'Berbagai Sistem Pertanian',
-                        'visual_teks' => 'Setiap lahan dapat membutuhkan metode pengolahan yang berbeda.',
-                        'background' => 'hamparan-persawahan',
+                        'visual_judul' => 'Dua sistem pengolahan',
+                        'visual_teks' => 'Bentuk lahan disesuaikan dengan kebutuhan tanaman.',
                         'poin' => [
-                            'Sistem pengolahan tanah konvensional.',
-                            'Sistem pengolahan tanah minimum.',
-                            'Sistem tanpa olah tanah.'
+                            'Sistem bedengan atau petakan.',
+                            'Sistem larikan atau pagar.',
+                            'Pemilihan sistem mempertimbangkan jenis tanaman dan kondisi lahan.'
                         ]
                     ],
                     [
-                        'judul' => 'Pengolahan Tanah Konvensional',
-                        'teks' => 'Pengolahan tanah konvensional dilakukan dengan mengolah tanah secara menyeluruh. Kegiatan ini biasanya meliputi pembajakan dan penggaruan untuk membalik serta menghancurkan bongkahan tanah.',
-                        'visual' => '🚜',
-                        'visual_judul' => 'Pengolahan Konvensional',
-                        'visual_teks' => 'Pembajakan dan penggaruan merupakan contoh kegiatan pengolahan tanah konvensional.',
-                        'background' => 'traktor-sawah',
+                        'judul' => 'Sistem bedengan',
+                        'teks' => 'Sistem bedengan dilakukan dengan membentuk tanah menjadi petakan atau guludan memanjang. Tanah diolah hingga gembur, kemudian dibentuk menjadi bedengan. Sistem ini membantu mengatur area tanam dan saluran pembuangan air.',
+                        'visual' => '🟫',
+                        'visual_judul' => 'Bentuk bedengan',
+                        'visual_teks' => 'Bedengan dibuat memanjang dengan saluran di antara bedengan.',
                         'poin' => [
-                            'Tanah diolah pada sebagian besar permukaan lahan.',
-                            'Dapat menggunakan bajak dan garu.',
-                            'Kondisi tanah disiapkan untuk penanaman.'
+                            'Tanah dicangkul atau dibajak hingga gembur.',
+                            'Lebar bedengan sekitar 100–120 cm.',
+                            'Tinggi bedengan sekitar 30 cm.',
+                            'Jarak antarbedengan sekitar 30–40 cm.',
+                            'Panjang bedengan dapat disesuaikan, dengan contoh maksimal sekitar 12 m.'
                         ]
                     ],
                     [
-                        'judul' => 'Pengolahan Tanah Minimum',
-                        'teks' => 'Pengolahan tanah minimum merupakan sistem yang mengurangi intensitas pengolahan tanah. Tanah hanya diolah pada bagian tertentu yang diperlukan untuk penanaman.',
+                        'judul' => 'Pemberian pupuk kandang',
+                        'teks' => 'Pupuk kandang dapat ditambahkan untuk meningkatkan kandungan bahan organik tanah. Pada contoh pengolahan lahan untuk tanaman katuk, pupuk kandang digunakan sekitar 20 ton per hektare. Pupuk kemudian dicampurkan dengan tanah dan diratakan.',
+                        'visual' => '🪴',
+                        'visual_judul' => 'Menambahkan bahan organik',
+                        'visual_teks' => 'Pupuk kandang membantu memperbaiki kesuburan dan struktur tanah.',
+                        'poin' => [
+                            'Gunakan pupuk kandang yang telah matang.',
+                            'Campurkan pupuk dengan tanah secara merata.',
+                            'Dosis disesuaikan dengan tanaman dan kondisi tanah.',
+                            'Contoh pada sistem bedengan katuk: sekitar 20 ton per hektare.'
+                        ]
+                    ],
+                    [
+                        'judul' => 'Sistem larikan atau pagar',
+                        'teks' => 'Berbeda dengan sistem bedengan, pada sistem larikan pengolahan tanah dilakukan terutama pada bagian jalur yang akan ditanami. Tanah pada jalur tersebut digemburkan dan dibentuk menjadi larikan. Lebar larikan pada contoh budidaya katuk sekitar 30–40 cm dengan tinggi sekitar 30 cm.',
+                        'visual' => '〰️',
+                        'visual_judul' => 'Bentuk larikan',
+                        'visual_teks' => 'Pengolahan difokuskan pada jalur tempat tanaman akan tumbuh.',
+                        'poin' => [
+                            'Tanah diolah pada jalur yang akan ditanami.',
+                            'Lebar larikan sekitar 30–40 cm.',
+                            'Tinggi larikan sekitar 30 cm.',
+                            'Panjang larikan disesuaikan dengan ukuran lahan.'
+                        ]
+                    ],
+                    [
+                        'judul' => 'Menyesuaikan jarak tanam',
+                        'teks' => 'Jarak tanam tidak boleh ditentukan sembarangan. Setiap tanaman membutuhkan ruang tumbuh yang berbeda. Contohnya, pada budidaya katuk dapat digunakan jarak tanam sekitar 20 × 20 cm. Untuk sayuran lain, jaraknya disesuaikan dengan jenis tanaman dan metode penanaman.',
+                        'visual' => '📏',
+                        'visual_judul' => 'Atur jarak tanaman',
+                        'visual_teks' => 'Jarak tanam memberi ruang bagi tanaman untuk tumbuh dan berkembang.',
+                        'poin' => [
+                            'Jarak tanam disesuaikan dengan jenis sayuran.',
+                            'Tanaman membutuhkan ruang untuk akar dan tajuk.',
+                            'Jarak yang tepat membantu pemeliharaan tanaman.',
+                            'Contoh jarak katuk: sekitar 20 × 20 cm.'
+                        ]
+                    ],
+                    [
+                        'judul' => 'Rangkuman pembelajaran',
+                        'teks' => 'Sekarang kalian sudah mengenal dua sistem pengolahan lahan. Sistem bedengan membentuk petakan memanjang, sedangkan sistem larikan mengolah jalur tertentu untuk tempat penanaman. Keduanya harus disesuaikan dengan kebutuhan tanaman dan kondisi lahan.',
                         'visual' => '🌿',
-                        'visual_judul' => 'Pengolahan Secara Minimum',
-                        'visual_teks' => 'Pengolahan dilakukan seperlunya untuk mengurangi gangguan terhadap tanah.',
-                        'background' => 'lahan-minimum',
+                        'visual_judul' => 'Pilih sistem yang sesuai',
+                        'visual_teks' => 'Pengolahan lahan yang tepat membantu kegiatan budidaya berjalan lebih baik.',
                         'poin' => [
-                            'Mengurangi intensitas pengolahan.',
-                            'Mengolah bagian lahan yang diperlukan.',
-                            'Mempertahankan sebagian kondisi alami tanah.'
-                        ]
-                    ],
-                    [
-                        'judul' => 'Sistem Tanpa Olah Tanah',
-                        'teks' => 'Sistem tanpa olah tanah atau zero tillage merupakan metode penanaman tanpa melakukan pengolahan tanah secara konvensional. Penanaman dilakukan dengan gangguan tanah seminimal mungkin.',
-                        'visual' => '🌱',
-                        'visual_judul' => 'Tanpa Olah Tanah',
-                        'visual_teks' => 'Sisa tanaman dapat dimanfaatkan sebagai penutup permukaan tanah.',
-                        'background' => 'tanpa-olah-tanah',
-                        'poin' => [
-                            'Tidak melakukan pembajakan menyeluruh.',
-                            'Mengurangi gangguan terhadap struktur tanah.',
-                            'Dapat memanfaatkan sisa tanaman sebagai mulsa.'
+                            'Sistem bedengan membentuk petakan atau guludan.',
+                            'Sistem larikan mengolah jalur tanam.',
+                            'Pupuk organik dapat ditambahkan sesuai kebutuhan.',
+                            'Jarak tanam perlu disesuaikan dengan jenis tanaman.'
                         ]
                     ]
                 ]
             ],
-
             [
                 'slug' => 'syarat-dan-alat-pengolahan-mekanis',
                 'nomor' => '04',
                 'judul' => 'Syarat Lahan dan Alat Pengolahan Mekanis',
                 'kategori' => 'Alat dan Mesin Pertanian',
-                'ikon' => '🚜',
-                'durasi' => '12 menit',
-                'deskripsi' => 'Mengenal persyaratan penggunaan alat mekanis dan berbagai alat pengolahan tanah.',
-                'background' => 'traktor-sawah',
-                'background_judul' => 'Aktivitas Mesin Pertanian',
+                'ikon' => '⚙️',
+                'durasi' => '15 menit',
+                'deskripsi' => 'Pelajari kondisi lahan sebelum menggunakan traktor serta alat-alat untuk mengolah tanah.',
                 'video' => 'YO_ASXTBsnE',
-                'video_judul' => 'Pengenalan Alat Pengolahan Mekanis',
-                'video_durasi' => 'Video pembelajaran',
+                'video_judul' => 'Praktik Pengolahan Tanah Menggunakan Mesin',
+                'video_durasi' => 'Video praktik',
                 'tujuan' => [
-                    'Mengetahui persyaratan lahan untuk alat mekanis.',
-                    'Mengenal jenis alat pengolahan tanah.',
-                    'Memahami fungsi alat pertanian mekanis.'
+                    'Mengidentifikasi kondisi lahan untuk pengolahan mekanis.',
+                    'Mengenali pengaruh topografi, vegetasi, batu, dan air tanah.',
+                    'Membedakan alat pengolahan pertama dan kedua.'
                 ],
                 'langkah' => [
                     [
-                        'judul' => 'Mengenal Pengolahan Mekanis',
-                        'teks' => 'Pengolahan mekanis adalah kegiatan mengolah tanah dengan bantuan alat atau mesin pertanian. Penggunaan mesin dapat membantu pekerjaan petani menjadi lebih cepat dan efisien.',
+                        'judul' => 'Apa itu pengolahan mekanis?',
+                        'teks' => 'Pengolahan tanah secara mekanis menggunakan bantuan mesin atau alat bermotor, misalnya traktor. Cara ini dapat membantu pekerjaan pada lahan yang sesuai. Namun, sebelum menggunakan mesin, kita harus memeriksa kondisi lahan agar pekerjaan aman dan hasilnya baik.',
                         'visual' => '🚜',
-                        'visual_judul' => 'Mesin Pertanian',
-                        'visual_teks' => 'Traktor merupakan salah satu mesin yang banyak digunakan dalam pengolahan lahan.',
-                        'background' => 'traktor-sawah',
+                        'visual_judul' => 'Pengolahan dengan traktor',
+                        'visual_teks' => 'Mesin pertanian membantu mengolah tanah dengan lebih efisien pada kondisi yang sesuai.',
                         'poin' => [
-                            'Menggunakan tenaga mesin.',
-                            'Membantu mempercepat pekerjaan.',
-                            'Memerlukan pengoperasian yang tepat.'
+                            'Pengolahan mekanis menggunakan bantuan mesin.',
+                            'Kondisi lahan harus diperiksa sebelum mesin digunakan.',
+                            'Keselamatan operator dan kondisi tanah harus diperhatikan.'
                         ]
                     ],
                     [
-                        'judul' => 'Syarat Lahan untuk Alat Mekanis',
-                        'teks' => 'Tidak semua lahan dapat langsung menggunakan alat mekanis. Kondisi lahan harus diperhatikan, seperti luas area, kemiringan, kondisi permukaan, daya dukung tanah, serta akses untuk keluar masuk mesin.',
-                        'visual' => '🏞️',
-                        'visual_judul' => 'Kondisi Lahan',
-                        'visual_teks' => 'Lahan perlu diperiksa sebelum mesin pertanian digunakan.',
-                        'background' => 'lahan-luas',
+                        'judul' => 'Memeriksa kemiringan lahan',
+                        'teks' => 'Kondisi permukaan lahan atau topografi memengaruhi penggunaan traktor. Lahan yang terlalu miring atau bergelombang dapat meningkatkan risiko mesin terguling dan mengganggu hasil pekerjaan. Pada lahan miring, terasering dapat menjadi salah satu upaya penyesuaian lahan.',
+                        'visual' => '⛰️',
+                        'visual_judul' => 'Perhatikan topografi',
+                        'visual_teks' => 'Kemiringan lahan perlu diperhitungkan sebelum menggunakan traktor.',
                         'poin' => [
-                            'Permukaan lahan cukup aman untuk mesin.',
-                            'Kemiringan lahan sesuai kemampuan alat.',
-                            'Tersedia akses untuk kendaraan pertanian.',
-                            'Kondisi tanah mendukung penggunaan mesin.'
+                            'Lahan terlalu miring berisiko bagi pengoperasian traktor.',
+                            'Hand tractor memiliki keterbatasan pada kemiringan lahan.',
+                            'Lahan bergelombang perlu penanganan yang sesuai.',
+                            'Akses jalan dan jembatan juga perlu diperhatikan.'
                         ]
                     ],
                     [
-                        'judul' => 'Traktor sebagai Alat Pengolah Tanah',
-                        'teks' => 'Traktor merupakan mesin pertanian yang digunakan untuk menarik atau menggerakkan berbagai alat pengolah tanah. Traktor dapat membantu proses pembajakan dan pekerjaan pertanian lainnya.',
-                        'visual' => '🚜',
-                        'visual_judul' => 'Traktor Pertanian',
-                        'visual_teks' => 'Traktor dapat dipasangkan dengan berbagai implement sesuai kebutuhan pekerjaan.',
-                        'background' => 'traktor-persawahan',
+                        'judul' => 'Membersihkan vegetasi dan batu',
+                        'teks' => 'Batang tanaman yang besar, akar yang kuat, dan sisa vegetasi dapat menghambat alat pengolah tanah. Batang yang lentur dapat melilit bagian mesin, sedangkan batu besar dapat merusak mata bajak atau pisau rotary. Karena itu, vegetasi pengganggu dan batu besar perlu disingkirkan.',
+                        'visual' => '🪨',
+                        'visual_judul' => 'Bersihkan penghalang',
+                        'visual_teks' => 'Pastikan jalur kerja mesin tidak terganggu oleh batu besar dan sisa tanaman.',
                         'poin' => [
-                            'Membantu menarik bajak.',
-                            'Dapat digunakan bersama alat pertanian lain.',
-                            'Tersedia dalam berbagai ukuran dan tenaga.'
+                            'Potong atau singkirkan vegetasi yang mengganggu.',
+                            'Akar kuat dapat menghambat proses pengolahan.',
+                            'Batu besar dapat merusak bagian alat.',
+                            'Gunakan alat yang sesuai untuk mengangkat batu.'
                         ]
                     ],
                     [
-                        'judul' => 'Jenis Alat Pengolahan Tanah',
-                        'teks' => 'Beberapa alat yang digunakan dalam pengolahan tanah adalah bajak singkal, bajak piringan, garu, dan rotary tiller. Setiap alat mempunyai bentuk dan fungsi yang berbeda.',
-                        'visual' => '⚙️',
-                        'visual_judul' => 'Peralatan Pertanian',
-                        'visual_teks' => 'Pemilihan alat harus disesuaikan dengan kondisi tanah dan kebutuhan pengolahan.',
-                        'background' => 'alat-pertanian',
+                        'judul' => 'Memeriksa kadar air tanah',
+                        'teks' => 'Kadar air tanah sangat memengaruhi hasil pengolahan. Tanah yang terlalu kering menjadi keras dan sulit diolah. Tanah yang cukup lembap dan remah umumnya lebih sesuai untuk pengolahan tanah kering. Sebaliknya, tanah yang terlalu basah dapat melekat pada alat dan roda mesin.',
+                        'visual' => '💧',
+                        'visual_judul' => 'Kondisi kelembapan tanah',
+                        'visual_teks' => 'Kondisi air tanah harus sesuai dengan jenis pengolahan yang dilakukan.',
                         'poin' => [
-                            'Bajak singkal untuk membalik tanah.',
-                            'Bajak piringan untuk mengolah tanah dengan piringan.',
-                            'Garu untuk menghancurkan dan meratakan bongkahan tanah.',
-                            'Rotary tiller untuk mencacah dan menggemburkan tanah.'
+                            'Terlalu kering: tanah keras dan membutuhkan tenaga besar.',
+                            'Cukup lembap: tanah remah dan tidak terlalu melekat.',
+                            'Terlalu basah: tanah melekat pada alat dan roda.',
+                            'Sangat basah atau berlumpur dapat sesuai untuk pengolahan tanah basah tertentu.'
+                        ]
+                    ],
+                    [
+                        'judul' => 'Mengenal alat pengolahan pertama',
+                        'teks' => 'Alat pengolahan tanah pertama atau primer digunakan untuk memecah dan membalik tanah pada tahap awal. Contohnya adalah bajak. Bajak membantu membuka tanah yang masih padat sehingga tahap pengolahan berikutnya dapat dilakukan.',
+                        'visual' => '🔧',
+                        'visual_judul' => 'Bajak sebagai alat primer',
+                        'visual_teks' => 'Bajak digunakan pada tahap awal untuk membuka dan membalik tanah.',
+                        'poin' => [
+                            'Bajak termasuk alat pengolahan tanah primer.',
+                            'Digunakan untuk membuka dan membalik tanah.',
+                            'Jenis bajak dipilih sesuai kondisi lahan dan kebutuhan.'
+                        ]
+                    ],
+                    [
+                        'judul' => 'Mengenal alat pengolahan kedua',
+                        'teks' => 'Setelah pengolahan pertama, tanah biasanya masih memiliki bongkahan. Alat pengolahan kedua atau sekunder digunakan untuk menghancurkan bongkahan dan meratakan tanah. Salah satu contohnya adalah garu. Alat pendukung lain seperti cangkul, kored, sabit, dan rollmeter juga berguna dalam pekerjaan di lahan.',
+                        'visual' => '🛠️',
+                        'visual_judul' => 'Garu sebagai alat sekunder',
+                        'visual_teks' => 'Garu membantu menghaluskan dan meratakan tanah setelah pembajakan.',
+                        'poin' => [
+                            'Garu termasuk alat pengolahan tanah sekunder.',
+                            'Digunakan untuk menghancurkan bongkahan dan meratakan tanah.',
+                            'Rollmeter membantu mengukur lahan dan bedengan.',
+                            'Cangkul, kored, sabit, dan garpu tanah menjadi alat pendukung.'
+                        ]
+                    ],
+                    [
+                        'judul' => 'Menjaga organisme tanah',
+                        'teks' => 'Pak Tani punya pesan penting. Di dalam tanah terdapat organisme yang bermanfaat, seperti cacing dan mikroorganisme. Penggunaan mesin secara berlebihan dapat memadatkan tanah dan mengganggu kehidupan organisme tersebut. Karena itu, pengolahan tanah sebaiknya dilakukan sesuai kebutuhan dan tidak berlebihan.',
+                        'visual' => '🪱',
+                        'visual_judul' => 'Lindungi kehidupan tanah',
+                        'visual_teks' => 'Tanah bukan benda mati. Ada kehidupan yang harus kita jaga.',
+                        'poin' => [
+                            'Pengolahan berlebihan dapat memadatkan tanah.',
+                            'Organisme tanah membantu menjaga kesuburan.',
+                            'Penggunaan mesin perlu disesuaikan dengan kebutuhan.',
+                            'Pengolahan minimum dapat dipertimbangkan pada kondisi yang sesuai.'
+                        ]
+                    ],
+                    [
+                        'judul' => 'Rangkuman pembelajaran',
+                        'teks' => 'Bagus! Sebelum mengolah tanah dengan mesin, periksa kemiringan lahan, vegetasi, batu, dan kadar air tanah. Kenali juga perbedaan alat primer dan sekunder. Gunakan mesin secara bijak agar pekerjaan efektif sekaligus menjaga kehidupan di dalam tanah.',
+                        'visual' => '🌳',
+                        'visual_judul' => 'Mesin tepat, tanah tetap sehat',
+                        'visual_teks' => 'Pengolahan mekanis harus memperhatikan keselamatan dan kelestarian tanah.',
+                        'poin' => [
+                            'Periksa topografi, vegetasi, batu, dan kadar air tanah.',
+                            'Bajak merupakan contoh alat primer.',
+                            'Garu merupakan contoh alat sekunder.',
+                            'Jaga organisme tanah dengan menghindari pengolahan berlebihan.'
                         ]
                     ]
                 ]
             ],
-
             [
                 'slug' => 'pola-pengolahan-tanah',
                 'nomor' => '05',
                 'judul' => 'Pola Pengolahan Tanah',
-                'kategori' => 'Teknik Pengolahan',
-                'ikon' => '🌾',
+                'kategori' => 'Teknik dan Efisiensi',
+                'ikon' => '🧭',
                 'durasi' => '10 menit',
-                'deskripsi' => 'Mempelajari pola pergerakan alat dalam mengolah lahan agar pekerjaan lebih teratur dan efisien.',
-                'background' => 'pola-persawahan',
-                'background_judul' => 'Pola Hamparan Persawahan',
+                'deskripsi' => 'Pahami pola kerja pengolahan tanah agar pekerjaan lebih teratur, efektif, dan efisien.',
                 'video' => 'oVhxdxctfMc',
                 'video_judul' => 'Kegiatan Pengolahan Lahan',
                 'video_durasi' => '2 menit 14 detik',
                 'tujuan' => [
-                    'Memahami pengertian pola pengolahan tanah.',
-                    'Mengenal berbagai pola pengolahan tanah.',
-                    'Mengetahui manfaat pemilihan pola yang tepat.'
+                    'Menjelaskan pengertian pola pengolahan tanah.',
+                    'Mengenali beberapa pola pengolahan tanah.',
+                    'Memahami pentingnya efisiensi dan keseragaman hasil.'
                 ],
                 'langkah' => [
                     [
-                        'judul' => 'Apa Itu Pola Pengolahan Tanah?',
-                        'teks' => 'Pola pengolahan tanah merupakan cara atau arah pergerakan alat ketika mengolah suatu lahan. Pola yang tepat membantu pekerjaan menjadi lebih teratur dan mengurangi bagian lahan yang terlewat.',
-                        'visual' => '🌾',
-                        'visual_judul' => 'Pola Pengolahan Lahan',
-                        'visual_teks' => 'Arah pergerakan alat perlu direncanakan sebelum pengolahan dimulai.',
-                        'background' => 'pola-persawahan',
+                        'judul' => 'Apa itu pola pengolahan tanah?',
+                        'teks' => 'Ketika mengolah lahan menggunakan bajak atau garu, kita perlu menentukan arah dan urutan jalannya alat. Susunan arah kerja tersebut disebut pola pengolahan tanah. Pola yang tepat membantu pekerjaan menjadi teratur dan mengurangi bagian lahan yang terlewat.',
+                        'visual' => '🧭',
+                        'visual_judul' => 'Menentukan arah kerja',
+                        'visual_teks' => 'Pola membantu mengatur perjalanan alat selama mengolah lahan.',
                         'poin' => [
-                            'Menentukan arah pergerakan alat.',
-                            'Mengatur jalur kerja mesin.',
-                            'Mengurangi bagian lahan yang tidak terolah.'
+                            'Pola pengolahan mengatur arah dan urutan kerja alat.',
+                            'Pola harus disesuaikan dengan bentuk dan ukuran lahan.',
+                            'Tujuannya menghasilkan pengolahan yang teratur.'
                         ]
                     ],
                     [
-                        'judul' => 'Pola Bolak-Balik',
-                        'teks' => 'Pola bolak-balik dilakukan dengan menggerakkan alat secara bergantian pada jalur yang berdekatan. Alat bergerak menuju satu arah, kemudian kembali melalui jalur berikutnya.',
-                        'visual' => '↔️',
-                        'visual_judul' => 'Pola Bolak-Balik',
-                        'visual_teks' => 'Pergerakan dilakukan secara bergantian untuk mengolah jalur lahan.',
-                        'background' => 'pola-bolak-balik',
+                        'judul' => 'Mengapa pola pengolahan penting?',
+                        'teks' => 'Setiap kali alat harus berbelok atau diangkat, ada waktu yang digunakan tetapi alat tidak sedang mengolah tanah. Jika arah kerja tidak direncanakan, waktu dapat terbuang dan ada bagian lahan yang diolah berulang. Pola yang tepat membantu mengurangi waktu tidak produktif.',
+                        'visual' => '⏱️',
+                        'visual_judul' => 'Menghemat waktu kerja',
+                        'visual_teks' => 'Perencanaan arah kerja membuat penggunaan alat lebih efisien.',
                         'poin' => [
-                            'Pergerakan alat dilakukan secara berurutan.',
-                            'Jalur kerja dibuat sejajar.',
-                            'Cocok untuk lahan dengan bentuk yang mendukung.'
+                            'Mengurangi waktu untuk berbelok.',
+                            'Mengurangi bagian lahan yang terlewat.',
+                            'Menghindari pengolahan berulang yang tidak diperlukan.',
+                            'Membantu menghasilkan permukaan tanah yang lebih seragam.'
                         ]
                     ],
                     [
-                        'judul' => 'Pola Keliling',
-                        'teks' => 'Pola keliling dilakukan dengan mengolah lahan mengikuti bagian tepi atau batas lahan secara bertahap menuju bagian tengah. Pola ini dapat diterapkan sesuai bentuk dan kondisi lahan.',
+                        'judul' => 'Mengenal beberapa pola',
+                        'teks' => 'Ada beberapa pola yang dapat digunakan dalam pengolahan tanah, antara lain pola spiral, pola tepi, pola tengah, dan pola alfa. Pemilihan pola bergantung pada bentuk lahan, alat yang digunakan, dan kondisi pekerjaan.',
                         'visual' => '🔄',
-                        'visual_judul' => 'Pola Keliling',
-                        'visual_teks' => 'Pengolahan dilakukan mengikuti jalur yang mengitari lahan.',
-                        'background' => 'pola-keliling',
+                        'visual_judul' => 'Jenis pola pengolahan',
+                        'visual_teks' => 'Spiral, tepi, tengah, dan alfa merupakan contoh pola kerja pengolahan tanah.',
                         'poin' => [
-                            'Dimulai dari bagian tepi lahan.',
-                            'Mengikuti jalur mengelilingi lahan.',
-                            'Bergerak secara bertahap menuju bagian berikutnya.'
+                            'Pola spiral.',
+                            'Pola tepi.',
+                            'Pola tengah.',
+                            'Pola alfa.'
                         ]
                     ],
                     [
-                        'judul' => 'Memilih Pola yang Tepat',
-                        'teks' => 'Pemilihan pola pengolahan tanah harus mempertimbangkan bentuk lahan, luas lahan, kondisi permukaan, jenis alat, dan arah kemiringan. Perencanaan yang tepat dapat membantu menghemat waktu dan tenaga.',
-                        'visual' => '🌄',
-                        'visual_judul' => 'Pertanian yang Terencana',
-                        'visual_teks' => 'Perencanaan pola kerja membantu petani mengolah lahan secara lebih teratur.',
-                        'background' => 'sawah-terencana',
+                        'judul' => 'Pola spiral',
+                        'teks' => 'Pola spiral merupakan salah satu pola yang sering digunakan. Pengolahan dilakukan dengan mengikuti jalur yang membentuk putaran atau spiral. Dengan perencanaan yang tepat, alat dapat terus bekerja mengikuti jalur tanpa terlalu sering diangkat.',
+                        'visual' => '🌀',
+                        'visual_judul' => 'Pola spiral',
+                        'visual_teks' => 'Jalur pengolahan mengikuti bentuk putaran menuju bagian lahan berikutnya.',
                         'poin' => [
-                            'Memperhatikan bentuk dan luas lahan.',
-                            'Menyesuaikan pola dengan alat yang digunakan.',
-                            'Mempertimbangkan kemiringan lahan.',
-                            'Menghindari lintasan yang tidak diperlukan.'
+                            'Pekerjaan dilakukan mengikuti jalur berputar.',
+                            'Dapat mengurangi frekuensi mengangkat alat.',
+                            'Membantu menjaga pekerjaan tetap berlanjut.',
+                            'Tetap perlu disesuaikan dengan bentuk lahan.'
                         ]
                     ],
                     [
-                        'judul' => 'Selamat! Kamu Telah Menyelesaikan Materi',
-                        'teks' => 'Hebat sekali! Kita sudah mempelajari pengenalan pengolahan tanah, sanitasi lahan, sistem pengolahan, alat mekanis, hingga pola pengolahan tanah. Ingat, pengolahan lahan harus disesuaikan dengan kondisi lingkungan dan kebutuhan tanaman.',
-                        'visual' => '🏆',
-                        'visual_judul' => 'Petualangan Belajar Selesai',
-                        'visual_teks' => 'Terus belajar menjadi petani yang cerdas dan peduli terhadap lingkungan!',
-                        'background' => 'panorama-pertanian',
+                        'judul' => 'Efektif dan efisien',
+                        'teks' => 'Pola pengolahan yang baik harus efektif dan efisien. Efektif berarti hasil pengolahan sesuai tujuan dan merata. Efisien berarti pekerjaan menggunakan waktu, tenaga, dan sumber daya dengan baik. Tanah dari alur yang satu juga perlu diatur agar dapat mengisi alur sebelumnya sesuai arah pembajakan.',
+                        'visual' => '✅',
+                        'visual_judul' => 'Hasil pengolahan yang baik',
+                        'visual_teks' => 'Lahan diolah secara merata dengan penggunaan waktu dan tenaga yang tepat.',
                         'poin' => [
-                            'Kenali kondisi lahan sebelum mengolahnya.',
-                            'Pilih sistem pengolahan yang sesuai.',
-                            'Gunakan alat pertanian dengan tepat.',
-                            'Jaga kesuburan dan kelestarian tanah.'
+                            'Efektif: hasil pengolahan sesuai tujuan dan merata.',
+                            'Efisien: mengurangi waktu dan tenaga yang terbuang.',
+                            'Arah pembajakan perlu direncanakan.',
+                            'Hindari bagian lahan yang terlewat atau diolah berulang.'
+                        ]
+                    ],
+                    [
+                        'judul' => 'Rangkuman pembelajaran',
+                        'teks' => 'Luar biasa! Kita sudah menyelesaikan materi pengolahan tanah. Mulai dari mengenal tanah, membersihkan lahan, memilih sistem pengolahan, mengenal alat, sampai menentukan pola kerja. Ingat, pengolahan tanah yang baik bukan hanya menghasilkan lahan siap tanam, tetapi juga menjaga kesuburan tanah untuk masa depan.',
+                        'visual' => '🌻',
+                        'visual_judul' => 'Petualangan belajar selesai!',
+                        'visual_teks' => 'Terus belajar dan terapkan pengolahan tanah yang tepat serta bertanggung jawab.',
+                        'poin' => [
+                            'Pola pengolahan mengatur arah kerja alat.',
+                            'Pola yang tepat menghemat waktu dan tenaga.',
+                            'Hasil pengolahan harus merata.',
+                            'Kesuburan dan kehidupan tanah harus tetap dijaga.'
                         ]
                     ]
                 ]
@@ -407,25 +524,22 @@ class MateriController extends Controller
 
     public function show($slug)
     {
-        $daftarMateri = $this->daftarMateri();
+        $semuaMateri = $this->daftarMateri();
 
-        $index = collect($daftarMateri)->search(function ($materi) use ($slug) {
-            return $materi['slug'] === $slug;
-        });
+        $posisi = null;
 
-        if ($index === false) {
-            abort(404);
+        foreach ($semuaMateri as $index => $materi) {
+            if ($materi['slug'] === $slug) {
+                $posisi = $index;
+                break;
+            }
         }
 
-        $subbab = $daftarMateri[$index];
+        abort_if($posisi === null, 404);
 
-        $subbabSebelumnya = $index > 0
-            ? $daftarMateri[$index - 1]
-            : null;
-
-        $subbabBerikutnya = $index < count($daftarMateri) - 1
-            ? $daftarMateri[$index + 1]
-            : null;
+        $subbab = $semuaMateri[$posisi];
+        $subbabSebelumnya = $semuaMateri[$posisi - 1] ?? null;
+        $subbabBerikutnya = $semuaMateri[$posisi + 1] ?? null;
 
         return view('materi.show', compact(
             'subbab',

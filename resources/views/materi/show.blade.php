@@ -25,28 +25,9 @@
         }
 
         body {
+            background: var(--cream);
             color: var(--text);
             font-family: 'Nunito', sans-serif;
-            background:
-                linear-gradient(rgba(247,241,227,.80), rgba(247,241,227,.91)),
-                linear-gradient(180deg, #b9d7dc 0%, #dce8cf 43%, #b7c98e 65%, #809b5e 100%);
-            min-height: 100vh;
-            position: relative;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 72px 0 0;
-            z-index: -1;
-            pointer-events: none;
-            background:
-                linear-gradient(145deg, transparent 35%, rgba(77,119,76,.22) 35.2%, transparent 68%),
-                linear-gradient(215deg, transparent 35%, rgba(54,101,63,.22) 35.2%, transparent 68%),
-                linear-gradient(180deg, transparent 58%, rgba(120,151,73,.22) 58.2%, transparent 100%);
-            background-size: 650px 330px, 700px 350px, 100% 100%;
-            background-position: left 80px, right 20px, center;
-            background-repeat: no-repeat;
         }
 
         a {
@@ -60,16 +41,12 @@
 
         .navbar {
             height: 72px;
-            background: rgba(255,253,247,.96);
-            backdrop-filter: blur(12px);
+            background: var(--white);
             padding: 0 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 3px 18px rgba(39,75,45,.09);
-            position: sticky;
-            top: 0;
-            z-index: 20;
+            box-shadow: 0 3px 18px rgba(39,75,45,.06);
         }
 
         .brand {
@@ -104,11 +81,10 @@
         }
 
         .breadcrumb {
-            color: #647660;
+            color: #879184;
             font-size: 12px;
             font-weight: 800;
             margin-bottom: 22px;
-            text-shadow: 0 1px 2px rgba(255,255,255,.7);
         }
 
         .breadcrumb a {
@@ -116,11 +92,8 @@
         }
 
         .lesson-header {
-            background:
-                linear-gradient(110deg, rgba(25,69,43,.96), rgba(57,114,73,.82)),
-                linear-gradient(180deg, #8db6a0, #285c3a);
+            background: linear-gradient(120deg, var(--dark), #397249);
             color: white;
-            border: 1px solid rgba(255,255,255,.25);
             border-radius: 23px;
             padding: 30px 35px;
             display: flex;
@@ -128,18 +101,6 @@
             justify-content: space-between;
             gap: 20px;
             overflow: hidden;
-            box-shadow: 0 12px 28px rgba(25,69,43,.17);
-            position: relative;
-        }
-
-        .lesson-header::after {
-            content: "🌄";
-            position: absolute;
-            right: 115px;
-            bottom: -18px;
-            font-size: 105px;
-            opacity: .15;
-            pointer-events: none;
         }
 
         .header-tag {
@@ -152,8 +113,6 @@
         .lesson-header h1 {
             font-size: clamp(23px, 4vw, 34px);
             margin: 9px 0;
-            position: relative;
-            z-index: 1;
         }
 
         .lesson-header p {
@@ -161,8 +120,6 @@
             font-size: 13px;
             line-height: 1.7;
             max-width: 650px;
-            position: relative;
-            z-index: 1;
         }
 
         .header-icon {
@@ -174,17 +131,13 @@
             display: grid;
             place-items: center;
             font-size: 46px;
-            position: relative;
-            z-index: 1;
         }
 
         .progress-card {
-            background: rgba(255,253,247,.96);
-            border: 1px solid rgba(255,255,255,.8);
+            background: var(--white);
             border-radius: 17px;
             padding: 17px 22px;
             margin-top: 20px;
-            box-shadow: 0 7px 20px rgba(39,75,45,.07);
         }
 
         .progress-top {
@@ -220,50 +173,27 @@
         }
 
         .character-card {
-            background: rgba(232,239,223,.96);
+            background: #e8efdf;
             border: 1px solid #dce6d2;
             border-radius: 22px;
             padding: 22px 15px;
             text-align: center;
             position: sticky;
-            top: 92px;
-            box-shadow: 0 10px 25px rgba(39,75,45,.09);
+            top: 20px;
         }
 
         .character-scene {
             min-height: 180px;
             display: grid;
             place-items: center;
-            background:
-                linear-gradient(180deg, #c6e2e5 0%, #e8edce 55%, #a4bd78 56%, #6e9856 100%);
+            background: #f5edda;
             border-radius: 18px;
             margin-bottom: 15px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .character-scene::before {
-            content: "☀️";
-            position: absolute;
-            top: 12px;
-            right: 17px;
-            font-size: 30px;
-        }
-
-        .character-scene::after {
-            content: "🌾  🌱  🌾";
-            position: absolute;
-            bottom: 8px;
-            font-size: 25px;
-            letter-spacing: 8px;
         }
 
         .character-emoji {
             font-size: 105px;
-            position: relative;
-            z-index: 1;
             animation: float 3s ease-in-out infinite;
-            filter: drop-shadow(0 5px 3px rgba(0,0,0,.13));
         }
 
         @keyframes float {
@@ -299,26 +229,10 @@
         }
 
         .dialogue-card {
-            background: rgba(255,253,247,.96);
-            border: 1px solid rgba(255,255,255,.85);
+            background: var(--white);
+            border: 1px solid #ebe5d6;
             border-radius: 22px;
             padding: 27px;
-            box-shadow: 0 10px 28px rgba(39,75,45,.09);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .dialogue-card::before {
-            content: "";
-            display: block;
-            height: 105px;
-            margin: -27px -27px 23px;
-            background:
-                linear-gradient(180deg, rgba(185,215,220,.25), rgba(255,253,247,.12)),
-                linear-gradient(150deg, transparent 37%, #8cae82 37.5%, #8cae82 53%, transparent 53.5%),
-                linear-gradient(210deg, transparent 34%, #668c67 34.5%, #668c67 55%, transparent 55.5%),
-                linear-gradient(180deg, #b9d8df 0%, #dce9ca 68%, #a6c17b 69%, #739954 100%);
-            border-radius: 22px 22px 0 0;
         }
 
         .dialogue-heading {
@@ -363,27 +277,13 @@
 
         .visual-card {
             margin-top: 19px;
-            background:
-                linear-gradient(100deg, rgba(247,240,223,.96), rgba(247,240,223,.82)),
-                linear-gradient(180deg, #b9d7dc, #a8c17e);
+            background: #f7f0df;
             border: 1px solid #eee2c7;
             border-radius: 19px;
             padding: 20px;
             display: flex;
             align-items: center;
             gap: 17px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .visual-card::after {
-            content: "🌾  🌱  🌾";
-            position: absolute;
-            right: 12px;
-            bottom: -5px;
-            font-size: 30px;
-            opacity: .22;
-            pointer-events: none;
         }
 
         .visual-icon {
@@ -391,38 +291,30 @@
             height: 67px;
             flex-shrink: 0;
             background: #fffaf0;
-            border: 1px solid rgba(139,98,69,.12);
             border-radius: 17px;
             display: grid;
             place-items: center;
             font-size: 37px;
-            position: relative;
-            z-index: 1;
         }
 
         .visual-card h3 {
             color: #76553b;
             font-size: 14px;
             margin-bottom: 5px;
-            position: relative;
-            z-index: 1;
         }
 
         .visual-card p {
             color: #88755f;
             font-size: 12px;
             line-height: 1.6;
-            position: relative;
-            z-index: 1;
         }
 
         .video-card {
-            background: rgba(255,253,247,.97);
+            background: var(--white);
             border: 1px solid #ebe5d6;
             border-radius: 22px;
             padding: 22px;
             margin-top: 19px;
-            box-shadow: 0 9px 25px rgba(39,75,45,.07);
         }
 
         .video-heading {
@@ -479,12 +371,11 @@
         }
 
         .points-card {
-            background: rgba(255,253,247,.97);
+            background: var(--white);
             border: 1px solid #ebe5d6;
             border-radius: 19px;
             padding: 22px;
             margin-top: 19px;
-            box-shadow: 0 9px 25px rgba(39,75,45,.07);
         }
 
         .points-card h3 {
@@ -513,12 +404,11 @@
         }
 
         .objectives {
-            background: rgba(232,239,223,.97);
+            background: #e8efdf;
             border: 1px solid #dce6d2;
             border-radius: 19px;
             padding: 20px 22px;
             margin-top: 19px;
-            box-shadow: 0 8px 22px rgba(39,75,45,.06);
         }
 
         .objectives h3 {
@@ -548,11 +438,6 @@
             padding: 13px 21px;
             font-size: 12px;
             font-weight: 900;
-            transition: .2s;
-        }
-
-        .control-button:hover:not(:disabled) {
-            transform: translateY(-2px);
         }
 
         .previous {
@@ -563,7 +448,6 @@
         .next {
             background: var(--green);
             color: white;
-            box-shadow: 0 5px 13px rgba(40,92,58,.18);
         }
 
         .control-button:disabled {
@@ -573,7 +457,7 @@
 
         .finish {
             display: none;
-            background: rgba(232,239,223,.98);
+            background: #e8efdf;
             border: 1px solid #dce6d2;
             border-radius: 20px;
             padding: 25px;
@@ -618,11 +502,10 @@
             color: var(--green);
             font-size: 12px;
             font-weight: 900;
-            background: rgba(255,253,247,.97);
+            background: var(--white);
             border: 1px solid #e9e4d6;
             padding: 12px 16px;
             border-radius: 13px;
-            box-shadow: 0 5px 15px rgba(39,75,45,.06);
         }
 
         footer {
@@ -632,7 +515,6 @@
             padding: 23px;
             font-size: 12px;
             line-height: 1.8;
-            margin-top: 15px;
         }
 
         @media(max-width:760px) {
@@ -668,11 +550,6 @@
                 font-size: 58px;
             }
 
-            .character-scene::after {
-                font-size: 13px;
-                letter-spacing: 2px;
-            }
-
             .lesson-header {
                 padding: 24px;
             }
@@ -685,14 +562,6 @@
         }
 
         @media(max-width:480px) {
-            .brand {
-                font-size: 17px;
-            }
-
-            .back-link {
-                font-size: 11px;
-            }
-
             .header-icon {
                 display: none;
             }
@@ -701,14 +570,8 @@
                 padding: 19px;
             }
 
-            .dialogue-card::before {
-                margin: -19px -19px 20px;
-                height: 85px;
-            }
-
             .speech-bubble {
                 padding: 18px;
-                font-size: 13px;
             }
 
             .visual-card {
