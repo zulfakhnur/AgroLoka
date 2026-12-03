@@ -6,7 +6,7 @@ class MateriController extends Controller
 {
     private function daftarMateri(): array
     {
-        return [
+        $materi = [
             [
                 'slug' => 'pengenalan-pengolahan-tanah',
                 'nomor' => '01',
@@ -513,6 +513,68 @@ class MateriController extends Controller
                 ]
             ]
         ];
+
+        $pengayaan = [
+            'pengenalan-pengolahan-tanah' => [
+                'judul' => 'Memahami tanah sebagai tempat hidup',
+                'paragraf' => [
+                    'Tanah terbentuk melalui proses alam yang berlangsung sangat lama. Batuan mengalami pelapukan karena perubahan suhu, air, angin, dan aktivitas organisme. Dalam proses tersebut, bahan organik dari sisa makhluk hidup bercampur dengan mineral sehingga terbentuk tanah dengan karakteristik yang berbeda-beda.',
+                    'Setiap jenis tanah memiliki kemampuan yang berbeda dalam menyimpan air, menyediakan udara, dan mendukung perkembangan akar. Tanah berpasir cenderung lebih cepat meloloskan air, sedangkan tanah liat dapat menahan air lebih lama. Tanah yang baik untuk budidaya umumnya memiliki keseimbangan antara fraksi pasir, debu, dan liat.',
+                    'Pengolahan tanah bukan sekadar membalik atau menggemburkan tanah. Kegiatan ini perlu mempertimbangkan kondisi tanah, jenis tanaman, ketersediaan air, serta keberadaan organisme yang bermanfaat. Pengolahan yang terlalu sering atau terlalu dalam dapat merusak struktur tanah dan mempercepat kehilangan bahan organik.'
+                ],
+                'catatan' => 'Amati kondisi tanah sebelum mengolahnya. Remas segenggam tanah yang sedikit lembap: tanah yang membentuk gumpalan tetapi mudah diremahkan sering menunjukkan kondisi struktur yang cukup baik.'
+            ],
+            'sanitasi-dan-syarat-lahan' => [
+                'judul' => 'Membangun kebiasaan sanitasi lahan',
+                'paragraf' => [
+                    'Sanitasi lahan sebaiknya dilakukan secara terencana, bukan hanya membersihkan lahan sesaat sebelum penanaman. Pemeriksaan dapat dimulai dengan mengamati gulma, sisa tanaman, sampah, genangan air, serta tanda-tanda serangan hama dan penyakit. Hasil pemeriksaan membantu menentukan bagian lahan yang perlu ditangani lebih dahulu.',
+                    'Sampah organik yang sehat dapat dimanfaatkan sebagai bahan kompos setelah melalui pengelolaan yang tepat. Namun, sisa tanaman yang terserang penyakit tidak boleh langsung dicampurkan ke kompos biasa karena dapat menjadi sumber penyebaran organisme penyebab penyakit. Sampah anorganik perlu dipilah dan dibawa ke tempat pengelolaan yang sesuai.',
+                    'Kesesuaian lahan juga dipengaruhi oleh sumber air, drainase, intensitas cahaya matahari, kemiringan, dan riwayat penggunaan lahan. Sebelum menanam, periksa apakah air dapat mengalir dengan baik dan apakah lokasi aman dari pencemaran. Kebutuhan setiap jenis sayuran dapat berbeda sehingga kondisi lahan perlu disesuaikan dengan tanaman yang akan dibudidayakan.'
+                ],
+                'catatan' => 'Biasakan melakukan pemeriksaan lahan dari satu sisi ke sisi lain secara sistematis. Catat gulma, sampah, genangan, dan tanaman sakit agar tidak ada bagian yang terlewat.'
+            ],
+            'sistem-pengolahan-lahan' => [
+                'judul' => 'Menentukan bentuk lahan sesuai kebutuhan',
+                'paragraf' => [
+                    'Bedengan merupakan bagian lahan yang dibuat lebih tinggi daripada saluran di sekitarnya. Bentuk ini memudahkan pengaturan area tanam, pemeliharaan, dan aliran air. Bedengan dapat membantu mengurangi risiko genangan apabila saluran drainase dibuat dan dirawat dengan baik.',
+                    'Sistem larikan memusatkan pengolahan pada jalur tertentu yang akan digunakan untuk menanam. Sistem ini dapat diterapkan ketika tanaman ditanam dalam barisan atau ketika seluruh permukaan lahan tidak perlu diolah secara intensif. Jalur tanam harus dibuat dengan ukuran dan jarak yang sesuai dengan karakter tanaman.',
+                    'Penambahan pupuk kandang atau bahan organik perlu memperhatikan tingkat kematangan bahan, kebutuhan tanaman, dan kondisi tanah. Pupuk kandang yang belum matang dapat menimbulkan panas atau membawa biji gulma. Setelah diberikan, bahan organik dicampurkan secara merata sesuai kebutuhan agar tidak terkumpul pada satu titik.'
+                ],
+                'catatan' => 'Sebelum membentuk bedengan atau larikan, tentukan arah aliran air dan akses untuk berjalan maupun merawat tanaman. Tata letak yang baik akan mempermudah pekerjaan berikutnya.'
+            ],
+            'syarat-dan-alat-pengolahan-mekanis' => [
+                'judul' => 'Menggunakan mesin secara aman dan tepat',
+                'paragraf' => [
+                    'Pengolahan mekanis dapat mempercepat pekerjaan, tetapi tidak semua lahan cocok untuk dilalui mesin. Pemeriksaan awal perlu mencakup kemiringan, lebar akses, kondisi permukaan, keberadaan batu, tunggul, akar, serta saluran air. Operator juga harus memastikan area kerja bebas dari orang atau benda yang dapat membahayakan.',
+                    'Kelembapan tanah menentukan apakah tanah mudah dipotong, dibalik, atau dihancurkan oleh alat. Tanah yang terlalu kering dapat sangat keras, sedangkan tanah yang terlalu basah dapat melekat pada alat dan mengalami pemadatan. Kondisi paling sesuai bergantung pada jenis tanah, alat, dan tujuan pengolahan.',
+                    'Alat primer seperti bajak digunakan untuk pekerjaan awal, misalnya memotong, membuka, dan membalik tanah. Alat sekunder seperti garu digunakan setelahnya untuk menghancurkan bongkahan dan meratakan permukaan. Pemilihan alat harus mengikuti kebutuhan pekerjaan, bukan sekadar menggunakan mesin yang tersedia.',
+                    'Keselamatan kerja harus menjadi prioritas. Operator perlu memahami petunjuk penggunaan mesin, memeriksa kondisi alat sebelum bekerja, menggunakan perlengkapan keselamatan, dan mematikan mesin sebelum melakukan pemeriksaan atau pembersihan pada bagian yang bergerak.'
+                ],
+                'catatan' => 'Jangan mengoperasikan traktor tanpa pelatihan dan pengawasan yang memadai. Periksa area kerja, kondisi mesin, dan petunjuk keselamatan sebelum memulai.'
+            ],
+            'pola-pengolahan-tanah' => [
+                'judul' => 'Merencanakan jalur kerja yang efisien',
+                'paragraf' => [
+                    'Pola pengolahan tanah merupakan rencana jalur yang diikuti alat selama bekerja. Perencanaan dilakukan dengan memperhatikan bentuk dan ukuran lahan, posisi pintu masuk, saluran, arah kemiringan, serta jenis alat yang digunakan. Rencana jalur membantu operator bekerja secara teratur dari awal hingga akhir.',
+                    'Waktu berbelok, berpindah jalur, dan mengangkat alat termasuk waktu yang tidak secara langsung digunakan untuk mengolah tanah. Pola yang baik berusaha mengurangi kegiatan tersebut tanpa mengorbankan keselamatan dan kualitas hasil. Jalur juga perlu dirancang agar seluruh permukaan yang menjadi target dapat terjangkau.',
+                    'Pola spiral, tepi, tengah, dan alfa merupakan beberapa contoh pola yang dapat dipelajari. Setiap pola memiliki urutan gerak yang berbeda. Pemilihannya perlu disesuaikan dengan kondisi lahan dan petunjuk penggunaan alat, karena tidak ada satu pola yang selalu paling tepat untuk semua keadaan.',
+                    'Setelah pengolahan selesai, periksa hasilnya. Pastikan tidak ada bagian yang tertinggal, bongkahan besar yang mengganggu, atau bagian yang terolah berulang secara berlebihan. Evaluasi hasil dapat menjadi dasar untuk memperbaiki rencana kerja pada kegiatan berikutnya.'
+                ],
+                'catatan' => 'Sebelum mulai bekerja, gambarkan bentuk lahan secara sederhana lalu tentukan jalur masuk, arah lintasan, dan titik berbelok. Rencana sederhana dapat mengurangi kebingungan saat pengolahan.'
+            ],
+        ];
+
+        foreach ($materi as &$bab) {
+            $bab['pengayaan'] = $pengayaan[$bab['slug']] ?? [
+                'judul' => 'Wawasan tambahan',
+                'paragraf' => [],
+                'catatan' => ''
+            ];
+        }
+
+        unset($bab);
+
+        return $materi;
     }
 
     public function index()
