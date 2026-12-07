@@ -39,4 +39,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/materi/{slug}', [MateriController::class, 'show'])
         ->name('materi.show');
 
+    Route::get('/simulasi/bedah-tanah', function () {
+        return view('simulasi.bedah-tanah');
+    })->name('simulasi.bedah-tanah');
+
+    Route::get('/simulasi/bersihkan-lahan', function () {
+        return view('simulasi.bersihkan-lahan');
+    })->name('simulasi.bersihkan-lahan');
 });

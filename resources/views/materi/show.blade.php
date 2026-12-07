@@ -961,6 +961,18 @@
                     Kembali ke Daftar Materi
                 </a>
 
+                @if($subbab['slug'] === 'pengenalan-pengolahan-tanah')
+                    <a href="{{ route('simulasi.bedah-tanah') }}">
+                        Coba Simulasi: Bedah Tanah
+                    </a>
+                @endif
+
+                @if($subbab['slug'] === 'sanitasi-dan-syarat-lahan')
+                    <a href="{{ route('simulasi.bersihkan-lahan') }}">
+                        Coba Simulasi: Bersihkan Lahan
+                    </a>
+                @endif
+
             </div>
 
             <div class="chapter-navigation">

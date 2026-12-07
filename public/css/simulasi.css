@@ -1,0 +1,183 @@
+/* ========== 1. WARNA DAN DASAR HALAMAN ========== */
+:root {
+    --hijau: #285C3A;
+    --hijau-muda: #E5EDDF;
+    --krem: #F5EEDC;
+    --terang: #FFFCF4;
+    --cokelat: #8B6245;
+    --teks: #26392C;
+    --ok: #4C8C4A;
+    --warn: #E0A33A;
+    --bad: #C65A3A;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--krem);
+    color: var(--teks);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+.wrap { max-width: 1200px; margin: 0 auto; padding: 16px; }
+h2    { font-size: 1rem; margin: 0 0 10px; }
+
+
+/* ========== 2. KARTU MISI (BAGIAN ATAS) ========== */
+.misi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--hijau);
+    color: #fff;
+    border-radius: 14px;
+    padding: 12px 18px;
+}
+
+.misi p  { margin: 2px 0 0; font-size: .9rem; }
+.status  { font-size: .95rem; white-space: nowrap; }
+.bintang { color: #F2B84B; font-size: 1.3rem; margin-left: 6px; }
+
+
+/* ========== 3. TATA LETAK 3 KOLOM ========== */
+.grid {
+    display: grid;
+    grid-template-columns: 300px 1fr 260px;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.card {
+    background: var(--terang);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 8px 24px rgba(49, 67, 43, .1);
+}
+
+.scene { padding: 6px; }
+svg    { width: 100%; height: auto; display: block; border-radius: 10px; }
+
+
+/* ========== 4. PANEL KIRI: BARIS OBJEK ========== */
+.objek {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--hijau-muda);
+}
+
+.objek b {
+    display: block;
+    margin-bottom: 4px;
+    font-size: .9rem;
+}
+
+.objek select {
+    width: 100%;
+    margin-bottom: 4px;
+    padding: 7px;
+    font: inherit;
+    font-size: .85rem;
+    border: 2px solid var(--hijau-muda);
+    border-radius: 8px;
+    background: #fff;
+}
+
+
+/* ========== 5. PANEL KANAN: METER DAN PAK TANI ========== */
+.meter { margin-bottom: 10px; }
+
+.meter .nama {
+    display: flex;
+    justify-content: space-between;
+    font-size: .85rem;
+}
+
+.batang {
+    height: 12px;
+    background: var(--hijau-muda);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.isi {
+    height: 100%;
+    width: 0;
+    border-radius: 8px;
+    transition: width .6s;
+}
+
+.isi.ok   { background: var(--ok); }
+.isi.warn { background: var(--warn); }
+.isi.bad  { background: var(--bad); }
+
+.bubble {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-top: 12px;
+    padding: 10px;
+    background: var(--hijau-muda);
+    border-radius: 12px;
+    font-size: .88rem;
+}
+
+.bubble span { font-size: 1.6rem; }
+.bubble p    { margin: 0; }
+
+
+/* ========== 6. TOMBOL DAN DIALOG TEBAK ========== */
+.aksi {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 14px;
+}
+
+.aksi button,
+dialog button {
+    font: inherit;
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 22px;
+    background: var(--cokelat);
+    color: #fff;
+    cursor: pointer;
+}
+
+.aksi .utama { background: var(--hijau); font-weight: 700; }
+
+dialog {
+    border: 0;
+    border-radius: 14px;
+    padding: 20px;
+    max-width: 360px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .3);
+}
+
+dialog button {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    background: var(--hijau-muda);
+    color: var(--teks);
+    text-align: left;
+}
+
+
+/* ========== 7. AKSESIBILITAS DAN LAYAR KECIL ========== */
+button:focus-visible,
+select:focus-visible {
+    outline: 3px solid #F2B84B;
+    outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
