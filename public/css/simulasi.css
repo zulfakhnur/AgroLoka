@@ -1,3 +1,5 @@
+/* ===== CSS BERSAMA UNTUK SIMULASI (taruh di public/css/simulasi.css) ===== */
+
 /* ========== 1. WARNA DAN DASAR HALAMAN ========== */
 :root {
     --hijau: #285C3A;
@@ -180,4 +182,42 @@ select:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
+}
+
+
+/* ========== 8. KONTROL TAMBAHAN (tombol pilihan, slider, kotak centang, dropdown) ========== */
+.lbl { margin: 12px 0 6px; font-size: .85rem; color: #5d6b5f; }
+.seg { display: grid; gap: 8px; }
+
+.seg button {
+    padding: 9px 10px;
+    border: 2px solid var(--hijau-muda);
+    background: #fff;
+    border-radius: 10px;
+    font: inherit;
+    font-size: .88rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.seg button[aria-pressed="true"] {
+    border-color: var(--hijau);
+    background: var(--hijau-muda);
+    font-weight: 700;
+}
+
+.cek { display: flex; gap: 8px; margin-top: 10px; font-size: .9rem; cursor: pointer; }
+
+.slider { margin-top: 10px; }
+.slider label { display: flex; justify-content: space-between; font-size: .85rem; }
+.slider input { width: 100%; }
+
+.pilih {
+    width: 100%;
+    padding: 7px;
+    font: inherit;
+    font-size: .85rem;
+    border: 2px solid var(--hijau-muda);
+    border-radius: 8px;
+    background: #fff;
 }

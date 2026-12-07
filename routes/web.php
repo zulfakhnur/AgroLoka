@@ -46,4 +46,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/simulasi/bersihkan-lahan', function () {
         return view('simulasi.bersihkan-lahan');
     })->name('simulasi.bersihkan-lahan');
+
+    Route::get('/simulasi/bentuk-lahan', function () {
+        return view('simulasi.bentuk-lahan');
+    })->name('simulasi.bentuk-lahan');
 });

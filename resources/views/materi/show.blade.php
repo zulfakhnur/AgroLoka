@@ -973,6 +973,11 @@
                     </a>
                 @endif
 
+                @if($subbab['slug'] === 'sistem-pengolahan-lahan')
+                    <a href="{{ route('simulasi.bentuk-lahan') }}">
+                        Coba Simulasi: Bentuk Lahanmu
+                    </a>
+                @endif
             </div>
 
             <div class="chapter-navigation">
