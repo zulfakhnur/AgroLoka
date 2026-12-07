@@ -299,6 +299,8 @@
         }
 
         .speech-bubble {
+            text-align: justify;
+            text-justify: inter-word;
             background: #edf3e8;
             border: 1px solid #dfe9d7;
             padding: clamp(25px, 4vw, 48px);
@@ -398,6 +400,8 @@
             color: #5d594c;
             font-size: 18px;
             line-height: 1.9;
+            text-align: justify;
+            text-justify: inter-word;
         }
 
         .farmer-note {
@@ -409,6 +413,7 @@
             color: #6f5139;
             font-size: 17px;
             line-height: 1.8;
+            text-align: justify;
         }
 
         .objectives {
@@ -659,6 +664,7 @@
                 padding: 22px 19px;
                 font-size: 18px;
                 line-height: 1.85;
+                text-align: justify;
             }
 
             .visual-card {
@@ -835,10 +841,10 @@
 
             </article>
 
-            <article class="points-card">
+            <article class="points-card" id="rememberCard" style="display:none">
 
                 <h3 class="section-heading">
-                    🌿 Hal Penting yang Perlu Diingat
+                    🌿 Hal yang Perlu Diingat
                 </h3>
 
                 <ul class="points-list" id="pointsList">
@@ -854,7 +860,7 @@
 
             @if(!empty($subbab['pengayaan']['paragraf']))
 
-                <article class="enrichment-card">
+                <article class="enrichment-card" id="enrichmentCard" style="display:none">
 
                     <h3 class="section-heading">
                         📖 {{ $subbab['pengayaan']['judul'] }}
@@ -877,7 +883,7 @@
 
             @endif
 
-            <article class="objectives">
+            <article class="objectives" id="objectivesCard" style="display:none">
 
                 <h3 class="section-heading">
                     🎯 Tujuan Pembelajaran
@@ -1049,6 +1055,9 @@
     const stepLabel = document.getElementById('stepLabel');
 
     const finishPanel = document.getElementById('finishPanel');
+    const rememberCard = document.getElementById('rememberCard');
+    const enrichmentCard = document.getElementById('enrichmentCard');
+    const objectivesCard = document.getElementById('objectivesCard');
 
     function tampilkanLangkah() {
         const data = langkah[posisi];
@@ -1090,12 +1099,24 @@
 
         previousButton.disabled = posisi === 0;
 
+        nextButton.disabled = false;
+
         nextButton.textContent =
             posisi === langkah.length - 1
                 ? 'Selesaikan Materi ✓'
                 : 'Selanjutnya →';
 
         finishPanel.style.display = 'none';
+
+        const bagianTerakhir = posisi === langkah.length - 1;
+
+        rememberCard.style.display = bagianTerakhir ? 'block' : 'none';
+
+        if (enrichmentCard) {
+            enrichmentCard.style.display = bagianTerakhir ? 'block' : 'none';
+        }
+
+        objectivesCard.style.display = bagianTerakhir ? 'block' : 'none';
     }
 
     previousButton.addEventListener('click', function() {
