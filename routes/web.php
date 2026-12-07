@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MateriController;
+use App\Http\Controllers\LatihanSoalController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -25,6 +26,10 @@ Route::middleware('guest')->group(function () {
 
 });
 
+Route::get('/soal-latihan/{nomor}', [LatihanSoalController::class, 'show'])
+    ->where('nomor', '0?[1-5]')
+    ->name('agroloka.soal');
+    
 Route::middleware('auth')->group(function () {
 
     Route::post('/keluar', [AuthController::class, 'keluar'])
