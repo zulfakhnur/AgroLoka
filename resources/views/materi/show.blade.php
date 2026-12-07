@@ -966,6 +966,10 @@
                 <a href="{{ route('materi.index') }}">
                     Kembali ke Daftar Materi
                 </a>
+                <a href="{{ route('agroloka.soal', str_pad($subbab['nomor'], 2, '0', STR_PAD_LEFT)) }}"
+                   class="btn-latihan">
+                    Ayo Latihan
+                </a>
 
                 @if($subbab['slug'] === 'pengenalan-pengolahan-tanah')
                     <a href="{{ route('simulasi.bedah-tanah') }}">
