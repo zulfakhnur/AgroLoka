@@ -978,6 +978,12 @@
                         Coba Simulasi: Bentuk Lahanmu
                     </a>
                 @endif
+
+                @if($subbab['slug'] === 'syarat-dan-alat-pengolahan-mekanis')
+                    <a href="{{ route('simulasi.cek-lahan') }}">
+                        Coba Simulasi: Cek Lahan
+                    </a>
+                @endif
             </div>
 
             <div class="chapter-navigation">

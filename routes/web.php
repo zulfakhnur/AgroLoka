@@ -50,4 +50,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/simulasi/bentuk-lahan', function () {
         return view('simulasi.bentuk-lahan');
     })->name('simulasi.bentuk-lahan');
+
+    Route::get('/simulasi/cek-lahan', function () {
+        return view('simulasi.cek-lahan');
+    })->name('simulasi.cek-lahan');
 });
