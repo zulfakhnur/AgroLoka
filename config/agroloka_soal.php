@@ -7,7 +7,7 @@ return [
     '01' => [
         'judul' => 'Pengenalan Pengolahan Tanah',
         'kategori' => 'Dasar Pembelajaran',
-        'sapaan' => 'Hai, Sobat Tani! 🌾 Selamat datang di latihan soal pengenalan pengolahan tanah. Siap menguji pengetahuanmu?',
+        'sapaan' => 'Hai, Sobat Tani! Selamat datang di latihan soal pengenalan pengolahan tanah. Siap menguji pengetahuanmu?',
         'soal' => [
             [
                 'tanya' => 'Tujuan utama pengolahan tanah sebelum menanam sayuran adalah ...',
@@ -45,7 +45,7 @@ return [
     '02' => [
         'judul' => 'Sanitasi dan Syarat Lahan',
         'kategori' => 'Persiapan Lahan',
-        'sapaan' => 'Hai, Sobat Tani! 🌾 Selamat datang di latihan soal sanitasi dan syarat lahan. Siap menguji pengetahuanmu?',
+        'sapaan' => 'Hai, Sobat Tani! Selamat datang di latihan soal sanitasi dan syarat lahan. Siap menguji pengetahuanmu?',
         'soal' => [
             [
                 'tanya' => 'Tujuan sanitasi lahan adalah ...',
@@ -83,7 +83,7 @@ return [
     '03' => [
         'judul' => 'Sistem Pengolahan Lahan',
         'kategori' => 'Teknik Pengolahan',
-        'sapaan' => 'Hai, Sobat Tani! 🌾 Selamat datang di latihan soal sistem pengolahan lahan. Siap menguji pengetahuanmu?',
+        'sapaan' => 'Hai, Sobat Tani! Selamat datang di latihan soal sistem pengolahan lahan. Siap menguji pengetahuanmu?',
         'soal' => [
             [
                 'tanya' => 'Bedengan adalah ...',
@@ -121,7 +121,7 @@ return [
     '04' => [
         'judul' => 'Syarat Lahan dan Alat Pengolahan Mekanis',
         'kategori' => 'Alat dan Mesin Pertanian',
-        'sapaan' => 'Hai, Sobat Tani! 🌾 Selamat datang di latihan soal syarat lahan dan alat pengolahan mekanis. Siap menguji pengetahuanmu?',
+        'sapaan' => 'Hai, Sobat Tani! Selamat datang di latihan soal syarat lahan dan alat pengolahan mekanis. Siap menguji pengetahuanmu?',
         'soal' => [
             [
                 'tanya' => 'Sebelum lahan diolah dengan traktor, kondisi lahan yang perlu disiapkan adalah ...',
@@ -159,7 +159,7 @@ return [
     '05' => [
         'judul' => 'Pola Pengolahan Tanah',
         'kategori' => 'Teknik dan Efisiensi',
-        'sapaan' => 'Hai, Sobat Tani! 🌾 Selamat datang di latihan soal pola pengolahan tanah. Siap menguji pengetahuanmu?',
+        'sapaan' => 'Hai, Sobat Tani! Selamat datang di latihan soal pola pengolahan tanah. Siap menguji pengetahuanmu?',
         'soal' => [
             [
                 'tanya' => 'Tujuan menerapkan pola pengolahan tanah yang baik adalah ...',
