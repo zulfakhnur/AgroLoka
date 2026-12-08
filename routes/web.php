@@ -26,10 +26,6 @@ Route::middleware('guest')->group(function () {
 
 });
 
-Route::get('/soal-latihan/{nomor}', [LatihanSoalController::class, 'show'])
-    ->where('nomor', '0?[1-5]')
-    ->name('agroloka.soal');
-    
 Route::middleware('auth')->group(function () {
 
     Route::post('/keluar', [AuthController::class, 'keluar'])
@@ -43,7 +39,22 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/materi/{slug}', [MateriController::class, 'show'])
         ->name('materi.show');
+        Route::get('/soal-latihan/{nomor}/mulai', [LatihanSoalController::class, 'mulai'])
+        ->where('nomor', '0?[1-5]')
+        ->name('agroloka.soal.mulai');
 
+    Route::get('/soal-latihan/{nomor}', [LatihanSoalController::class, 'show'])
+        ->where('nomor', '0?[1-5]')
+        ->name('agroloka.soal');
+
+    Route::post('/soal-latihan/{nomor}/jawab', [LatihanSoalController::class, 'jawab'])
+        ->where('nomor', '0?[1-5]')
+        ->name('agroloka.soal.jawab');
+
+    Route::post('/soal-latihan/{nomor}/lanjut', [LatihanSoalController::class, 'lanjut'])
+        ->where('nomor', '0?[1-5]')
+        ->name('agroloka.soal.lanjut');
+        
     Route::get('/simulasi/bedah-tanah', function () {
         return view('simulasi.bedah-tanah');
     })->name('simulasi.bedah-tanah');
