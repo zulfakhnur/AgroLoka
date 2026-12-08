@@ -984,7 +984,7 @@
                         Coba Simulasi: Bentuk Lahanmu
                     </a>
                 @endif
-                <a href="{{ route('agroloka.soal', str_pad($subbab['nomor'], 2, '0', STR_PAD_LEFT)) }}"
+                <a href="{{ route('agroloka.soal.mulai', str_pad($subbab['nomor'], 2, '0', STR_PAD_LEFT)) }}"
                    class="btn-latihan">
                     Ayo Latihan
                 </a>
