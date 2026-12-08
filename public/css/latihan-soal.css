@@ -1,193 +1,755 @@
-/* AgroLoka - Latihan Soal (gaya visual novel) */
-:root{
-  --hijau:#1e9e2a; --hijau-tua:#14702a; --pill-1:#47c52f; --pill-2:#35b32b;
-  --merah:#d9483f; --teks:#14291a; --putih:#ffffff;
-  --font-judul:"Anton","Bebas Neue","Impact","Arial Narrow",sans-serif;
-  --mh:min(80vh,780px);--mw:calc(var(--mh)*0.938);--px:calc(var(--mw)*.97 + 2.5vw);
-  --font-isi:"DM Sans","Nunito","Segoe UI",Arial,sans-serif;
+/* =====================================================================
+   AgroLoka - Latihan Soal (gaya visual novel)
+   File: public/css/latihan-soal.css
+
+   Daftar isi:
+   1. Variabel dan reset
+   2. Latar belakang
+   3. Maskot
+   4. Kotak dialog (panel)
+   5. Teks dialog dan teks soal
+   6. Pilihan jawaban
+   7. Kotak pembahasan
+   8. Petunjuk kecil
+   9. Layar hasil
+  10. Label dan tombol tambahan
+  11. Responsif (layar sentuh, tablet, HP)
+  12. Kurangi gerakan
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. VARIABEL DAN RESET
+   ===================================================================== */
+:root {
+  /* warna */
+  --hijau: #1e9e2a;
+  --hijau-tua: #14702a;
+  --pill-1: #47c52f;
+  --pill-2: #35b32b;
+  --merah: #d9483f;
+  --teks: #14291a;
+  --putih: #ffffff;
+
+  /* huruf */
+  --font-judul: "Anton", "Bebas Neue", "Impact", "Arial Narrow", sans-serif;
+  --font-isi: "DM Sans", "Nunito", "Segoe UI", Arial, sans-serif;
+
+  /* ukuran maskot dan posisi kotak dialog di sebelah kanannya */
+  --mh: min(80vh, 780px);
+  --mw: calc(var(--mh) * 0.938);
+  --px: calc(var(--mw) * .97 + 2.5vw);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:#1d4d2b;font-family:var(--font-isi);color:var(--teks)}
 
-.stage{position:fixed;inset:0;overflow:hidden}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-/* ---------- Latar belakang ---------- */
-.bg{position:absolute;inset:-4%;background:url("../img/latihan/background.jpg") center bottom/cover no-repeat;
-  animation:kenburns 40s ease-in-out infinite alternate;will-change:transform}
-@keyframes kenburns{from{transform:scale(1) translateX(0)}to{transform:scale(1.09) translateX(-1.5%)}}
-.glow{position:absolute;left:50%;top:38%;width:46vmax;height:46vmax;transform:translate(-50%,-50%);
-  background:radial-gradient(circle,rgba(255,238,160,.55),rgba(255,238,160,0) 62%);
-  mix-blend-mode:screen;animation:glow 6s ease-in-out infinite alternate;pointer-events:none}
-@keyframes glow{from{opacity:.45;transform:translate(-50%,-50%) scale(.92)}to{opacity:.9;transform:translate(-50%,-50%) scale(1.08)}}
-.particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.particles span{position:absolute;bottom:-8%;font-size:20px;opacity:0;animation:naik linear infinite}
-@keyframes naik{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.85}
-  100%{transform:translate(var(--dx),-115vh) rotate(360deg);opacity:0}}
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #1d4d2b;
+  font-family: var(--font-isi);
+  color: var(--teks);
+}
 
-/* ---------- Maskot ---------- */
-.m-in{position:absolute;left:-1vw;bottom:-3vh;height:var(--mh);aspect-ratio:1215/1295;
-  animation:masuk 1s cubic-bezier(.2,.9,.3,1.15) both;pointer-events:none}
-.m-react{width:100%;height:100%;transform-origin:50% 100%}
-.m-react img{width:100%;height:100%;object-fit:contain;display:block;transform-origin:50% 100%;
-  animation:napas 3.4s ease-in-out infinite;filter:drop-shadow(0 12px 14px rgba(0,0,0,.28))}
-@keyframes masuk{from{transform:translateX(-110%) rotate(-4deg);opacity:0}to{transform:translateX(0) rotate(0);opacity:1}}
-@keyframes napas{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-1.2%) scale(1.012,1.02)}}
-.m-react.hop{animation:lompat .7s cubic-bezier(.3,.8,.4,1)}
-.m-react.shake{animation:geleng .6s ease-in-out}
-@keyframes lompat{0%{transform:translateY(0)}35%{transform:translateY(-7%) rotate(-2deg)}60%{transform:translateY(0) scale(1.03,.97)}80%{transform:translateY(-2%)}100%{transform:translateY(0)}}
-@keyframes geleng{0%,100%{transform:rotate(0)}20%{transform:rotate(-2.5deg)}40%{transform:rotate(2.5deg)}60%{transform:rotate(-1.5deg)}80%{transform:rotate(1deg)}}
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
 
-/* ---------- Panel dialog ---------- */
-.panel{position:absolute;left:calc(var(--px));bottom:6vh;width:min(calc(100vw - var(--px) - 3vw),720px);max-height:88vh;overflow:auto;
-  background:rgba(255,255,255,.97);border:6px solid var(--hijau);border-radius:38px;padding:24px 30px 16px;
-  box-shadow:0 18px 50px rgba(0,0,0,.28),0 0 0 6px rgba(255,255,255,.18);scrollbar-width:thin}
-.panel.pop{animation:muncul .45s cubic-bezier(.2,.9,.3,1.25) both}
-@keyframes muncul{from{opacity:0;transform:translateY(26px) scale(.92)}to{opacity:1;transform:none}}
 
-.dialog,.tanya{font-family:var(--font-judul);font-weight:400;font-size:clamp(1.35rem,2.5vw,2.1rem);
-  line-height:1.18;letter-spacing:.2px;color:#0c0c0c}
-.tanya{text-align:center}
-.dialog{min-height:3.6em}
+/* =====================================================================
+   2. LATAR BELAKANG
+   ===================================================================== */
+.bg {
+  position: absolute;
+  inset: -4%;
+  background: url("../img/latihan/background.jpg") center bottom / cover no-repeat;
+  animation: kenburns 40s ease-in-out infinite alternate;
+  will-change: transform;
+}
 
-.opsi{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:18px}
-.opt{width:100%;display:flex;align-items:center;gap:14px;border:0;cursor:pointer;color:#0b1f10;
-  font:500 clamp(.92rem,1.5vw,1.08rem)/1.3 var(--font-isi);text-align:left;padding:12px 18px;border-radius:18px;
-  background:linear-gradient(180deg,var(--pill-1),var(--pill-2));box-shadow:0 3px 0 rgba(20,112,42,.45);
-  opacity:0;transform:translateY(14px);transition:transform .15s,box-shadow .15s,background .25s,opacity .3s,filter .25s}
-.opt.tampil{opacity:1;transform:none;animation:opsi-in .4s ease both}
-@keyframes opsi-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.opt:hover:not(:disabled){transform:translateY(-2px) scale(1.012);box-shadow:0 6px 0 rgba(20,112,42,.45);filter:brightness(1.05)}
-.opt:focus-visible{outline:4px solid #ffe36b;outline-offset:2px}
-.huruf{flex:0 0 32px;height:32px;border-radius:50%;background:#fff;color:var(--hijau-tua);display:grid;place-items:center;
-  font:800 .95rem var(--font-isi);box-shadow:inset 0 0 0 3px rgba(255,255,255,.6);transition:all .25s}
-.lbl{flex:1}
-.opt:disabled{cursor:default}
-.opt.benar{background:linear-gradient(180deg,#1b8f2c,#146f23);color:#fff;animation:denyut .6s ease}
-.opt.benar .huruf{background:#fff;color:#146f23}
-.opt.benar .huruf::before{content:"✓";font-size:1.1rem}
-.opt.benar .huruf span{display:none}
-.opt.salah{background:linear-gradient(180deg,#e8645b,var(--merah));color:#fff;animation:geleng-opsi .5s ease}
-.opt.salah .huruf{color:var(--merah)}
-.opt.salah .huruf::before{content:"✕";font-size:1rem}
-.opt.salah .huruf span{display:none}
-.opt.redup{opacity:.5;filter:saturate(.6)}
-@keyframes denyut{0%{transform:scale(1)}40%{transform:scale(1.035)}100%{transform:scale(1)}}
-@keyframes geleng-opsi{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+@keyframes kenburns {
+  from { transform: scale(1) translateX(0); }
+  to   { transform: scale(1.09) translateX(-1.5%); }
+}
 
-.umpan{margin-top:14px;border:3px solid var(--pill-2);border-radius:18px;padding:12px 18px;
-  font:500 clamp(.9rem,1.4vw,1.02rem)/1.5 var(--font-isi);background:#f3fff1;min-height:3.4em;display:none}
-.umpan.tampil{display:block;animation:muncul .35s ease both}
-.umpan.salah{border-color:var(--merah);background:#fff4f2}
+/* cahaya matahari di tengah layar */
+.glow {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  width: 46vmax;
+  height: 46vmax;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 238, 160, .55), rgba(255, 238, 160, 0) 62%);
+  mix-blend-mode: screen;
+  animation: glow 6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
 
-.hint{margin-top:12px;text-align:right;font:500 .82rem var(--font-isi);color:#1b2b1f;cursor:pointer;user-select:none;
-  opacity:0;transition:opacity .3s}
-.hint.tampil{opacity:1}
-.hint.kedip{animation:kedip 1.3s ease-in-out infinite}
-@keyframes kedip{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes glow {
+  from { opacity: .45; transform: translate(-50%, -50%) scale(.92); }
+  to   { opacity: .9;  transform: translate(-50%, -50%) scale(1.08); }
+}
 
-/* ---------- Hasil ---------- */
-.panel.hasil{width:min(calc(100vw - var(--px) - 3vw),740px)}
-.hasil .kecil{font-size:.95rem;color:#3a4f3f;font-weight:500}
-.hasil h2{font:800 clamp(1.5rem,3vw,2.3rem)/1.15 var(--font-isi);color:#12341c;margin:4px 0 16px}
-.skor-baris{display:flex;gap:22px;align-items:center}
-.skor-angka{font:800 clamp(3rem,7vw,5rem)/1 var(--font-isi);color:#12341c;min-width:2.4em}
-.skor-info{flex:1}
-.skor-info b{font-size:1.05rem}
-.bar{height:16px;border-radius:99px;background:#dcead8;overflow:hidden;margin:8px 0 6px}
-.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#1ea02a,#5ad43e);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
-.skor-info small{color:#4a5d4e}
-.hasil .pesan{margin-top:16px;font:500 1rem/1.55 var(--font-isi);color:#26402c}
-.aksi{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font:700 .92rem var(--font-isi);
-  padding:10px 20px;border-radius:99px;background:var(--hijau);color:#fff;box-shadow:0 3px 0 rgba(20,112,42,.5);transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn.putih{background:#fff;color:var(--hijau-tua);box-shadow:inset 0 0 0 2px var(--hijau)}
 
-/* ---------- Elemen tambahan ---------- */
-.pill{position:absolute;top:18px;right:20px;background:rgba(255,255,255,.92);color:var(--hijau-tua);font:700 .9rem var(--font-isi);
-  padding:8px 16px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.18);animation:muncul .5s ease both}
-.kembali{position:absolute;top:18px;left:20px;background:rgba(255,255,255,.92);color:var(--hijau-tua);text-decoration:none;
-  font:700 .9rem var(--font-isi);padding:8px 16px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:5}
-.kembali:hover{background:#fff}
+/* =====================================================================
+   3. MASKOT (diam, tanpa animasi)
+   ===================================================================== */
+.m-in {
+  position: absolute;
+  left: -1vw;
+  bottom: -3vh;
+  height: var(--mh);
+  aspect-ratio: 1215 / 1295;
+  pointer-events: none;
+}
 
-/* ---------- Responsif ---------- */
+.m-react {
+  width: 100%;
+  height: 100%;
+}
+
+.m-react img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .28));
+}
+
+
+/* =====================================================================
+   4. KOTAK DIALOG (panel)
+   ===================================================================== */
+.panel {
+  position: absolute;
+  left: calc(var(--px));
+  bottom: 6vh;
+  width: min(calc(100vw - var(--px) - 3vw), 720px);
+  max-height: 88vh;
+  overflow: auto;
+  padding: 24px 30px 16px;
+  background: rgba(255, 255, 255, .97);
+  border: 6px solid var(--hijau);
+  border-radius: 38px;
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, .28),
+    0 0 0 6px rgba(255, 255, 255, .18);
+  scrollbar-width: thin;
+}
+
+/* efek kotak muncul saat layar berganti */
+.panel.pop {
+  animation: muncul .45s cubic-bezier(.2, .9, .3, 1.25) both;
+}
+
+@keyframes muncul {
+  from { opacity: 0; transform: translateY(26px) scale(.92); }
+  to   { opacity: 1; transform: none; }
+}
+
+
+/* =====================================================================
+   5. TEKS DIALOG DAN TEKS SOAL
+   ===================================================================== */
+.dialog,
+.tanya {
+  font-family: var(--font-judul);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2.5vw, 2.1rem);
+  line-height: 1.18;
+  letter-spacing: .2px;
+  color: #0c0c0c;
+}
+
+.tanya {
+  text-align: center;
+}
+
+
+/* =====================================================================
+   6. PILIHAN JAWABAN
+   ===================================================================== */
+.opsi {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.opt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 18px;
+  background: linear-gradient(180deg, var(--pill-1), var(--pill-2));
+  box-shadow: 0 3px 0 rgba(20, 112, 42, .45);
+  color: #0b1f10;
+  font: 500 clamp(.92rem, 1.5vw, 1.08rem) / 1.3 var(--font-isi);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform .15s,
+    box-shadow .15s,
+    background .25s,
+    filter .25s;
+}
+
+.opt:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.012);
+  box-shadow: 0 6px 0 rgba(20, 112, 42, .45);
+  filter: brightness(1.05);
+}
+
+.opt:focus-visible {
+  outline: 4px solid #ffe36b;
+  outline-offset: 2px;
+}
+
+.opt:disabled {
+  cursor: default;
+}
+
+/* lingkaran huruf A, B, C, D */
+.huruf {
+  flex: 0 0 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .6);
+  color: var(--hijau-tua);
+  font: 800 .95rem var(--font-isi);
+  transition: all .25s;
+}
+
+.lbl {
+  flex: 1;
+}
+
+/* setelah menjawab: pilihan yang benar (hijau tua, tanda centang) */
+.opt.benar {
+  background: linear-gradient(180deg, #1b8f2c, #146f23);
+  color: #fff;
+  animation: denyut .6s ease;
+}
+
+.opt.benar .huruf {
+  background: #fff;
+  color: #146f23;
+}
+
+.opt.benar .huruf::before {
+  content: "✓";
+  font-size: 1.1rem;
+}
+
+.opt.benar .huruf span {
+  display: none;
+}
+
+/* setelah menjawab: pilihan yang salah (merah, tanda silang) */
+.opt.salah {
+  background: linear-gradient(180deg, #e8645b, var(--merah));
+  color: #fff;
+  animation: geleng-opsi .5s ease;
+}
+
+.opt.salah .huruf {
+  color: var(--merah);
+}
+
+.opt.salah .huruf::before {
+  content: "✕";
+  font-size: 1rem;
+}
+
+.opt.salah .huruf span {
+  display: none;
+}
+
+/* setelah menjawab: pilihan lain dibuat pudar */
+.opt.redup {
+  opacity: .5;
+  filter: saturate(.6);
+}
+
+@keyframes denyut {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.035); }
+  100% { transform: scale(1); }
+}
+
+@keyframes geleng-opsi {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-7px); }
+  50%      { transform: translateX(7px); }
+  75%      { transform: translateX(-4px); }
+}
+
+
+/* =====================================================================
+   7. KOTAK PEMBAHASAN
+   ===================================================================== */
+.umpan {
+  display: none;               /* tersembunyi sampai soal dijawab */
+  min-height: 3.4em;
+  margin-top: 14px;
+  padding: 12px 18px;
+  border: 3px solid var(--pill-2);
+  border-radius: 18px;
+  background: #f3fff1;
+  font: 500 clamp(.9rem, 1.4vw, 1.02rem) / 1.5 var(--font-isi);
+}
+
+.umpan.tampil {
+  display: block;
+  animation: muncul .35s ease both;
+}
+
+.umpan.salah {
+  border-color: var(--merah);
+  background: #fff4f2;
+}
+
+
+/* =====================================================================
+   8. PETUNJUK KECIL ("Klik salah satu jawaban")
+   ===================================================================== */
+.hint {
+  margin-top: 12px;
+  text-align: right;
+  color: #1b2b1f;
+  font: 500 .82rem var(--font-isi);
+  user-select: none;
+}
+
+
+/* =====================================================================
+   9. LAYAR HASIL
+   ===================================================================== */
+.panel.hasil {
+  width: min(calc(100vw - var(--px) - 3vw), 740px);
+}
+
+.hasil .kecil {
+  color: #3a4f3f;
+  font-size: .95rem;
+  font-weight: 500;
+}
+
+.hasil h2 {
+  margin: 4px 0 16px;
+  color: #12341c;
+  font: 800 clamp(1.5rem, 3vw, 2.3rem) / 1.15 var(--font-isi);
+}
+
+.hasil .pesan {
+  margin-top: 16px;
+  color: #26402c;
+  font: 500 1rem / 1.55 var(--font-isi);
+}
+
+/* angka skor di kiri, bar nilai di kanan */
+.skor-baris {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.skor-angka {
+  min-width: 2.4em;
+  color: #12341c;
+  font: 800 clamp(3rem, 7vw, 5rem) / 1 var(--font-isi);
+}
+
+.skor-info {
+  flex: 1;
+}
+
+.skor-info b {
+  font-size: 1.05rem;
+}
+
+.skor-info small {
+  color: #4a5d4e;
+}
+
+.bar {
+  height: 16px;
+  margin: 8px 0 6px;
+  border-radius: 99px;
+  background: #dcead8;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;                /* lebarnya diisi dari HTML: style="width: 80%" */
+  border-radius: 99px;
+  background: linear-gradient(90deg, #1ea02a, #5ad43e);
+  animation: isi-bar 1.4s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+@keyframes isi-bar {
+  from { width: 0; }
+}
+
+.aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+
+/* =====================================================================
+  10. LABEL DAN TOMBOL TAMBAHAN
+   ===================================================================== */
+
+/* tombol bulat hijau ("Lanjut", "Kembali ke materi") */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--hijau);
+  box-shadow: 0 3px 0 rgba(20, 112, 42, .5);
+  color: #fff;
+  font: 700 .92rem var(--font-isi);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .15s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn.putih {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--hijau);
+  color: var(--hijau-tua);
+}
+
+/* label "Materi 01" / "Soal 1 / 5" di kanan atas */
+.pill {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+  color: var(--hijau-tua);
+  font: 700 .9rem var(--font-isi);
+  animation: muncul .5s ease both;
+}
+
+/* tombol "Kembali ke materi" di kiri atas */
+.kembali {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  z-index: 5;
+  padding: 8px 16px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+  color: var(--hijau-tua);
+  font: 700 .9rem var(--font-isi);
+  text-decoration: none;
+}
+
+.kembali:hover {
+  background: #fff;
+}
+
+
+/* =====================================================================
+  11. RESPONSIF
+   ===================================================================== */
+
 /* dvh = tinggi layar yang benar-benar terlihat di HP/tablet (di luar bilah alamat) */
-@supports (height:100dvh){
-  :root{--mh:min(80dvh,780px)}
-  .panel{max-height:88dvh}
+@supports (height: 100dvh) {
+  :root {
+    --mh: min(80dvh, 780px);
+  }
+
+  .panel {
+    max-height: 88dvh;
+  }
 }
+
 /* layar sentuh: area ketuk lebih besar */
-@media (pointer:coarse){
-  .hint{padding:12px 4px 6px;font-size:.95rem}
-  .opt{min-height:52px}
+@media (pointer: coarse) {
+  .hint {
+    padding: 12px 4px 6px;
+    font-size: .95rem;
+  }
+
+  .opt {
+    min-height: 52px;
+  }
 }
 
-/* TABLET - landscape (mis. iPad 1024x768): maskot sedikit lebih kecil agar kotak dialog cukup lebar */
-@media (min-width:821px) and (max-width:1180px) and (orientation:landscape){
-  :root{--mh:66vh}
-  .panel{bottom:5vh;padding:20px 26px 14px}
-}
-@supports (height:100dvh){
-  @media (min-width:821px) and (max-width:1180px) and (orientation:landscape){:root{--mh:66dvh}}
+/* TABLET landscape (mis. iPad 1024x768): maskot sedikit lebih kecil agar kotak dialog cukup lebar */
+@media (min-width: 821px) and (max-width: 1180px) and (orientation: landscape) {
+  :root {
+    --mh: 66vh;
+  }
+
+  .panel {
+    bottom: 5vh;
+    padding: 20px 26px 14px;
+  }
 }
 
-/* TABLET - portrait (mis. iPad 768x1024): kotak dialog di atas, maskot di bawah */
-@media (min-width:600px) and (max-width:1100px) and (orientation:portrait){
-  :root{--mhm:38vh}
-  .m-in{left:-3vw;top:auto;bottom:-2vh;height:var(--mhm)}
-  .panel,.panel.hasil{left:5vw;right:5vw;width:auto;bottom:auto;
-    top:calc(78px + env(safe-area-inset-top,0px));
-    max-height:calc(100vh - 78px - var(--mhm) + 1vh - env(safe-area-inset-top,0px));
-    padding:26px 32px 16px;border-width:7px;border-radius:42px}
-  .dialog,.tanya{font-size:clamp(1.7rem,4.6vw,2.3rem)}
-  .opt{font-size:1.12rem;padding:15px 22px;border-radius:20px}
-  .huruf{flex-basis:36px;height:36px}
-  .umpan{font-size:1.05rem}
-  .pill,.kembali{top:calc(20px + env(safe-area-inset-top,0px))}
-  .pill{right:24px}.kembali{left:24px}
+@supports (height: 100dvh) {
+  @media (min-width: 821px) and (max-width: 1180px) and (orientation: landscape) {
+    :root {
+      --mh: 66dvh;
+    }
+  }
 }
 
-/* HP - portrait: kotak dialog di atas, maskot di bawah */
-@media (max-width:599px){
-  :root{--mhm:34vh}
-  .m-in{left:-5vw;top:auto;bottom:-2vh;height:var(--mhm)}
-  .panel,.panel.hasil{left:3vw;right:3vw;width:auto;bottom:auto;
-    top:calc(58px + env(safe-area-inset-top,0px));
-    max-height:calc(100vh - 58px - var(--mhm) + 1vh - env(safe-area-inset-top,0px));
-    padding:18px 18px 12px;border-width:5px;border-radius:28px}
-  .pill,.kembali{top:calc(12px + env(safe-area-inset-top,0px))}
-  .pill{right:12px}.kembali{left:12px}
+/* TABLET portrait (mis. iPad 768x1024): kotak dialog di atas, maskot di bawah */
+@media (min-width: 600px) and (max-width: 1100px) and (orientation: portrait) {
+  :root {
+    --mhm: 38vh;
+  }
+
+  .m-in {
+    left: -3vw;
+    top: auto;
+    bottom: -2vh;
+    height: var(--mhm);
+  }
+
+  .panel,
+  .panel.hasil {
+    left: 5vw;
+    right: 5vw;
+    top: calc(78px + env(safe-area-inset-top, 0px));
+    bottom: auto;
+    width: auto;
+    max-height: calc(100vh - 78px - var(--mhm) + 1vh - env(safe-area-inset-top, 0px));
+    padding: 26px 32px 16px;
+    border-width: 7px;
+    border-radius: 42px;
+  }
+
+  .dialog,
+  .tanya {
+    font-size: clamp(1.7rem, 4.6vw, 2.3rem);
+  }
+
+  .opt {
+    padding: 15px 22px;
+    border-radius: 20px;
+    font-size: 1.12rem;
+  }
+
+  .huruf {
+    flex-basis: 36px;
+    height: 36px;
+  }
+
+  .umpan {
+    font-size: 1.05rem;
+  }
+
+  .pill,
+  .kembali {
+    top: calc(20px + env(safe-area-inset-top, 0px));
+  }
+
+  .pill {
+    right: 24px;
+  }
+
+  .kembali {
+    left: 24px;
+  }
 }
-/* HP yang layarnya pendek (mis. 360x640): maskot sedikit lebih kecil agar kotak dialog lebih lega */
-@media (max-width:599px) and (max-height:700px){
-  :root{--mhm:27vh}
+
+/* HP portrait: kotak dialog di atas, maskot di bawah */
+@media (max-width: 599px) {
+  :root {
+    --mhm: 34vh;
+  }
+
+  .m-in {
+    left: -5vw;
+    top: auto;
+    bottom: -2vh;
+    height: var(--mhm);
+  }
+
+  .panel,
+  .panel.hasil {
+    left: 3vw;
+    right: 3vw;
+    top: calc(58px + env(safe-area-inset-top, 0px));
+    bottom: auto;
+    width: auto;
+    max-height: calc(100vh - 58px - var(--mhm) + 1vh - env(safe-area-inset-top, 0px));
+    padding: 18px 18px 12px;
+    border-width: 5px;
+    border-radius: 28px;
+  }
+
+  .pill,
+  .kembali {
+    top: calc(12px + env(safe-area-inset-top, 0px));
+  }
+
+  .pill {
+    right: 12px;
+  }
+
+  .kembali {
+    left: 12px;
+  }
+}
+
+/* HP dengan layar pendek (mis. 360x640): maskot dikecilkan agar kotak dialog lebih lega */
+@media (max-width: 599px) and (max-height: 700px) {
+  :root {
+    --mhm: 27vh;
+  }
 }
 
 /* HP kecil (mis. 360x640) */
-@media (max-width:380px){
-  .dialog,.tanya{font-size:1.25rem}
-  .opt{font-size:.88rem;padding:10px 12px;gap:10px}
-  .huruf{flex-basis:28px;height:28px}
-  .skor-baris{gap:12px}
+@media (max-width: 380px) {
+  .dialog,
+  .tanya {
+    font-size: 1.25rem;
+  }
+
+  .opt {
+    gap: 10px;
+    padding: 10px 12px;
+    font-size: .88rem;
+  }
+
+  .huruf {
+    flex-basis: 28px;
+    height: 28px;
+  }
+
+  .skor-baris {
+    gap: 12px;
+  }
 }
 
-/* HP - landscape / layar pendek (mis. 844x390): maskot di kiri, kotak dialog padat di kanan */
-@media (orientation:landscape) and (max-height:520px){
-  :root{--mh:84vh}
-  .m-in{left:-2vw;bottom:-5vh;top:auto}
-  .panel,.panel.hasil{left:var(--px);right:2vw;width:auto;bottom:calc(3vh + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 58px);padding:12px 18px 8px;border-width:4px;border-radius:24px}
-  .dialog,.tanya{font-size:clamp(1rem,2.8vw,1.35rem);min-height:0}
-  .opsi{gap:6px;margin-top:8px}
-  .opt{padding:7px 12px;font-size:.82rem;min-height:0;gap:10px;border-radius:14px}
-  .huruf{flex-basis:24px;height:24px;font-size:.75rem}
-  .umpan{font-size:.8rem;padding:8px 12px;margin-top:8px;border-radius:14px}
-  .hint{margin-top:6px;padding:4px}
-  .skor-angka{font-size:2.6rem}
-  .hasil h2{font-size:1.3rem;margin-bottom:8px}
-  .hasil .pesan{font-size:.85rem;margin-top:8px}
-  .aksi{margin-top:8px}
-  .pill,.kembali{top:calc(8px + env(safe-area-inset-top,0px))}
+/* HP landscape / layar pendek (mis. 844x390): maskot di kiri, kotak dialog padat di kanan */
+@media (orientation: landscape) and (max-height: 520px) {
+  :root {
+    --mh: 84vh;
+  }
+
+  .m-in {
+    left: -2vw;
+    top: auto;
+    bottom: -5vh;
+  }
+
+  .panel,
+  .panel.hasil {
+    left: var(--px);
+    right: 2vw;
+    bottom: calc(3vh + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-height: calc(100vh - 58px);
+    padding: 12px 18px 8px;
+    border-width: 4px;
+    border-radius: 24px;
+  }
+
+  .dialog,
+  .tanya {
+    font-size: clamp(1rem, 2.8vw, 1.35rem);
+  }
+
+  .opsi {
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .opt {
+    min-height: 0;
+    gap: 10px;
+    padding: 7px 12px;
+    border-radius: 14px;
+    font-size: .82rem;
+  }
+
+  .huruf {
+    flex-basis: 24px;
+    height: 24px;
+    font-size: .75rem;
+  }
+
+  .umpan {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 14px;
+    font-size: .8rem;
+  }
+
+  .hint {
+    margin-top: 6px;
+    padding: 4px;
+  }
+
+  .skor-angka {
+    font-size: 2.6rem;
+  }
+
+  .hasil h2 {
+    margin-bottom: 8px;
+    font-size: 1.3rem;
+  }
+
+  .hasil .pesan {
+    margin-top: 8px;
+    font-size: .85rem;
+  }
+
+  .aksi {
+    margin-top: 8px;
+  }
+
+  .pill,
+  .kembali {
+    top: calc(8px + env(safe-area-inset-top, 0px));
+  }
 }
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+
+
+/* =====================================================================
+  12. KURANGI GERAKAN
+   Untuk pengguna yang mengaktifkan "reduce motion" di perangkatnya
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }
