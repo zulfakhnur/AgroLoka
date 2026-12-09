@@ -70,4 +70,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/simulasi/cek-lahan', function () {
         return view('simulasi.cek-lahan');
     })->name('simulasi.cek-lahan');
+
+    Route::get('/simulasi/rencana-jalur', function () {
+        return view('simulasi.rencana-jalur');
+    })->name('simulasi.rencana-jalur');
 });

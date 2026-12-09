@@ -984,8 +984,15 @@
                         Coba Simulasi: Bentuk Lahanmu
                     </a>
                 @endif
+
+                @if($subbab['slug'] === 'pola-pengolahan-tanah')
+                    <a href="{{ route('simulasi.rencana-jalur') }}">
+                        Coba Simulasi: Rencanakan Jalur
+                    </a>
+                @endif
+
                 <a href="{{ route('agroloka.soal.mulai', str_pad($subbab['nomor'], 2, '0', STR_PAD_LEFT)) }}"
-                   class="btn-latihan">
+                    class="btn-latihan">
                     Ayo Latihan
                 </a>
                 @if($subbab['slug'] === 'syarat-dan-alat-pengolahan-mekanis')
