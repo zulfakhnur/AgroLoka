@@ -1,18 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Simulasi 5: Rencanakan Jalur Traktor | AgroLoka</title>
+
+    <link rel="stylesheet" href="{{ asset('css/simulasi.css') }}">
 </head>
 
 <body>
-    <!-- ==== KARTU MISI ===== -->
+<div class="wrap">
+
+    <!-- ===== KARTU MISI ===== -->
     <header class="misi">
         <div>
             <b>Simulasi 5: Rencanakan Jalur Traktor</b>
             <p>Misi: pilih pola pengolahan yang paling efisien untuk bentuk lahan, pintu masuk, dan ruang berbelok yang diberikan.</p>
-            <a href="{{ route('materi.show, 'pola-pengenalan-tanah') }}">← Kembali ke materi</a>
+            <a href="{{ route('materi.show', 'pola-pengolahan-tanah') }}" style="color:#fff">← Kembali ke materi</a>
         </div>
 
         <div class="status">
@@ -22,6 +26,7 @@
     </header>
 
     <main class="grid">
+
         <!-- ===== KIRI: ATUR KONDISI ===== -->
         <section class="card">
             <h2>Atur kondisi</h2>
@@ -260,6 +265,7 @@
         });
     }
 
+
     /* ========== 4. GAMBAR LAHAN DAN JALUR ==========
        hasil = null: hanya gambar lahan kosong. Kalau ada hasil: warnai kotak dan gambar jalur. */
     function gambarLahan(hasil) {
@@ -304,6 +310,7 @@
         }
     }
 
+
     /* ========== 5. KONTROL DARI SISWA ========== */
     function segarkanKontrol() {
         document.querySelectorAll('[data-kunci]').forEach(tombol => {
@@ -318,6 +325,7 @@
             gambarLahan(null);                              // kondisi berubah: kosongkan jalur lama
         };
     });
+
 
     /* ========== 6. ALUR: JALANKAN -> TEBAK -> HASIL -> CEK MISI ========== */
     $('#jalan').onclick = () => $('#tebak').showModal();

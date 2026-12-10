@@ -202,11 +202,11 @@
        Pesan mengikuti materi. Angka meter hanya contoh (validasi ke guru). */
     const ATURAN = {
         tidak: { gembur: 15, akar: 20, cacing: 70, kunci: 'sulit',
-                 pesan: 'Tanah yang padat menghambat perkembangan akar.' },
+                pesan: 'Tanah yang padat menghambat perkembangan akar.' },
         cukup: { gembur: 85, akar: 85, cacing: 80, kunci: 'baik',
-                 pesan: 'Diolah secukupnya, tanah jadi gembur dan akar mudah menembus.' },
+                pesan: 'Diolah secukupnya, tanah jadi gembur dan akar mudah menembus.' },
         lebih: { gembur: 40, akar: 45, cacing: 20, kunci: 'cacing',
-                 pesan: 'Pengolahan berlebihan memadatkan tanah dan mengganggu organisme di dalamnya.' }
+                pesan: 'Pengolahan berlebihan memadatkan tanah dan mengganggu organisme di dalamnya.' }
     };
 
     const METER = [
