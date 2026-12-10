@@ -221,3 +221,190 @@ select:focus-visible {
     border-radius: 8px;
     background: #fff;
 }
+
+
+/* ========== 9. LAYAR HASIL SIMULASI ========== */
+dialog.hasil { width: 92%; max-width: 420px; text-align: center; }
+.hasil::backdrop { background: rgba(25, 69, 43, .55); }
+
+.hasil-tanaman { font-size: 3rem; line-height: 1.2; }
+.hasil h2      { margin: 0; font-size: 1.3rem; }
+.hasil h3      { margin: 14px 0 6px; font-size: .95rem; }
+.hasil-judul   { margin: 2px 0 0; color: #5d6b5f; font-size: .9rem; }
+.hasil-bintang { font-size: 2.2rem; color: #F2B84B; letter-spacing: 6px; }
+
+.hasil-angka { display: flex; gap: 12px; justify-content: center; margin: 10px 0; }
+
+.hasil-angka div {
+    background: var(--hijau-muda);
+    border-radius: 12px;
+    padding: 8px 14px;
+}
+
+.hasil-angka b    { display: block; font-size: 1.05rem; }
+.hasil-angka span { font-size: .8rem; color: #5d6b5f; }
+
+.hasil ul { margin: 0; padding-left: 20px; text-align: left; font-size: .88rem; }
+.hasil .bubble { text-align: left; }
+.hasil-catatan { margin: 10px 0; font-size: .8rem; color: #5d6b5f; }
+
+.hasil-aksi { display: flex; gap: 10px; justify-content: center; }
+
+/* Menimpa gaya "dialog button" bawaan supaya tombol tidak melebar */
+.hasil-aksi button,
+.hasil-aksi a {
+    display: inline-block;
+    width: auto;
+    margin: 0;
+    padding: 11px 22px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--cokelat);
+    color: #fff;
+    font: inherit;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.hasil-aksi a { background: var(--hijau); font-weight: 700; }
+
+
+/* ========== 10. SIMULASI 1 BARU: GESER KONDISI TANAH ========== */
+
+/* Kartu tujuan simulasi */
+.tujuan summary { font-weight: 700; cursor: pointer; }
+.tujuan h3 { margin: 12px 0 4px; font-size: .9rem; }
+.tujuan p, .tujuan ol { margin: 4px 0; font-size: .9rem; }
+.tujuan ol { padding-left: 20px; }
+
+/* Gambar tanah: lima gambar ditumpuk, yang aktif terlihat */
+.grid-tanah { grid-template-columns: 1.5fr 1fr; }
+.kotak-gambar { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 12px; background: var(--hijau-muda); }
+
+.kotak-gambar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .6s;
+}
+
+.kotak-gambar img.aktif { opacity: 1; }
+
+/* Slider 5 kondisi */
+.slider-tanah { margin-top: 14px; }
+.slider-tanah h2 { margin-bottom: 6px; }
+
+.slider-tanah input[type=range] {
+    width: 100%;
+    height: 12px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #E0C9A0, #B58A65, #8B6245, #5E4A40, #3F4F5E);
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.slider-tanah input[type=range]::-webkit-slider-thumb {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: #fff; border: 4px solid var(--hijau);
+    -webkit-appearance: none; cursor: pointer;
+}
+
+.slider-tanah input[type=range]::-moz-range-thumb {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: #fff; border: 4px solid var(--hijau); cursor: pointer;
+}
+
+.tanda { display: flex; justify-content: space-between; margin-top: 8px; }
+
+.tanda button {
+    flex: 1;
+    padding: 6px 2px;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: .78rem;
+    color: #5d6b5f;
+    cursor: pointer;
+}
+
+.tanda button span { display: block; font-size: 1.3rem; }
+.tanda button[aria-pressed="true"] { color: var(--hijau); font-weight: 700; }
+
+/* Indikator (tanpa angka) */
+.indikator { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: .88rem; border-bottom: 1px solid var(--hijau-muda); }
+
+.pill { padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700; color: #fff; }
+.pill.ok { background: var(--ok); }
+.pill.warn { background: var(--warn); }
+.pill.bad { background: var(--bad); }
+.pill.netral { background: #8CA3B5; }
+
+/* Penjelasan, konsep, dan tombol */
+.judul-konsep { margin: 12px 0 0; font-size: .85rem; }
+.konsep { margin: 4px 0 0; padding-left: 20px; font-size: .85rem; }
+.sumber { margin: 8px 0 0; font-size: .78rem; color: #5d6b5f; }
+
+.btn-isi {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--hijau);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.kesimpulan { margin-top: 14px; border-left: 6px solid var(--hijau); }
+
+/* Dialog "Lihat Isi Tanah" */
+/* Catatan: jangan pakai class "isi" untuk dialog, karena .isi sudah dipakai
+   oleh batang meter (height: 100%; width: 0) dan membuat dialog rusak. */
+dialog.dialog-isi { width: 96%; max-width: 1040px; max-height: 90vh; overflow: auto; }
+.dialog-isi::backdrop { background: rgba(25, 69, 43, .55); }
+.dialog-isi h2 { font-size: 1.1rem; }
+.isi-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; }
+.peta-isi { position: relative; border-radius: 12px; overflow: hidden; }
+.peta-isi img { display: block; width: 100%; height: auto; }
+
+/* Menimpa gaya "dialog button" bawaan untuk titik penanda dan kartu */
+dialog .titik {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    margin: 0;
+    padding: 0;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--hijau);
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
+}
+
+dialog .titik[aria-pressed="true"] { background: var(--warn); transform: translate(-50%, -50%) scale(1.2); }
+
+dialog .kartu-komp {
+    margin-top: 8px;
+    padding: 10px;
+    border: 2px solid var(--hijau-muda);
+    background: #fff;
+    font-size: .85rem;
+}
+
+dialog .kartu-komp[aria-pressed="true"] { border-color: var(--hijau); background: var(--hijau-muda); }
+.kartu-komp b { display: block; margin-bottom: 2px; }
+.tutup-isi { margin-top: 12px; text-align: right; }
+
+@media (max-width: 900px) {
+    .grid-tanah, .isi-grid { grid-template-columns: 1fr; }
+}
