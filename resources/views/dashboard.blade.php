@@ -17,48 +17,8 @@
             font-family: 'Nunito', sans-serif;
             background: #f7f5eb;
             color: #354b32;
-        }
-
-        .navbar {
-            background: #315b37;
-            padding: 18px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: white;
-        }
-
-        .brand {
-            font-size: 25px;
-            font-weight: 900;
-            letter-spacing: 1px;
-        }
-
-        .brand span {
-            color: #e8c88c;
-        }
-
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .nav-right a {
-            color: white;
-            text-decoration: none;
-            font-weight: 700;
-        }
-
-        .logout {
-            background: #e9c58b;
-            color: #354b32 !important;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-family: inherit;
-            font-weight: 800;
+            margin-left: 270px;
+            width: calc(100% - 270px);
         }
 
         .container {
@@ -137,6 +97,10 @@
             margin-bottom: 18px;
         }
 
+        .material-header .section-title {
+            margin: 35px 0 18px;
+        }
+
         .material-header a {
             background: #315b37;
             color: white;
@@ -144,6 +108,10 @@
             border-radius: 10px;
             text-decoration: none;
             font-weight: 800;
+        }
+
+        .material-header a:hover {
+            background: #527b4b;
         }
 
         .materials {
@@ -183,6 +151,7 @@
 
         .material-info {
             flex: 1;
+            min-width: 0;
         }
 
         .material-info h3 {
@@ -202,11 +171,16 @@
             white-space: nowrap;
         }
 
+        .material-link:hover {
+            color: #244b32;
+        }
+
         .empty {
             background: white;
             border-radius: 15px;
             padding: 25px;
             color: #777;
+            grid-column: 1 / -1;
         }
 
         footer {
@@ -216,7 +190,7 @@
             font-size: 13px;
         }
 
-        @media(max-width: 800px) {
+        @media(max-width: 1100px) {
             .stats {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -226,23 +200,18 @@
             }
         }
 
+        @media(max-width: 900px) {
+            body {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .container {
+                padding-top: 55px;
+            }
+        }
+
         @media(max-width: 550px) {
-            .navbar {
-                padding: 15px 5%;
-            }
-
-            .brand {
-                font-size: 20px;
-            }
-
-            .nav-right {
-                gap: 10px;
-            }
-
-            .nav-right span {
-                display: none;
-            }
-
             .welcome {
                 padding: 25px;
             }
@@ -263,13 +232,22 @@
                 padding: 17px;
             }
 
+            .stat-card h2 {
+                font-size: 23px;
+            }
+
             .material-card {
                 padding: 17px;
+                flex-wrap: wrap;
             }
 
             .material-header {
                 align-items: flex-start;
                 flex-direction: column;
+            }
+
+            .material-header .section-title {
+                margin-top: 30px;
             }
         }
     </style>
@@ -277,98 +255,90 @@
 
 <body>
 
-<nav class="navbar">
-    <div class="brand">AGRO<span>LOKA</span></div>
+    @include('layouts.partials.sidebar')
 
-    <div class="nav-right">
-        <span>{{ $user->name }}</span>
+    <main class="container">
 
-        <form action="{{ route('keluar') }}" method="POST">
-            @csrf
-            <button type="submit" class="logout">Keluar</button>
-        </form>
-    </div>
-</nav>
-
-<main class="container">
-
-    <section class="welcome">
-        <div>
-            <h1>Selamat Datang, {{ $user->name }}! 🌱</h1>
-            <p>
-                Selamat belajar di AgroLoka. Mari kenali teknik pengolahan
-                tanah yang baik bersama Pak Tani dan tingkatkan pengetahuan
-                pertanianmu!
-            </p>
-        </div>
-
-        <div class="farmer">🧑‍🌾</div>
-    </section>
-
-    <h2 class="section-title">Ringkasan Pembelajaran</h2>
-
-    <section class="stats">
-        <div class="stat-card">
-            <div class="stat-icon">📚</div>
-            <h2>{{ $jumlahSubbab }}</h2>
-            <p>Materi Pembelajaran</p>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-icon">📖</div>
-            <h2>{{ $jumlahMateri }}</h2>
-            <p>Jumlah Pembahasan</p>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-icon">✏️</div>
-            <h2>{{ $jumlahPercobaan }}</h2>
-            <p>Jumlah Percobaan</p>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-icon">⭐</div>
-            <h2>{{ number_format((float) $rataRataNilai, 1) }}</h2>
-            <p>Rata-rata Nilai</p>
-        </div>
-    </section>
-
-    <div class="material-header">
-        <h2 class="section-title">Materi Pembelajaran</h2>
-        <a href="{{ route('materi.index') }}">Lihat Semua Materi →</a>
-    </div>
-
-    <section class="materials">
-        @forelse($subbabs as $subbab)
-            <article class="material-card">
-                <div class="material-number">
-                    {{ $subbab['urutan'] }}
-                </div>
-
-                <div class="material-info">
-                    <h3>{{ $subbab['judul'] }}</h3>
-                    <p>Materi Pengolahan Tanah</p>
-                </div>
-
-                <a
-                    class="material-link"
-                    href="{{ route('materi.show', $subbab['slug']) }}"
-                >
-                    Pelajari →
-                </a>
-            </article>
-        @empty
-            <div class="empty">
-                Belum ada materi pembelajaran.
+        <section class="welcome">
+            <div>
+                <h1>Selamat Datang, {{ $user->name }}! 🌱</h1>
+                <p>
+                    Selamat belajar di AgroLoka. Mari kenali teknik pengolahan
+                    tanah yang baik bersama Pak Tani dan tingkatkan pengetahuan
+                    pertanianmu!
+                </p>
             </div>
-        @endforelse
-    </section>
 
-</main>
+            <div class="farmer">🧑‍🌾</div>
+        </section>
 
-<footer>
-    © {{ date('Y') }} AgroLoka — Belajar Pertanian, Membangun Masa Depan.
-</footer>
+        <h2 class="section-title">Ringkasan Pembelajaran</h2>
+
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <h2>{{ $jumlahSubbab }}</h2>
+                <p>Materi Pembelajaran</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📖</div>
+                <h2>{{ $jumlahMateri }}</h2>
+                <p>Jumlah Pembahasan</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✏️</div>
+                <h2>{{ $jumlahPercobaan }}</h2>
+                <p>Jumlah Percobaan</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <h2>{{ number_format((float) $rataRataNilai, 1) }}</h2>
+                <p>Rata-rata Nilai</p>
+            </div>
+        </section>
+
+        <div class="material-header">
+            <h2 class="section-title">Materi Pembelajaran</h2>
+
+            <a href="{{ route('materi.index') }}">
+                Lihat Semua Materi →
+            </a>
+        </div>
+
+        <section class="materials">
+            @forelse($subbabs as $subbab)
+                <article class="material-card">
+                    <div class="material-number">
+                        {{ $subbab['urutan'] }}
+                    </div>
+
+                    <div class="material-info">
+                        <h3>{{ $subbab['judul'] }}</h3>
+                        <p>Materi Pengolahan Tanah</p>
+                    </div>
+
+                    <a
+                        class="material-link"
+                        href="{{ route('materi.show', $subbab['slug']) }}"
+                    >
+                        Pelajari →
+                    </a>
+                </article>
+            @empty
+                <div class="empty">
+                    Belum ada materi pembelajaran.
+                </div>
+            @endforelse
+        </section>
+
+    </main>
+
+    <footer>
+        © {{ date('Y') }} AgroLoka — Belajar Pertanian, Membangun Masa Depan.
+    </footer>
 
 </body>
 </html>
