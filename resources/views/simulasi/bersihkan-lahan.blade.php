@@ -276,7 +276,7 @@
         'sekop':       { nama: 'Sekop',       ikon: '🥄', fungsi: 'dipakai untuk mengumpulkan sampah dan sisa tanaman' },
         'garpu-tanah': { nama: 'Garpu tanah', ikon: '🍴', fungsi: 'dipakai untuk menarik sisa tanaman' },
         'sabit':       { nama: 'Sabit',       ikon: '🌙', fungsi: 'dipakai untuk memotong bagian tanaman' },
-        'parang':      { nama: 'Parang',      ikon: '🔪', fungsi: 'dipakai untuk memotong bagian tanaman yang keras' },
+        'parang':      { nama: 'Parang',      ikon: '🔪', fungsi: 'dipakai untuk memotong bagian tanaman' },
         'ember':       { nama: 'Ember',       ikon: '🪣', fungsi: 'dipakai untuk menampung hasil pembersihan' },
         'karung':      { nama: 'Karung',      ikon: '🧺', fungsi: 'dipakai untuk menampung hasil pembersihan' }
     };
@@ -286,12 +286,12 @@
     const OBJEK = [
         {
             id: 'gulma', nama: 'Gulma', ikon: '🌿', jenis: ['gulma', 'Gulma'], x: 20, y: 45, w: 9,
-            temuan: 'Gulma tumbuh liar di antara bedengan. Gulma bersaing dengan tanaman dalam memperoleh air, unsur hara, cahaya, dan ruang, serta dapat menjadi tempat hidup hama.',
+            temuan: 'Gulma tumbuh liar di antara bedengan. Gulma dapat menjadi tempat hidup hama, sehingga perlu dibersihkan.',
             tanya: 'Alat apa yang tepat untuk membersihkan gulma?',
             pilihan: ['kored', 'ember', 'cangkul', 'karung'],
             benar: ['kored', 'cangkul'],
-            berhasil: 'Gulma dibersihkan sampai ke akarnya agar tidak tumbuh kembali.',
-            lanjut: 'Dibersihkan sampai akar agar tidak tumbuh kembali'
+            berhasil: 'Gulma dibersihkan sampai bagian yang dapat tumbuh kembali tertangani.',
+            lanjut: 'Dibersihkan sampai bagian yang dapat tumbuh kembali tertangani'
         },
         {
             id: 'daun', nama: 'Tumpukan daun', ikon: '🍂', jenis: ['organik', 'Sampah organik'], x: 46, y: 40, w: 8,
@@ -299,8 +299,8 @@
             tanya: 'Alat apa yang tepat untuk mengumpulkan daun ini?',
             pilihan: ['sabit', 'garpu-tanah', 'parang', 'sekop'],
             benar: ['garpu-tanah', 'sekop'],
-            berhasil: 'Daun dikumpulkan. Bahan organik yang sehat dapat diolah menjadi kompos melalui proses yang benar.',
-            lanjut: 'Dapat diolah menjadi kompos'
+            berhasil: 'Daun dikumpulkan. Bahan organik yang sehat dapat dikelola sesuai cara pengelolaan bahan organik.',
+            lanjut: 'Dikelola sebagai bahan organik'
         },
         {
             id: 'sisa-tanaman', nama: 'Sisa tanaman sehat', ikon: '🥬', jenis: ['organik', 'Sisa tanaman sehat'], x: 71, y: 47, w: 11,
@@ -318,33 +318,33 @@
             pilihan: ['garpu-tanah', 'karung', 'ember', 'kored'],
             benar: ['karung'],
             salahKhusus: {
-                'garpu-tanah': 'Garpu tanah memang dipakai untuk menarik sisa tanaman, tetapi sisa tanaman sakit tidak boleh dicampur dengan sisa tanaman sehat. Pilih alat untuk menampungnya secara terpisah.',
-                'ember': 'Ember memang dipakai untuk menampung hasil pembersihan, tetapi sisa tanaman sakit perlu ditampung tertutup dan terpisah agar sumber penyakit tidak menyebar. Coba alat lain.'
+                'garpu-tanah': 'Garpu tanah memang dipakai untuk menarik sisa tanaman, tetapi bagian yang sakit perlu dipisahkan dari sisa tanaman sehat. Pilih alat untuk menampungnya secara terpisah.',
+                'ember': 'Ember memang dipakai untuk menampung hasil pembersihan, tetapi bagian tanaman yang sakit perlu dipisahkan agar sumber penyakit tidak menyebar. Coba alat lain.'
             },
-            berhasil: 'Sisa tanaman sakit dimasukkan ke karung terpisah. Jangan dijadikan kompos dan jangan dibakar di lahan, agar sumber penyakit tidak menyebar.',
-            lanjut: 'Dipisahkan, tidak dijadikan kompos'
+            berhasil: 'Sisa tanaman sakit dimasukkan ke karung terpisah dan dibuang dengan tepat, agar sumber penyakit tidak menyebar.',
+            lanjut: 'Dipisahkan dan dibuang dengan tepat'
         },
         {
             id: 'plastik', nama: 'Sampah plastik', ikon: '🧴', jenis: ['anorganik', 'Sampah anorganik'], x: 89, y: 74, w: 8,
-            temuan: 'Kantong dan botol plastik tersangkut di saluran air. Plastik sangat lama terurai dan dapat menyumbat drainase.',
+            temuan: 'Kantong dan botol plastik tertinggal di saluran air. Sampah anorganik umumnya membutuhkan waktu sangat lama untuk terurai dan tidak boleh dibiarkan mencemari lahan.',
             tanya: 'Alat apa yang tepat untuk mengumpulkan plastik ini?',
             pilihan: ['kored', 'karung', 'sabit', 'sekop'],
             benar: ['karung', 'sekop'],
-            berhasil: 'Plastik dikumpulkan. Sampah anorganik dapat digunakan kembali atau disalurkan ke tempat pengelolaan sampah.',
-            lanjut: 'Digunakan kembali atau dibawa ke tempat pengelolaan sampah'
+            berhasil: 'Plastik dikumpulkan dan dipilah sebagai sampah anorganik.',
+            lanjut: 'Dikumpulkan dan dipilah sebagai sampah anorganik'
         },
         {
             id: 'kaleng', nama: 'Kaleng bekas', ikon: '🥫', jenis: ['anorganik', 'Sampah anorganik'], x: 58, y: 70, w: 6,
-            temuan: 'Kaleng bekas yang tertinggal di lahan. Kaleng termasuk sampah anorganik dan dapat melukai pekerja.',
+            temuan: 'Kaleng bekas yang tertinggal di lahan. Kaleng termasuk sampah anorganik dan tidak boleh dibiarkan mencemari lahan.',
             tanya: 'Alat apa yang tepat untuk mengumpulkan kaleng ini?',
             pilihan: ['parang', 'sekop', 'kored', 'karung'],
             benar: ['sekop', 'karung'],
-            berhasil: 'Kaleng dikumpulkan. Jangan dibuang atau dibakar sembarangan di lahan.',
-            lanjut: 'Digunakan kembali atau dibawa ke tempat pengelolaan sampah'
+            berhasil: 'Kaleng dikumpulkan dan dipilah sebagai sampah anorganik.',
+            lanjut: 'Dikumpulkan dan dipilah sebagai sampah anorganik'
         },
         {
             id: 'batu', nama: 'Batu', ikon: '🪨', jenis: ['benda', 'Benda pengganggu'], x: 13, y: 80, w: 11,
-            temuan: 'Batu di permukaan lahan dapat menghambat pengolahan tanah dan pertumbuhan akar.',
+            temuan: 'Batu di permukaan lahan perlu disingkirkan, karena lahan untuk sayuran sebaiknya bebas dari batu.',
             tanya: 'Alat apa yang tepat untuk memindahkan batu ini?',
             pilihan: ['sabit', 'sekop', 'kored', 'ember'],
             benar: ['sekop', 'ember'],
@@ -547,4 +547,4 @@
     perbaruiPh();
 </script>
 </body>
-</html> 
+</html>
