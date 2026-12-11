@@ -6,6 +6,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GuruController;
 use App\Http\Controllers\MateriController;
 use App\Http\Controllers\LatihanSoalController;
+use App\Http\Controllers\EvaluasiController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -79,5 +80,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/simulasi/rencana-jalur', function () {
         return view('simulasi.rencana-jalur');
     })->name('simulasi.rencana-jalur');
+
+    Route::get('/evaluasi', [EvaluasiController::class, 'index'])->name('evaluasi.index');
+    Route::post('/evaluasi/mulai', [EvaluasiController::class, 'mulai'])->name('evaluasi.mulai');
+    Route::get('/evaluasi/{percobaan}', [EvaluasiController::class, 'kerjakan'])->name('evaluasi.kerjakan');
+    Route::post('/evaluasi/{percobaan}/jawab', [EvaluasiController::class, 'simpanJawaban'])->name('evaluasi.jawab');
+    Route::post('/evaluasi/{percobaan}/kirim', [EvaluasiController::class, 'kirim'])->name('evaluasi.kirim');
+    Route::get('/evaluasi/{percobaan}/selesai', [EvaluasiController::class, 'selesai'])->name('evaluasi.selesai');
 
 });

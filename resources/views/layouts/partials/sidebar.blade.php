@@ -33,6 +33,12 @@
             'slug' => 'pola-pengolahan-tanah',
             'simulasi' => 'simulasi.rencana-jalur',
         ],
+        [
+            'judul' => 'Evaluasi',
+            'icon' => '🎯',
+            'route' => 'evaluasi.index',
+            'terkunci' => false
+        ],
     ];
 
     $slugAktif = request()->route('slug');
