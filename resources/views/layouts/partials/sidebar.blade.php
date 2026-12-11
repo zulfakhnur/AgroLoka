@@ -2,61 +2,44 @@
     $user = auth()->user();
     $isGuru = $user && $user->role === 'guru';
 
-    $menuSiswa = [
+    $daftarBab = [
         [
-            'judul' => 'Dashboard',
-            'icon' => '🏡',
-            'route' => 'dashboard',
-            'terkunci' => false
+            'nomor' => 1,
+            'judul' => 'Bab 1',
+            'slug' => 'pengenalan-pengolahan-tanah',
+            'simulasi' => 'simulasi.bedah-tanah',
         ],
         [
-            'judul' => 'Materi Pembelajaran',
-            'icon' => '📚',
-            'route' => 'materi.index',
-            'terkunci' => false
+            'nomor' => 2,
+            'judul' => 'Bab 2',
+            'slug' => 'sanitasi-dan-syarat-lahan',
+            'simulasi' => 'simulasi.bersihkan-lahan',
         ],
         [
-            'judul' => 'Simulasi Bedah Tanah',
-            'icon' => '🌱',
-            'terkunci' => true
+            'nomor' => 3,
+            'judul' => 'Bab 3',
+            'slug' => 'sistem-pengolahan-lahan',
+            'simulasi' => 'simulasi.bentuk-lahan',
         ],
         [
-            'judul' => 'Simulasi Sanitasi Lahan',
-            'icon' => '🧹',
-            'terkunci' => true
+            'nomor' => 4,
+            'judul' => 'Bab 4',
+            'slug' => 'syarat-dan-alat-pengolahan-mekanis',
+            'simulasi' => 'simulasi.cek-lahan',
         ],
         [
-            'judul' => 'Simulasi Bentuk Lahan',
-            'icon' => '🚜',
-            'terkunci' => true
-        ],
-        [
-            'judul' => 'Simulasi Cek Lahan',
-            'icon' => '🔍',
-            'terkunci' => true
-        ],
-        [
-            'judul' => 'Simulasi Rencana Jalur',
-            'icon' => '📐',
-            'terkunci' => true
-        ],
-        [
-            'judul' => 'Kuis Latihan',
-            'icon' => '📝',
-            'terkunci' => true
+            'nomor' => 5,
+            'judul' => 'Bab 5',
+            'slug' => 'pola-pengolahan-tanah',
+            'simulasi' => 'simulasi.rencana-jalur',
         ],
     ];
 
-    $menuGuru = [
-        [
-            'judul' => 'Dashboard Guru',
-            'icon' => '🏡',
-            'route' => 'guru.dashboard',
-            'terkunci' => false
-        ],
-    ];
+    $slugAktif = request()->route('slug');
 
-    $menuAktif = $isGuru ? $menuGuru : $menuSiswa;
+    $babAktif = collect($daftarBab)->firstWhere('slug', $slugAktif);
+
+    $nomorBabAktif = $babAktif['nomor'] ?? null;
 @endphp
 
 <style>
@@ -177,8 +160,7 @@
         gap: 6px;
     }
 
-    .sidebar-menu a,
-    .sidebar-menu .sidebar-disabled {
+    .sidebar-menu a {
         display: flex;
         align-items: center;
         gap: 12px;
@@ -210,17 +192,35 @@
         flex-shrink: 0;
     }
 
-    .sidebar-menu .sidebar-disabled {
-        opacity: .55;
-        cursor: not-allowed;
-        user-select: none;
-        background: rgba(255,255,255,.035);
+    .sidebar-submenu {
+        margin: 5px 0 10px 18px;
+        padding-left: 13px;
+        border-left: 2px solid rgba(232,200,140,.55);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
     }
 
-    .sidebar-lock {
-        margin-left: auto;
-        font-size: 13px;
-        flex-shrink: 0;
+    .sidebar-submenu a {
+        padding: 10px 11px;
+        font-size: 12px;
+        color: #d5e0d1;
+        border-radius: 8px;
+    }
+
+    .sidebar-submenu a:hover {
+        background: rgba(255,255,255,.1);
+        transform: translateX(2px);
+    }
+
+    .sidebar-submenu a.active {
+        color: #244b32;
+        background: #e8c88c;
+    }
+
+    .sidebar-submenu .menu-icon {
+        font-size: 14px;
+        width: 20px;
     }
 
     .sidebar-footer {
@@ -327,71 +327,75 @@
         </div>
     </div>
 
-    <div class="sidebar-section-title">MENU UTAMA</div>
-
-    <nav class="sidebar-menu">
-        @foreach ($menuAktif as $menu)
-
-            @if (!empty($menu['terkunci']))
-                <div
-                    class="sidebar-disabled"
-                    title="Selesaikan materi terlebih dahulu"
-                    aria-disabled="true"
-                >
-                    <span class="menu-icon">{{ $menu['icon'] }}</span>
-                    <span>{{ $menu['judul'] }}</span>
-                    <span class="sidebar-lock">🔒</span>
-                </div>
-
-            @elseif (Route::has($menu['route']))
-                <a
-                    href="{{ route($menu['route']) }}"
-                    class="{{ request()->routeIs($menu['route']) ? 'active' : '' }}"
-                >
-                    <span class="menu-icon">{{ $menu['icon'] }}</span>
-                    <span>{{ $menu['judul'] }}</span>
-                </a>
-            @endif
-
-        @endforeach
-    </nav>
-
     @if ($isGuru)
-        <div class="sidebar-section-title" style="margin-top:25px">
-            PENGELOLAAN
-        </div>
+
+        <div class="sidebar-section-title">MENU GURU</div>
 
         <nav class="sidebar-menu">
-            <div class="sidebar-disabled">
-                <span class="menu-icon">📚</span>
-                <span>Kelola Materi</span>
-                <span class="sidebar-lock">🔒</span>
-            </div>
-
-            <div class="sidebar-disabled">
-                <span class="menu-icon">🎬</span>
-                <span>Kelola Video</span>
-                <span class="sidebar-lock">🔒</span>
-            </div>
-
-            <div class="sidebar-disabled">
-                <span class="menu-icon">📝</span>
-                <span>Kelola Soal Kuis</span>
-                <span class="sidebar-lock">🔒</span>
-            </div>
-
-            <div class="sidebar-disabled">
-                <span class="menu-icon">👥</span>
-                <span>Data Siswa</span>
-                <span class="sidebar-lock">🔒</span>
-            </div>
-
-            <div class="sidebar-disabled">
-                <span class="menu-icon">📊</span>
-                <span>Hasil Belajar</span>
-                <span class="sidebar-lock">🔒</span>
-            </div>
+            <a href="{{ route('guru.dashboard') }}"
+               class="{{ request()->routeIs('guru.*') ? 'active' : '' }}">
+                <span class="menu-icon">🏡</span>
+                <span>Dashboard Guru</span>
+            </a>
         </nav>
+
+    @else
+
+        <div class="sidebar-section-title">MENU UTAMA</div>
+
+        <nav class="sidebar-menu">
+
+            <a href="{{ route('dashboard') }}"
+               class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                <span class="menu-icon">🏡</span>
+                <span>Dashboard</span>
+            </a>
+
+            @foreach ($daftarBab as $bab)
+
+                <a href="{{ route('materi.show', $bab['slug']) }}"
+                   class="{{ $slugAktif === $bab['slug'] ? 'active' : '' }}">
+                    <span class="menu-icon">📖</span>
+                    <span>{{ $bab['judul'] }}</span>
+                </a>
+
+                @if ($slugAktif === $bab['slug'])
+
+                    <div class="sidebar-submenu">
+
+                        <a href="{{ route('materi.show', $bab['slug']) }}#materi"
+                           class="{{ request()->is('materi/*') && !request()->is('materi/*/video') ? 'active' : '' }}">
+                            <span class="menu-icon">📚</span>
+                            <span>Materi</span>
+                        </a>
+
+                        <a href="{{ route('materi.show', $bab['slug']) }}#video">
+                            <span class="menu-icon">🎬</span>
+                            <span>Video</span>
+                        </a>
+
+                        @if (Route::has($bab['simulasi']))
+                            <a href="{{ route($bab['simulasi']) }}">
+                                <span class="menu-icon">🌱</span>
+                                <span>Simulasi</span>
+                            </a>
+                        @endif
+
+                        @if (Route::has('agroloka.soal.mulai'))
+                            <a href="{{ route('agroloka.soal.mulai', str_pad($bab['nomor'], 2, '0', STR_PAD_LEFT)) }}">
+                                <span class="menu-icon">📝</span>
+                                <span>Kuis</span>
+                            </a>
+                        @endif
+
+                    </div>
+
+                @endif
+
+            @endforeach
+
+        </nav>
+
     @endif
 
     <div class="sidebar-footer">
@@ -423,12 +427,8 @@
         }
 
         toggle.addEventListener('click', function () {
-            if (sidebar.classList.contains('sidebar-open')) {
-                closeSidebar();
-            } else {
-                sidebar.classList.add('sidebar-open');
-                overlay.classList.add('sidebar-overlay-active');
-            }
+            sidebar.classList.toggle('sidebar-open');
+            overlay.classList.toggle('sidebar-overlay-active');
         });
 
         overlay.addEventListener('click', closeSidebar);
