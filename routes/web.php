@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GuruController;
 use App\Http\Controllers\MateriController;
 use App\Http\Controllers\LatihanSoalController;
 
@@ -34,12 +35,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
 
+    Route::get('/guru', [GuruController::class, 'index'])
+        ->name('guru.dashboard');
+
     Route::get('/materi', [MateriController::class, 'index'])
         ->name('materi.index');
 
     Route::get('/materi/{slug}', [MateriController::class, 'show'])
         ->name('materi.show');
-        Route::get('/soal-latihan/{nomor}/mulai', [LatihanSoalController::class, 'mulai'])
+
+    Route::get('/soal-latihan/{nomor}/mulai', [LatihanSoalController::class, 'mulai'])
         ->where('nomor', '0?[1-5]')
         ->name('agroloka.soal.mulai');
 
@@ -54,7 +59,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/soal-latihan/{nomor}/lanjut', [LatihanSoalController::class, 'lanjut'])
         ->where('nomor', '0?[1-5]')
         ->name('agroloka.soal.lanjut');
-        
+
     Route::get('/simulasi/bedah-tanah', function () {
         return view('simulasi.bedah-tanah');
     })->name('simulasi.bedah-tanah');
@@ -74,4 +79,5 @@ Route::middleware('auth')->group(function () {
     Route::get('/simulasi/rencana-jalur', function () {
         return view('simulasi.rencana-jalur');
     })->name('simulasi.rencana-jalur');
+
 });
