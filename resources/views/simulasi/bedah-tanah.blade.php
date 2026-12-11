@@ -68,8 +68,29 @@
 
     <!-- ===== KESIMPULAN ===== -->
     <section class="card kesimpulan">
-        <h2>Kesimpulan</h2>
-        <p>Tanah yang baik memiliki keseimbangan antara air, udara, mineral, bahan organik, dan kehidupan organisme tanah. Kondisi tanah perlu dijaga agar dapat mendukung pertumbuhan akar dan tanaman.</p>
+        <h2>🌱 Kesimpulan</h2>
+        <p class="inti">Tanah yang baik memiliki keseimbangan antara air, udara, mineral, bahan organik, dan kehidupan organisme tanah. Kondisi tanah perlu dijaga agar dapat mendukung pertumbuhan akar dan tanaman.</p>
+
+        <h3>Ringkasan tiga keadaan tanah</h3>
+        <div class="ringkas-3">
+            <div class="r-kering"><b>☀️ Terlalu kering</b>Air yang tersedia sangat sedikit, sehingga akar kesulitan mendapatkan air.</div>
+            <div class="r-ideal"><b>🌱 Ideal</b>Air dan udara seimbang, sehingga akar dan organisme tanah dapat berkembang.</div>
+            <div class="r-basah"><b>🌊 Terlalu basah</b>Air memenuhi ruang tanah dan udara berkurang, sehingga perkembangan tanaman terganggu.</div>
+        </div>
+
+        <h3>Lima komponen tanah</h3>
+        <div class="chips">
+            <span class="chip">🪨 Mineral</span>
+            <span class="chip">🍂 Bahan Organik</span>
+            <span class="chip">💧 Air</span>
+            <span class="chip">💨 Udara</span>
+            <span class="chip">🪱 Organisme Tanah</span>
+        </div>
+
+        <h3>Kondisi yang sudah kamu amati: <span id="jumlahDiamati">0</span> dari 5</h3>
+        <div class="chips" id="diamati"></div>
+
+        <a class="kembali-materi" href="{{ route('materi.show', 'pengenalan-pengolahan-tanah') }}">Kembali ke Materi</a>
     </section>
 </div>
 
@@ -147,6 +168,7 @@
     ];
 
     const $ = selector => document.querySelector(selector);
+    const diamati = new Set();   // nomor kondisi yang sudah dilihat siswa
 
 
     /* ========== 2. BANGUN TAMPILAN AWAL ========== */
@@ -154,6 +176,10 @@
     // Lima gambar ditumpuk di kotak yang sama
     $('#kotakGambar').innerHTML = KONDISI.map((k, i) =>
         `<img src="${FOLDER}/kondisi-${i + 1}.${EKSTENSI}" alt="${k.alt}">`).join('');
+
+    // Daftar kondisi yang sudah diamati (di bagian kesimpulan)
+    $('#diamati').innerHTML = KONDISI.map((k, i) =>
+        `<span class="chip" data-n="${i + 1}">${k.ikon} ${k.nama}</span>`).join('');
 
     // Tanda di bawah slider (bisa diklik)
     $('#tanda').innerHTML = KONDISI.map((k, i) =>
@@ -184,6 +210,11 @@
             </div>`).join('');
 
         $('#penjelasan').textContent = k.penjelasan;
+
+        // Catat kondisi yang sudah diamati
+        diamati.add(nomor);
+        document.querySelector(`#diamati [data-n="${nomor}"]`).classList.add('sudah');
+        $('#jumlahDiamati').textContent = diamati.size;
 
         $('#konsep').innerHTML = k.konsep.length
             ? k.konsep.map(teks => `<li>${teks}</li>`).join('')
