@@ -408,3 +408,50 @@ dialog .kartu-komp[aria-pressed="true"] { border-color: var(--hijau); background
 @media (max-width: 900px) {
     .grid-tanah, .isi-grid { grid-template-columns: 1fr; }
 }
+
+
+/* ========== KESIMPULAN SIMULASI 1 ========== */
+.kesimpulan .inti { margin: 0 0 4px; font-size: .95rem; }
+.kesimpulan h3 { margin: 14px 0 6px; font-size: .92rem; }
+
+.ringkas-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+.ringkas-3 > div {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #fff;
+    font-size: .85rem;
+}
+
+.ringkas-3 b { display: block; margin-bottom: 4px; }
+.r-kering { border-top: 5px solid var(--warn); }
+.r-ideal  { border-top: 5px solid var(--ok); }
+.r-basah  { border-top: 5px solid #5C7A99; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.chip {
+    padding: 4px 12px;
+    border: 2px solid var(--hijau-muda);
+    border-radius: 999px;
+    background: #fff;
+    font-size: .82rem;
+}
+
+#diamati .chip { color: #5d6b5f; }
+#diamati .chip.sudah { background: var(--ok); border-color: var(--ok); color: #fff; font-weight: 700; }
+
+.kembali-materi {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 11px 22px;
+    border-radius: 10px;
+    background: var(--hijau);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+@media (max-width: 900px) {
+    .ringkas-3 { grid-template-columns: 1fr; }
+}
