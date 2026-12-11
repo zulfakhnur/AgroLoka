@@ -626,6 +626,12 @@
             <p>Pantau nilai dan hasil kuis siswa.</p>
         </a>
 
+        <a href="{{ route('guru.evaluasi.ekspor') }}" class="quick-card">
+            <span>🎯</span>
+            <h4>Nilai Evaluasi</h4>
+            <p>Unduh nilai evaluasi siswa (CSV).</p>
+        </a>
+
     </section>
 
     <section class="content-grid">

@@ -39,6 +39,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/guru', [GuruController::class, 'index'])
         ->name('guru.dashboard');
 
+    Route::get('/guru/evaluasi/ekspor', [EvaluasiController::class, 'ekspor'])
+        ->name('guru.evaluasi.ekspor');
+
     Route::get('/materi', [MateriController::class, 'index'])
         ->name('materi.index');
 

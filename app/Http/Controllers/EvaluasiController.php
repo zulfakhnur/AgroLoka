@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Evaluasi;
 use App\Models\JawabanEvaluasi;
 use App\Models\PercobaanEvaluasi;
+use App\Models\Pertanyaan;
 use Illuminate\Http\Request;
 
 class EvaluasiController extends Controller
@@ -17,6 +18,10 @@ class EvaluasiController extends Controller
     /** Halaman petunjuk sebelum mulai */
     public function index(Request $request)
     {
+        if ($request->user()->isGuru()) {
+            return redirect()->route('guru.dashboard');
+        }
+
         $evaluasi = $this->evaluasiAktif();
         $percobaan = PercobaanEvaluasi::where('user_id', $request->user()->id)
             ->where('evaluasi_id', $evaluasi->id)->latest()->first();
@@ -36,28 +41,31 @@ class EvaluasiController extends Controller
     /** Membuat percobaan baru (atau melanjutkan yang belum selesai) */
     public function mulai(Request $request)
     {
+        if ($request->user()->isGuru()) {
+            return redirect()->route('guru.dashboard');
+        }
+
         $evaluasi = $this->evaluasiAktif();
         $user = $request->user();
 
-        $percobaan = PercobaanEvaluasi::where('user_id', $user->id)
-            ->where('evaluasi_id', $evaluasi->id)->latest()->first();
+        $idSoal = $evaluasi->pertanyaans()->pluck('id')->shuffle()->values()->all();
 
-        if ($percobaan && $percobaan->sudahSelesai()) {
-            return redirect()->route('evaluasi.selesai', $percobaan);
-        }
-
-        if (!$percobaan) {
-            $idSoal = $evaluasi->pertanyaans()->pluck('id')->shuffle()->values()->all();
-            $percobaan = PercobaanEvaluasi::create([
-                'user_id' => $user->id,
-                'evaluasi_id' => $evaluasi->id,
+        // Ada unique index (user_id, evaluasi_id): klik ganda / permintaan bersamaan
+        // tetap menghasilkan satu percobaan, yang kedua mengambil yang sudah ada.
+        $percobaan = PercobaanEvaluasi::createOrFirst(
+            ['user_id' => $user->id, 'evaluasi_id' => $evaluasi->id],
+            [
                 'nomor_percobaan' => 1,
                 'percobaan_resmi' => true,
                 'waktu_mulai' => now(),
                 'batas_waktu' => now()->addMinutes($evaluasi->durasi_menit),
                 'urutan_soal' => $idSoal,
                 'jumlah_soal' => count($idSoal),
-            ]);
+            ]
+        );
+
+        if ($percobaan->sudahSelesai()) {
+            return redirect()->route('evaluasi.selesai', $percobaan);
         }
 
         return redirect()->route('evaluasi.kerjakan', $percobaan);
@@ -110,9 +118,18 @@ class EvaluasiController extends Controller
 
         abort_unless(in_array($data['pertanyaan_id'], $percobaan->urutan_soal), 422);
 
+        // Jawaban harus salah satu huruf pilihan yang benar-benar ada pada soal itu (A sampai E)
+        $jawaban = isset($data['jawaban']) ? strtoupper(trim($data['jawaban'])) : null;
+        if ($jawaban !== null && $jawaban !== '') {
+            $opsi = Pertanyaan::whereKey($data['pertanyaan_id'])->value('opsi') ?? [];
+            abort_unless(array_key_exists($jawaban, $opsi), 422);
+        } else {
+            $jawaban = null;
+        }
+
         JawabanEvaluasi::updateOrCreate(
             ['percobaan_evaluasi_id' => $percobaan->id, 'pertanyaan_id' => $data['pertanyaan_id']],
-            ['jawaban' => $data['jawaban'] ?? null, 'ragu' => $data['ragu'] ?? false]
+            ['jawaban' => $jawaban, 'ragu' => $data['ragu'] ?? false]
         );
 
         return response()->json(['ok' => true]);

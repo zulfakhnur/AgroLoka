@@ -123,6 +123,7 @@
     let sekarang = 0;
     try { sekarang = Math.min(SOAL.length - 1, Number(sessionStorage.getItem(KUNCI_SIMPAN)) || 0); } catch (e) {}
     let sedangKirim = false;
+    let waktuHabis = false;
 
 
     /* ===== Tampilkan soal ===== */
@@ -178,7 +179,7 @@
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': CSRF },
                 body: JSON.stringify({ pertanyaan_id: id, jawaban: jawab[id], ragu: ragu[id] })
             });
-            if (res.status === 409) return kirim();   // waktu sudah habis menurut server
+            if (res.status === 409) { waktuHabis = true; antrean.delete(id); return kirim(); }
             if (!res.ok) throw new Error(res.status);
             antrean.delete(id);
             $('#statusSimpan').textContent = antrean.size ? 'Menyimpan…' : '✓ Jawaban tersimpan';
@@ -207,8 +208,21 @@
         sedangKirim = true;
         $('#yakinKirim').disabled = true;
         $('#yakinKirim').textContent = 'Mengirim…';
-        // Pastikan jawaban terakhir sudah tersimpan sebelum dinilai
-        await Promise.all([...antrean].map(id => simpan(id)));
+
+        // Coba simpan ulang jawaban yang tertunda, maksimal 3 kali
+        for (let i = 0; i < 3 && antrean.size; i++) {
+            await Promise.all([...antrean].map(id => simpan(id)));
+        }
+
+        // Masih ada yang belum tersimpan dan waktu belum habis: jangan kirim dulu
+        if (antrean.size && !waktuHabis && sisa > 0) {
+            sedangKirim = false;
+            $('#yakinKirim').disabled = false;
+            $('#yakinKirim').textContent = 'Ya, Kirim';
+            $('#ringkasanKirim').innerHTML = '<span style="color:var(--bad)"><b>Sebagian jawaban belum tersimpan.</b> Periksa koneksi internet, lalu tekan Kirim lagi.</span>';
+            return;
+        }
+
         $('#formKirim').submit();
     }
 
