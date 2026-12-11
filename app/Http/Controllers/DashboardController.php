@@ -50,7 +50,7 @@ class DashboardController extends Controller
                 'urutan' => 4,
                 'judul' => 'Syarat Lahan dan Alat Pengolahan Tanah Mekanis',
                 'nama' => 'Syarat Lahan dan Alat Pengolahan Tanah Mekanis',
-                'slug' => 'syarat-lahan-dan-alat-pengolahan-tanah-mekanis',
+                'slug' => 'syarat-dan-alat-pengolahan-mekanis',
                 'materis_count' => 1,
             ],
             [
