@@ -33,12 +33,6 @@
             'slug' => 'pola-pengolahan-tanah',
             'simulasi' => 'simulasi.rencana-jalur',
         ],
-        [
-            'judul' => 'Evaluasi',
-            'icon' => '🎯',
-            'route' => 'evaluasi.index',
-            'terkunci' => false
-        ],
     ];
 
     $slugAktif = request()->route('slug');
@@ -338,11 +332,13 @@
         <div class="sidebar-section-title">MENU GURU</div>
 
         <nav class="sidebar-menu">
-            <a href="{{ route('guru.dashboard') }}"
-               class="{{ request()->routeIs('guru.*') ? 'active' : '' }}">
-                <span class="menu-icon">🏡</span>
-                <span>Dashboard Guru</span>
-            </a>
+            @if (Route::has('guru.dashboard'))
+                <a href="{{ route('guru.dashboard') }}"
+                   class="{{ request()->routeIs('guru.*') ? 'active' : '' }}">
+                    <span class="menu-icon">🏡</span>
+                    <span>Dashboard Guru</span>
+                </a>
+            @endif
         </nav>
 
     @else
@@ -399,6 +395,14 @@
                 @endif
 
             @endforeach
+
+            @if (Route::has('evaluasi.index'))
+                <a href="{{ route('evaluasi.index') }}"
+                   class="{{ request()->routeIs('evaluasi.*') ? 'active' : '' }}">
+                    <span class="menu-icon">🎯</span>
+                    <span>Evaluasi</span>
+                </a>
+            @endif
 
         </nav>
 
