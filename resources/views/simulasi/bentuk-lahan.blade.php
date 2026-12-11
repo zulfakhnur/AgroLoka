@@ -1,370 +1,336 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Simulasi 3: Bentuk Lahanmu | AgroLoka</title>
-
-    <link rel="stylesheet" href="{{ asset('css/simulasi.css') }}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulasi 3: Olah dan Bentuk Lahan | AgroLoka</title>
+<link rel="stylesheet" href="{{ asset('css/simulasi.css') }}">
+<style>
+    .tahap[hidden] { display: none; }
+    .card + .card, .tahap { margin-top: 14px; }
+    .pilihan { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 10px; }
+    .opsi { padding: 10px; border: 2px solid var(--hijau-muda); border-radius: 12px; background: #fff; font: inherit; color: var(--teks); text-align: left; cursor: pointer; }
+    .opsi:hover:not([disabled]) { border-color: var(--hijau); }
+    .opsi.aktif { border-color: var(--hijau); background: var(--hijau-muda); }
+    .opsi.salah { border-color: var(--bad); opacity: .6; }
+    .opsi img { width: 100%; border-radius: 8px; display: block; margin-bottom: 6px; }
+    [data-p] img { height: 170px; object-fit: contain; object-position: center bottom; }
+    .opsi .cadangan { font-size: 2.6rem; display: block; text-align: center; }
+    .umpan { margin-top: 10px; padding: 10px; border-radius: 10px; font-size: .9rem; }
+    .umpan.ok { background: #E3F0E1; border-left: 5px solid var(--ok); }
+    .umpan.warn { background: #FBEFD9; border-left: 5px solid var(--warn); }
+    .umpan.salah { background: #F8E6DF; border-left: 5px solid var(--bad); }
+    .umpan:empty { display: none; }
+    .tombol { display: inline-block; margin-top: 12px; padding: 11px 22px; border: 0; border-radius: 10px; background: var(--hijau); color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .tombol[hidden] { display: none; }
+    .kasus-gambar { width: 100%; max-height: 320px; object-fit: cover; border-radius: 12px; }
+    #kelompokBedengan { transition: transform .6s ease; }
+    .papan { display: block; width: 100%; max-width: 560px; margin: 0 auto; background: #F3E7CF; border-radius: 12px; }
+    .petak-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+    .petak { aspect-ratio: 3 / 2; border: 0; border-radius: 8px; background: #A57A55; cursor: pointer; font-size: 1.2rem; }
+    .petak.berpupuk { background: radial-gradient(#3B2A1E 18%, transparent 20%) 0 0 / 14px 14px, #A57A55; }
+    .petak.tercampur { background: #5E4130; cursor: default; }
+    .baris { position: relative; aspect-ratio: 100 / 28; max-width: 760px; margin: 10px auto 0; background: #8B6245; border-radius: 12px; overflow: hidden; }
+    .baris img, .baris .cadangan { position: absolute; top: 50%; width: 22%; transform: translate(-50%, -50%); transition: left .3s; }
+    .baris .cadangan { font-size: 3rem; text-align: center; }
+    .baris.tumpuk img { filter: drop-shadow(0 0 3px #C65A3A); }
+    input[type=range] { width: 100%; accent-color: var(--hijau); }
+    .ringkasan { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .ringkasan td { padding: 8px; border-bottom: 1px solid var(--hijau-muda); }
+    .ringkasan td:first-child { font-weight: 700; width: 35%; }
+</style>
 </head>
-
 <body>
 <div class="wrap">
+    <header class="misi"><div>
+        <b>🌱 Simulasi 3: Olah dan Bentuk Lahan</b>
+        <p>Baca kondisi lahan, pilih sistem pengolahan, beri pupuk kandang, dan atur jarak tanam.</p>
+        <a href="{{ route('materi.show', 'sistem-pengolahan-lahan') }}" style="color:#fff">← Kembali ke materi</a>
+    </div></header>
 
-    <!-- ===== KARTU MISI ===== -->
-    <header class="misi">
-        <div>
-            <b>Simulasi 3: Bentuk Lahanmu</b>
-            <p>Misi: siapkan lahan tanam katuk yang tidak tergenang, pupuknya tepat, dan tanamannya punya ruang.</p>
-            <a href="{{ route('materi.show', 'sistem-pengolahan-lahan') }}" style="color:#fff">← Kembali ke materi</a>
+    <details class="card tujuan" open style="margin-top:14px">
+        <summary>Tujuan Simulasi</summary>
+        <ol>
+            <li>Memilih sistem bedengan atau larikan berdasarkan kondisi lahan dan cara tanam.</li>
+            <li>Mengatur tinggi bedengan atau jarak antarbaris larikan.</li>
+            <li>Mengenali pupuk kandang yang matang dan mencampurkannya secara merata.</li>
+            <li>Menjelaskan pengaruh jarak tanam terhadap ruang tumbuh tanaman.</li>
+        </ol>
+    </details>
+
+    <!-- TAHAP 1: KASUS + SISTEM -->
+    <section class="card tahap" id="t1">
+        <h2>1. Pilih kasus lahan</h2>
+        <div class="pilihan" id="daftarKasus"></div>
+        <div id="detailKasus"></div>
+    </section>
+
+    <!-- TAHAP 2: ATUR BENTUK -->
+    <section class="card tahap" id="t2" hidden>
+        <h2 id="judulAtur"></h2>
+        <p id="tanyaAtur" style="font-size:.9rem"></p>
+        <div id="gambarAtur"></div>
+        <div class="pilihan" id="opsiAtur"></div>
+        <div class="umpan" id="umpanAtur"></div>
+        <button class="tombol" id="keT3" hidden>Lanjut ke Pemupukan →</button>
+    </section>
+
+    <!-- TAHAP 3: PUPUK -->
+    <section class="card tahap" id="t3" hidden>
+        <h2>3. Pupuk kandang</h2>
+        <p style="font-size:.9rem">Pupuk kandang menambah bahan organik dan memperbaiki struktur tanah. Amati ciri isi setiap karung, lalu pilih yang siap digunakan.</p>
+        <div class="pilihan" id="opsiPupuk"></div>
+        <div class="umpan" id="umpanPupuk"></div>
+        <div id="sebar" hidden>
+            <p style="font-size:.9rem;font-weight:700;margin-top:14px">Klik setiap petak untuk menyebarkan pupuk secara merata.</p>
+            <div class="petak-grid" id="petak"></div>
+            <button class="tombol" id="campur" hidden>🔄 Campurkan dengan Tanah</button>
+            <div class="umpan" id="umpanSebar"></div>
+            <button class="tombol" id="keT4" hidden>Lanjut ke Jarak Tanam →</button>
         </div>
+    </section>
 
-        <div class="status">
-            Percobaan: <b id="percobaan">0</b>
-            <span class="bintang" id="bintang">☆☆☆</span>
-        </div>
-    </header>
+    <!-- TAHAP 4: JARAK TANAM -->
+    <section class="card tahap" id="t4" hidden>
+        <h2>4. Jarak tanam</h2>
+        <p style="font-size:.9rem">Gambar menunjukkan tanaman saat sudah dewasa, dilihat dari atas. Geser slider untuk mengatur jarak antartanaman dalam satu baris.</p>
+        <p style="font-size:.82rem;color:#5d6b5f">📏 Jarak di simulasi ini dibandingkan dengan lebar tanaman dewasa, bukan dalam sentimeter. Di lapangan, angka jarak tanam mengikuti rekomendasi untuk setiap jenis tanaman, misalnya pada kemasan benih atau panduan budidaya.</p>
+        <div class="baris" id="baris"></div>
+        <input type="range" id="jarak" min="0.6" max="1.8" step="0.05" value="0.7" aria-label="Jarak tanam">
+        <div class="umpan" id="umpanJarak"></div>
+        <button class="tombol" id="keT5">Lihat Kesimpulan →</button>
+    </section>
 
-    <main class="grid">
-
-        <!-- ===== KIRI: ATUR KONDISI ===== -->
-        <section class="card">
-            <h2>Atur kondisi</h2>
-
-            <p class="lbl" style="margin-top:0">Sistem pengolahan</p>
-            <div class="seg" role="group" aria-label="Sistem pengolahan">
-                <button data-kunci="sistem" data-nilai="bedengan">Sistem bedengan</button>
-                <button data-kunci="sistem" data-nilai="larikan">Sistem larikan</button>
-            </div>
-
-            <div class="slider">
-                <label>Lebar <b><span id="v-lebar"></span> cm</b></label>
-                <input type="range" data-slider="lebar" min="20" max="140" step="5">
-            </div>
-
-            <div class="slider">
-                <label>Tinggi <b><span id="v-tinggi"></span> cm</b></label>
-                <input type="range" data-slider="tinggi" min="10" max="50" step="5">
-            </div>
-
-            <div class="slider" id="barisJarak">
-                <label>Jarak antarbedengan <b><span id="v-jarak"></span> cm</b></label>
-                <input type="range" data-slider="jarak" min="10" max="60" step="5">
-            </div>
-
-            <label class="cek"><input type="checkbox" id="saluran"> Buat saluran drainase</label>
-
-            <p class="lbl">Pupuk kandang</p>
-            <select class="pilih" id="pupuk" aria-label="Pupuk kandang">
-                <option value="tidak">Tidak diberi</option>
-                <option value="belum">Belum matang</option>
-                <option value="matang">Sudah matang</option>
-            </select>
-            <label class="cek"><input type="checkbox" id="merata"> Dicampur merata dengan tanah</label>
-
-            <p class="lbl">Jarak tanam</p>
-            <div class="seg" role="group" aria-label="Jarak tanam">
-                <button data-kunci="tanam" data-nilai="rapat">Rapat (10 × 10 cm)</button>
-                <button data-kunci="tanam" data-nilai="sesuai">Sesuai (20 × 20 cm)</button>
-                <button data-kunci="tanam" data-nilai="lebar">Terlalu lebar (40 × 40 cm)</button>
-            </div>
-        </section>
-
-        <!-- ===== TENGAH: POTONGAN MELINTANG LAHAN ===== -->
-        <section class="card scene">
-            <svg viewBox="0 0 520 380" role="img" aria-label="Potongan melintang bedengan atau larikan">
-
-                <!-- Langit dan matahari -->
-                <rect width="520" height="250" fill="#BFE0EE"/>
-                <circle cx="450" cy="55" r="24" fill="#F2B84B"/>
-                <path d="M0 200Q120 160 240 195T520 190V250H0Z" fill="#B9A9C9" opacity=".6"/>
-
-                <!-- Tanah dasar -->
-                <rect y="250" width="520" height="130" fill="#8B6245"/>
-
-                <!-- Bedengan/larikan, saluran, dan tanaman (digambar oleh JavaScript) -->
-                <g id="lahan"></g>
-            </svg>
-        </section>
-
-        <!-- ===== KANAN: HASIL ===== -->
-        <section class="card">
-            <h2>Hasil</h2>
-            <div id="meter"></div>
-
-            <div class="bubble" aria-live="polite">
-                <span>🧑‍🌾</span>
-                <p id="pesan">Halo, aku Pak Tani. Atur bentuk lahannya, lalu tekan Jalankan. Ukuran di materi memakai contoh budidaya katuk.</p>
-            </div>
-        </section>
-    </main>
-
-    <!-- ===== TOMBOL AKSI ===== -->
-    <div class="aksi">
-        <button class="utama" id="jalan">Jalankan</button>
-        <button id="ulang">Ulangi kondisi</button>
-    </div>
+    <!-- TAHAP 5: KESIMPULAN -->
+    <section class="card tahap kesimpulan" id="t5" hidden>
+        <h2>🌱 Hasil Pengolahan Lahan</h2>
+        <table class="ringkasan" id="ringkasan"></table>
+        <p id="teksAkhir"></p>
+        <p class="sumber">Sumber: Materi 3, Sistem Pengolahan Lahan</p>
+        <button class="tombol" onclick="location.reload()" style="background:var(--cokelat)">↻ Ulangi</button>
+        <a class="tombol" href="{{ route('materi.show', 'sistem-pengolahan-lahan') }}">Kembali ke Materi</a>
+    </section>
 </div>
 
-<!-- ===== DIALOG "TEBAK DULU" ===== -->
-<dialog id="tebak">
-    <h2>Tebak dulu</h2>
-    <p>Menurutmu, bagaimana hasil lahan yang kamu bentuk?</p>
-    <button data-tebak="siap">Lahan siap tanam dan sesuai</button>
-    <button data-tebak="sebagian">Ada beberapa bagian yang belum sesuai</button>
-    <button data-tebak="banyak">Masih banyak yang perlu diperbaiki</button>
-</dialog>
-
 <script>
-    /* ========== 1. DATA ==========
-       Ukuran mengikuti contoh materi 3 (budidaya katuk). Angka meter hanya contoh (validasi ke guru). */
-    const RENTANG = {
-        bedengan: { lebar: [100, 120], tinggi: [25, 35], jarak: [30, 40] },
-        larikan:  { lebar: [30, 40],   tinggi: [25, 35] }
-    };
+const FOLDER = "{{ asset('img/simulasi/simulasi3') }}";
+const EKSTENSI = 'webp';
+const $ = s => document.querySelector(s);
+const img = (nama, ikon, alt) => `<img src="${FOLDER}/${nama}.${EKSTENSI}" alt="${alt}" data-ikon="${ikon}" onerror="this.outerHTML='<span class=cadangan>'+this.dataset.ikon+'</span>'">`;
+const hasil = {};
 
-    const JARAK_TANAM = {
-        rapat:  { cm: 10, nilai: 35 },
-        sesuai: { cm: 20, nilai: 90 },
-        lebar:  { cm: 40, nilai: 60 }
-    };
+/* ===== DATA ===== */
+const KASUS = {
+    tergenang: {
+        nama: 'Kasus A: Lahan mudah tergenang', gambar: 'kasus-tergenang', ikon: '🌧️',
+        teks: 'Setelah hujan, air menggenang di banyak bagian lahan dan lama meresap. Lahan akan ditanami sayuran daun.',
+        benar: 'bedengan',
+        alasan: {
+            bedengan: 'Tepat. Bedengan dibuat lebih tinggi dan dipisahkan saluran, sehingga kelebihan air dapat mengalir ke saluran.',
+            larikan: 'Kurang tepat. Larikan mengatur jalur tanam, tetapi tidak membantu membuang kelebihan air. Lahan ini memerlukan pengaturan drainase.'
+        }
+    },
+    kering: {
+        nama: 'Kasus B: Drainase baik, tanam berbaris', gambar: 'kasus-kering', ikon: '☀️',
+        teks: 'Tanah lembap merata dan tidak ada genangan. Sayuran akan ditanam dalam barisan dengan jarak teratur.',
+        benar: 'larikan',
+        alasan: {
+            larikan: 'Tepat. Tanaman ditanam berbaris, sehingga larikan membantu mengatur jalur tanam, jarak antarbaris, dan perawatan.',
+            bedengan: 'Kurang tepat untuk kasus ini. Bedengan bisa saja dibuat, tetapi keunggulan utamanya pada pengaturan drainase, yang tidak menjadi masalah di lahan ini. Untuk tanaman yang ditanam berbaris, larikan lebih sesuai.'
+        }
+    }
+};
 
-    const METER = [
-        ['genangan', 'Terhindar dari genangan'],
-        ['pupuk',    'Kondisi pupuk'],
-        ['ruang',    'Ruang tumbuh'],
-        ['ukuran',   'Kesesuaian ukuran']
-    ];
+const ATUR = {
+    bedengan: {
+        judul: '2. Atur tinggi bedengan', tanya: 'Lahan ini mudah tergenang. Seberapa tinggi bedengan yang dibuat?',
+        opsi: [
+            ['Rendah', 150, 'salah', 'Permukaan bedengan masih terendam. Akar akan kekurangan udara.'],
+            ['Sedang', 116, 'warn', 'Permukaan bedengan sudah di atas genangan, tetapi masih dekat dengan air. Untuk lahan yang mudah tergenang, bedengan dapat dibuat lebih tinggi.'],
+            ['Tinggi', 88, 'ok', 'Tepat. Bedengan cukup tinggi sehingga kelebihan air mengalir ke saluran dan area tanam tidak tergenang.']
+        ]
+    },
+    larikan: {
+        judul: '2. Atur jarak antarbaris larikan', tanya: 'Berapa jarak antarbaris larikan yang dibuat? Gambar menunjukkan tanaman saat sudah dewasa. Jarak antarbaris perlu memberi ruang tumbuh dan jalur untuk perawatan.',
+        opsi: [
+            ['Sempit', 40, 'salah', 'Tajuk tanaman antarbaris akan bertumpuk dan tidak ada ruang untuk melakukan penyiraman, penyiangan, dan pemeliharaan.'],
+            ['Sesuai', 80, 'ok', 'Tepat. Setiap baris punya ruang tumbuh dan masih ada jalur untuk perawatan tanaman.'],
+            ['Lebar', 124, 'warn', 'Tanaman punya ruang, tetapi banyak lahan kosong di antara baris sehingga penggunaan lahan kurang efisien.']
+        ]
+    }
+};
 
-    const KONDISI_AWAL = {
-        sistem: 'bedengan', lebar: 60, tinggi: 15, jarak: 20,
-        saluran: false, pupuk: 'tidak', merata: false, tanam: 'rapat'
-    };
+const PUPUK = [
+    { id: 'pupuk-panas', ikon: '♨️', nama: 'Karung 1', ciri: 'Lembap, menggumpal, masih ada jerami, dan terasa panas.', ok: false, alasan: 'Pupuk yang masih panas belum matang. Panas ini muncul karena proses penguraian masih berlangsung dan dapat mengganggu pertumbuhan tanaman.' },
+    { id: 'pupuk-matang', ikon: '🟫', nama: 'Karung 2', ciri: 'Gembur seperti tanah, berwarna gelap, dingin, dan tidak berbau menyengat.', ok: true, alasan: 'Tepat. Pupuk ini sudah matang karena sudah terurai dengan baik.' },
+    { id: 'pupuk-bau', ikon: '🪰', nama: 'Karung 3', ciri: 'Lembap, menggumpal, masih ada jerami, dan berbau menyengat.', ok: false, alasan: 'Bau menyengat menandakan pupuk belum matang. Pupuk ini belum siap digunakan.' }
+];
 
-    const kondisi = { ...KONDISI_AWAL };
-    let percobaan = 0;
+/* ===== TAHAP 1 ===== */
+$('#daftarKasus').innerHTML = Object.entries(KASUS).map(([id, k]) =>
+    `<button class="opsi" data-kasus="${id}">${img(k.gambar, k.ikon, k.nama)}<b>${k.nama}</b></button>`).join('');
 
-    const $ = selector => document.querySelector(selector);
-
-
-    /* ========== 2. BANGUN PANEL METER ========== */
-    $('#meter').innerHTML = METER.map(([id, nama]) => `
-        <div class="meter">
-            <div class="nama"><span>${nama}</span><b id="n-${id}">0</b></div>
-            <div class="batang"><div class="isi" id="m-${id}"></div></div>
+document.querySelectorAll('[data-kasus]').forEach(b => b.onclick = () => {
+    const k = KASUS[b.dataset.kasus];
+    hasil.kasus = k;
+    document.querySelectorAll('[data-kasus]').forEach(x => x.classList.toggle('aktif', x === b));
+    $('#detailKasus').innerHTML = `
+        <p style="margin-top:14px">${k.teks}</p>
+        <p style="font-weight:700">Sistem pengolahan apa yang paling sesuai?</p>
+        <div class="pilihan">
+            <button class="opsi" data-sistem="bedengan"><b>🟫 Sistem bedengan</b><br><small>Petakan lebih tinggi dengan saluran di antaranya</small></button>
+            <button class="opsi" data-sistem="larikan"><b>🌱 Sistem larikan / pagar</b><br><small>Jalur atau barisan tempat penanaman</small></button>
         </div>
-    `).join('');
-
-
-    /* ========== 3. HITUNG HASIL DARI KONDISI ========== */
-    function hitung(k) {
-        const catatan = [];
-
-        // a. Ukuran: berapa persen ukuran yang masuk rentang contoh materi
-        const rentang = RENTANG[k.sistem];
-        const daftarUkuran = [['lebar', 'Lebar'], ['tinggi', 'Tinggi']];
-        if (k.sistem === 'bedengan') daftarUkuran.push(['jarak', 'Jarak antarbedengan']);
-
-        let sesuai = 0;
-        daftarUkuran.forEach(([kunci, nama]) => {
-            const [min, max] = rentang[kunci];
-            if (k[kunci] >= min && k[kunci] <= max) {
-                sesuai++;
-            } else {
-                catatan.push(`${nama} di luar contoh materi (sekitar ${min}–${max} cm).`);
-            }
-        });
-        const ukuran = Math.round(sesuai / daftarUkuran.length * 100);
-
-        // b. Genangan: ada saluran drainase atau tidak
-        let genangan = 35;
-        if (k.saluran) {
-            genangan = 85;
-        } else {
-            catatan.push('Tanpa saluran drainase, risiko genangan belum berkurang.');
-        }
-
-        // c. Pupuk kandang
-        let pupuk = 30;
-        if (k.pupuk === 'tidak') {
-            catatan.push('Pupuk kandang menambah bahan organik tanah.');
-        } else if (k.pupuk === 'belum') {
-            pupuk = 25;
-            catatan.push('Pupuk kandang yang belum matang dapat menimbulkan panas atau membawa biji gulma.');
-        } else if (k.merata) {
-            pupuk = 90;
-        } else {
-            pupuk = 55;
-            catatan.push('Pupuk perlu dicampur merata agar tidak terkumpul pada satu titik.');
-        }
-
-        // d. Jarak tanam
-        const ruang = JARAK_TANAM[k.tanam].nilai;
-        if (k.tanam === 'rapat')  catatan.push('Tanaman membutuhkan ruang untuk akar dan tajuk.');
-        if (k.tanam === 'lebar')  catatan.push('Jarak tanam perlu disesuaikan dengan jenis tanaman (contoh katuk sekitar 20 × 20 cm).');
-
-        return { h: { genangan, pupuk, ruang, ukuran }, catatan };
-    }
-
-    const AWAL = hitung(KONDISI_AWAL).h;
-
-
-    /* ========== 4. TAMPILKAN HASIL DI METER ========== */
-    const zona = nilai => nilai >= 70 ? 'ok' : nilai >= 40 ? 'warn' : 'bad';
-
-    function tampil(h) {
-        METER.forEach(([id]) => {
-            $('#m-' + id).style.width = h[id] + '%';
-            $('#m-' + id).className = 'isi ' + zona(h[id]);
-            $('#n-' + id).textContent = h[id];
-        });
-    }
-
-
-    /* ========== 5. GAMBAR POTONGAN MELINTANG LAHAN ==========
-       Gambar berubah langsung saat slider digeser (skala tinggi dibesarkan supaya terlihat). */
-    function gambarLahan() {
-        const k = kondisi;
-        const dasar = 250;                                   // garis permukaan tanah
-        const jarak = (k.sistem === 'bedengan') ? k.jarak : 40;  // larikan: jarak tetap
-        const tinggi = k.tinggi * 2.2;
-
-        const total = 2 * k.lebar + 3 * jarak;
-        const x0 = (520 - total) / 2;
-        const posisiBedeng = [x0 + jarak, x0 + 2 * jarak + k.lebar];
-        const posisiSaluran = [x0, x0 + jarak + k.lebar, x0 + 2 * jarak + 2 * k.lebar];
-
-        let svg = '';
-
-        // Saluran: biru kalau ada saluran drainase, gelap kalau tidak
-        posisiSaluran.forEach(x => {
-            svg += `<rect x="${x}" y="${dasar}" width="${jarak}" height="18" fill="${k.saluran ? '#5B8FB9' : '#4A3222'}"/>`;
-        });
-
-        posisiBedeng.forEach(x => {
-            const atas = dasar - tinggi;
-
-            // Bedengan atau larikan
-            svg += `<rect x="${x}" y="${atas}" width="${k.lebar}" height="${tinggi}" rx="6" fill="#6B4A2F"/>`;
-
-            // Pupuk kandang: titik-titik di dalam bedengan
-            if (k.pupuk !== 'tidak') {
-                const warna = (k.pupuk === 'belum') ? '#E0A33A' : '#2E1D12';
-                for (let i = 0; i < 6; i++) {
-                    const cx = k.merata ? x + (i + 0.5) * k.lebar / 6 : x + 6 + i * k.lebar / 18;
-                    const cy = atas + tinggi / 2 + (i % 2 ? 5 : -5);
-                    svg += `<circle cx="${cx}" cy="${cy}" r="3.5" fill="${warna}"/>`;
-                }
-            }
-
-            // Tanaman: jumlahnya mengikuti jarak tanam
-            const jumlah = Math.max(1, Math.floor(k.lebar / JARAK_TANAM[k.tanam].cm));
-            for (let j = 0; j < jumlah; j++) {
-                const cx = x + (j + 0.5) * k.lebar / jumlah;
-                svg += `<line x1="${cx}" y1="${atas}" x2="${cx}" y2="${atas - 16}" stroke="#2F6B5E" stroke-width="2"/>`;
-                svg += `<circle cx="${cx}" cy="${atas - 19}" r="5" fill="#4C8C4A"/>`;
-            }
-        });
-
-        // Keterangan ukuran
-        const ket = `Lebar ${k.lebar} cm   Tinggi ${k.tinggi} cm` + (k.sistem === 'bedengan' ? `   Jarak ${k.jarak} cm` : '');
-        svg += `<text x="260" y="320" text-anchor="middle" font-size="14" fill="#fff">${ket}</text>`;
-
-        $('#lahan').innerHTML = svg;
-    }
-
-
-    /* ========== 6. KONTROL DARI SISWA ========== */
-
-    // Menyegarkan tampilan semua kontrol sesuai isi "kondisi"
-    function segarkanKontrol() {
-        document.querySelectorAll('[data-kunci]').forEach(tombol => {
-            tombol.setAttribute('aria-pressed', kondisi[tombol.dataset.kunci] === tombol.dataset.nilai);
-        });
-
-        document.querySelectorAll('[data-slider]').forEach(slider => {
-            slider.value = kondisi[slider.dataset.slider];
-            $('#v-' + slider.dataset.slider).textContent = slider.value;
-        });
-
-        $('#saluran').checked = kondisi.saluran;
-        $('#merata').checked = kondisi.merata;
-        $('#pupuk').value = kondisi.pupuk;
-
-        // Jarak antarbedengan hanya untuk sistem bedengan
-        $('#barisJarak').style.display = (kondisi.sistem === 'bedengan') ? '' : 'none';
-
-        gambarLahan();
-    }
-
-    document.querySelectorAll('[data-kunci]').forEach(tombol => {
-        tombol.onclick = () => {
-            kondisi[tombol.dataset.kunci] = tombol.dataset.nilai;
-            segarkanKontrol();
-        };
+        <div class="umpan" id="umpanSistem"></div>
+        <button class="tombol" id="keT2" hidden>Lanjut →</button>`;
+    document.querySelectorAll('[data-sistem]').forEach(s => s.onclick = () => {
+        const tepat = s.dataset.sistem === k.benar;
+        s.classList.add(tepat ? 'aktif' : 'salah');
+        $('#umpanSistem').className = 'umpan ' + (tepat ? 'ok' : 'salah');
+        $('#umpanSistem').textContent = k.alasan[s.dataset.sistem];
+        if (tepat) { hasil.sistem = s.dataset.sistem; $('#keT2').hidden = false; document.querySelectorAll('[data-kasus],[data-sistem]').forEach(x => x.disabled = true); }
     });
+    $('#keT2').onclick = () => { bangunAtur(); tampil('t2'); };
+});
 
-    document.querySelectorAll('[data-slider]').forEach(slider => {
-        slider.oninput = () => {
-            kondisi[slider.dataset.slider] = Number(slider.value);
-            $('#v-' + slider.dataset.slider).textContent = slider.value;
-            gambarLahan();
-        };
+function tampil(id) {
+    document.querySelectorAll('.tahap').forEach(t => t.hidden = t.id !== id);
+    $('#' + id).scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ===== TAHAP 2 ===== */
+/* Bedengan: penampang samping. Digambar sekali, lalu bedengan digeser naik-turun dengan animasi. */
+const AIR = 130;   // tinggi permukaan air genangan
+function bibit(x, y) {
+    return `<path d="M${x} ${y} v-14" stroke="#3E7B3A" stroke-width="2.5"/>
+        <path d="M${x} ${y - 10} q-10 -10 -14 -2 q8 4 14 2z M${x} ${y - 13} q9 -11 14 -3 q-7 5 -14 3z" fill="#6DAA45" stroke="#3E7B3A" stroke-width="1"/>`;
+}
+function gambarBedengan() {
+    let bed = '';
+    for (let i = 0; i < 3; i++) {
+        const x = 22 + i * 128;
+        let tekstur = '';
+        for (let k = 0; k < 9; k++) tekstur += `<circle cx="${x + 12 + (k * 37) % 92}" cy="${104 + (k * 23) % 70}" r="${2 + k % 3}" fill="#6E4A33" opacity=".6"/>`;
+        bed += `<path d="M${x} 190 L${x + 8} 88 Q${x + 54} 80 ${x + 100} 88 L${x + 108} 190 Z" fill="#8B6245" stroke="#5E4130" stroke-width="2"/>
+            ${tekstur}${bibit(x + 30, 88)}${bibit(x + 54, 86)}${bibit(x + 78, 88)}`;
+    }
+    return `<svg class="papan" viewBox="0 0 400 200" role="img" aria-label="Penampang samping bedengan dan saluran">
+        <defs><linearGradient id="langit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8C4CC"/><stop offset="1" stop-color="#E6E3D8"/></linearGradient></defs>
+        <rect width="400" height="200" fill="url(#langit)"/>
+        <rect y="${AIR}" width="400" height="${190 - AIR}" fill="#5C9BD1"/>
+        <path d="M30 ${AIR + 8} q8 -4 16 0 M140 ${AIR + 14} q8 -4 16 0 M268 ${AIR + 8} q8 -4 16 0 M360 ${AIR + 16} q8 -4 16 0" stroke="#DCEBF7" stroke-width="2" fill="none"/>
+        <g id="kelompokBedengan">${bed}</g>
+        <rect id="rendam" y="${AIR}" width="400" height="0" fill="#5C9BD1" opacity=".75"/>
+        <rect y="188" width="400" height="12" fill="#5E4130"/>
+        <text x="76" y="62" id="labelBed" font-size="12" font-weight="700" text-anchor="middle" fill="#26392C">bedengan</text>
+        <text x="138" y="${AIR + 30}" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">saluran</text>
+        <text x="8" y="16" font-size="11" fill="#26392C">Penampang samping (dipotong melintang)</text>
+    </svg>`;
+}
+function aturBedengan(atas) {
+    const geser = atas - 88;
+    $('#kelompokBedengan').style.transform = `translateY(${geser}px)`;
+    $('#labelBed').setAttribute('y', 62 + geser);
+    $('#rendam').setAttribute('height', Math.max(0, atas - AIR));   // air menutupi bedengan yang terlalu rendah
+}
+
+/* Larikan: dilihat dari atas, memakai gambar tanaman dewasa. Lebar tanaman = 46 satuan. */
+const TAJUK = 46;
+function gambarLarikan(jarak) {
+    let s = '', baris = [];
+    for (let y = 36; y < 214; y += jarak) baris.push(y);
+    baris.forEach(y => {
+        s += `<rect x="0" y="${y - 6}" width="400" height="12" fill="#6E4A33" opacity=".7"/>`;
+        for (let x = 36; x < 390; x += 54) s += `<image href="${FOLDER}/tanaman-atas.${EKSTENSI}" x="${x - TAJUK / 2}" y="${y - TAJUK / 2}" width="${TAJUK}" height="${TAJUK}"/>`;
     });
+    const celah = jarak - TAJUK;
+    if (baris.length > 1) {
+        const tengah = baris[0] + jarak / 2;
+        s += celah >= 24
+            ? `<text x="200" y="${tengah + 7}" font-size="20" text-anchor="middle">🧑‍🌾</text>
+               <text x="232" y="${tengah + 4}" font-size="10" font-weight="700" fill="#fff">jalur perawatan</text>`
+            : `<text x="200" y="${tengah + 4}" font-size="10" font-weight="700" text-anchor="middle" fill="#fff" stroke="#C65A3A" stroke-width="3" paint-order="stroke">tidak ada jalur</text>`;
+    }
+    return `<svg class="papan" viewBox="0 0 400 220" style="background:#A57A55" role="img" aria-label="Larikan dilihat dari atas">${s}
+        <text x="6" y="14" font-size="11" fill="#fff">Dilihat dari atas</text></svg>`;
+}
 
-    $('#saluran').onchange = e => { kondisi.saluran = e.target.checked; gambarLahan(); };
-    $('#merata').onchange  = e => { kondisi.merata = e.target.checked;  gambarLahan(); };
-    $('#pupuk').onchange   = e => { kondisi.pupuk = e.target.value;     gambarLahan(); };
-
-
-    /* ========== 7. ALUR: JALANKAN -> TEBAK -> HASIL -> CEK MISI ========== */
-    $('#jalan').onclick = () => $('#tebak').showModal();
-
-    document.querySelectorAll('[data-tebak]').forEach(tombol => {
-        tombol.onclick = () => {
-            $('#tebak').close();
-
-            percobaan++;
-            $('#percobaan').textContent = percobaan;
-
-            const { h, catatan } = hitung(kondisi);
-            tampil(h);
-
-            // Kondisi lahan yang sebenarnya, untuk dicocokkan dengan tebakan siswa
-            const misiSelesai = h.genangan >= 70 && h.pupuk >= 70 && h.ruang >= 70 && h.ukuran >= 80;
-            const jumlahHijau = Object.values(h).filter(nilai => nilai >= 70).length;
-
-            let kunci = 'banyak';
-            if (misiSelesai)            kunci = 'siap';
-            else if (jumlahHijau >= 2)  kunci = 'sebagian';
-
-            const tepat = tombol.dataset.tebak === kunci;
-            let pesan = (tepat ? 'Tebakanmu tepat! ' : 'Belum tepat. ') + catatan.slice(0, 3).join(' ');
-
-            // Misi selesai: hitung bintang dari jumlah percobaan
-            if (misiSelesai) {
-                const bintang = percobaan <= 2 ? 3 : percobaan <= 4 ? 2 : 1;
-                $('#bintang').textContent = '★'.repeat(bintang) + '☆'.repeat(3 - bintang);
-                pesan += ' Misi selesai! Skor simulasi tidak masuk nilai.';
-            }
-
-            $('#pesan').textContent = pesan.trim();
-        };
+function bangunAtur() {
+    const a = ATUR[hasil.sistem];
+    $('#judulAtur').textContent = a.judul;
+    $('#tanyaAtur').textContent = a.tanya;
+    const bedengan = hasil.sistem === 'bedengan';
+    if (bedengan) { $('#gambarAtur').innerHTML = gambarBedengan(); aturBedengan(a.opsi[0][1]); }
+    else $('#gambarAtur').innerHTML = gambarLarikan(a.opsi[0][1]);
+    $('#opsiAtur').innerHTML = a.opsi.map((o, i) => `<button class="opsi" data-i="${i}"><b>${o[0]}</b></button>`).join('');
+    document.querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
+        const o = a.opsi[b.dataset.i];
+        document.querySelectorAll('[data-i]').forEach(x => x.classList.toggle('aktif', x === b));
+        if (bedengan) aturBedengan(o[1]); else $('#gambarAtur').innerHTML = gambarLarikan(o[1]);
+        $('#umpanAtur').className = 'umpan ' + o[2];
+        $('#umpanAtur').textContent = o[3];
+        hasil.atur = o[0];
+        $('#keT3').hidden = o[2] === 'salah';
     });
+}
+$('#keT3').onclick = () => tampil('t3');
 
+/* ===== TAHAP 3 ===== */
+$('#opsiPupuk').innerHTML = PUPUK.map((p, i) =>
+    `<button class="opsi" data-p="${i}">${img(p.id, p.ikon, p.nama)}<b>${p.nama}</b><br><small>${p.ciri}</small></button>`).join('');
+document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
+    const p = PUPUK[b.dataset.p];
+    b.classList.add(p.ok ? 'aktif' : 'salah');
+    $('#umpanPupuk').className = 'umpan ' + (p.ok ? 'ok' : 'salah');
+    $('#umpanPupuk').textContent = p.alasan;
+    if (p.ok) { document.querySelectorAll('[data-p]').forEach(x => x.disabled = true); $('#sebar').hidden = false; }
+});
 
-    /* ========== 8. ULANGI KONDISI ========== */
-    $('#ulang').onclick = () => {
-        Object.assign(kondisi, KONDISI_AWAL);
-        segarkanKontrol();
-        tampil(AWAL);
-        $('#pesan').textContent = 'Kondisi dikembalikan. Coba kombinasi yang lain!';
-    };
+$('#petak').innerHTML = Array(12).fill('<button class="petak" aria-label="Petak lahan"></button>').join('');
+document.querySelectorAll('.petak').forEach(p => p.onclick = () => {
+    p.classList.add('berpupuk');
+    $('#campur').hidden = document.querySelectorAll('.petak:not(.berpupuk)').length > 0;
+});
+$('#campur').onclick = () => {
+    document.querySelectorAll('.petak').forEach(p => { p.classList.add('tercampur'); p.disabled = true; });
+    $('#campur').hidden = true;
+    $('#umpanSebar').className = 'umpan ok';
+    $('#umpanSebar').textContent = 'Pupuk sudah tersebar merata dan tercampur dengan tanah. Warna tanah lebih gelap karena bahan organiknya bertambah. Jumlah pupuk di lapangan disesuaikan dengan kondisi tanah, jenis tanaman, dan petunjuk pemupukan.';
+    $('#keT4').hidden = false;
+};
+$('#keT4').onclick = () => { tampil('t4'); aturJarak(); };
 
+/* ===== TAHAP 4 ===== */
+$('#baris').innerHTML = [0, 1, 2, 3].map(() => img('tanaman-atas', '🥬', 'Tanaman dewasa dilihat dari atas')).join('');
+function aturJarak() {
+    const d = Number($('#jarak').value), lebar = 22;
+    const awal = 50 - 1.5 * d * lebar;
+    $('#baris').querySelectorAll('img, .cadangan').forEach((el, i) => el.style.left = (awal + i * d * lebar) + '%');
+    $('#baris').classList.toggle('tumpuk', d < 0.95);
+    const [kelas, teks, label] = d < 0.95
+        ? ['salah', 'Terlalu rapat. Daun antartanaman bertumpuk, sehingga tanaman bersaing memperoleh air, unsur hara, dan cahaya. Kelembapan di sekitar daun juga meningkat sehingga beberapa penyakit lebih mudah berkembang.', 'Terlalu rapat']
+        : d <= 1.15
+        ? ['ok', 'Sesuai. Setiap tanaman dewasa memiliki ruang tumbuh yang cukup tanpa banyak lahan terbuang.', 'Sesuai']
+        : ['warn', 'Terlalu lebar. Tanaman memiliki ruang, tetapi banyak lahan kosong sehingga penggunaan lahan kurang efisien.', 'Terlalu lebar'];
+    $('#umpanJarak').className = 'umpan ' + kelas;
+    $('#umpanJarak').textContent = teks;
+    hasil.jarak = label;
+}
+$('#jarak').oninput = aturJarak;
 
-    /* Tampilan awal saat halaman dibuka */
-    segarkanKontrol();
-    tampil(AWAL);
+/* ===== TAHAP 5 ===== */
+$('#keT5').onclick = () => {
+    const sistem = hasil.sistem === 'bedengan' ? 'Bedengan' : 'Larikan / pagar';
+    $('#ringkasan').innerHTML = [
+        ['Kondisi lahan', hasil.kasus.nama], ['Sistem pengolahan', sistem],
+        [hasil.sistem === 'bedengan' ? 'Tinggi bedengan' : 'Jarak antarbaris', hasil.atur],
+        ['Pupuk kandang', 'Matang, disebar merata, dan dicampur'], ['Jarak tanam', hasil.jarak]
+    ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+    $('#teksAkhir').textContent = hasil.jarak === 'Sesuai'
+        ? 'Lahan diolah dengan sistem yang sesuai kondisinya, diberi pupuk kandang matang secara merata, dan jarak tanam memberi ruang tumbuh yang cukup. Lahan lebih siap untuk tahap budidaya berikutnya.'
+        : 'Lahan sudah diolah dan dipupuk dengan baik, tetapi jarak tanam masih perlu disesuaikan dengan ukuran tanaman saat dewasa dan rekomendasi untuk jenis tanamannya.';
+    tampil('t5');
+};
 </script>
 </body>
 </html>
