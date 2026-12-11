@@ -19,13 +19,6 @@ class GuruController extends Controller
 
     public function index()
     {
-        dd([
-            'sudah_login' => Auth::check(),
-            'nama' => Auth::user()?->name,
-            'email' => Auth::user()?->email,
-            'role' => Auth::user()?->role,
-        ]);
-
         $this->pastikanGuru();
 
         $guru = Auth::user();
@@ -36,37 +29,41 @@ class GuruController extends Controller
             ? DB::table('bank_soal_kuis')->count()
             : 0;
 
-        $jumlahHasilKuis = Schema::hasTable('hasil_kuis')
-            ? DB::table('hasil_kuis')->count()
-            : 0;
+        $jumlahHasilKuis = 0;
+        $rataRataNilai = 0;
+        $hasilTerbaru = collect();
 
-        $rataRataNilai = Schema::hasTable('hasil_kuis')
-            ? (DB::table('hasil_kuis')->avg('nilai') ?? 0)
-            : 0;
+        if (Schema::hasTable('hasil_kuis')) {
+            $jumlahHasilKuis = DB::table('hasil_kuis')->count();
+
+            if (Schema::hasColumn('hasil_kuis', 'nilai')) {
+                $rataRataNilai = DB::table('hasil_kuis')->avg('nilai') ?? 0;
+            }
+
+            if (
+                Schema::hasColumn('hasil_kuis', 'user_id') &&
+                Schema::hasColumn('hasil_kuis', 'bab') &&
+                Schema::hasColumn('hasil_kuis', 'nilai') &&
+                Schema::hasTable('users')
+            ) {
+                $hasilTerbaru = DB::table('hasil_kuis')
+                    ->join('users', 'hasil_kuis.user_id', '=', 'users.id')
+                    ->select(
+                        'hasil_kuis.bab',
+                        'hasil_kuis.nilai',
+                        'hasil_kuis.created_at',
+                        'users.name'
+                    )
+                    ->latest('hasil_kuis.created_at')
+                    ->take(5)
+                    ->get();
+            }
+        }
 
         $siswaTerbaru = User::where('role', 'siswa')
             ->latest()
             ->take(5)
             ->get();
-
-        $hasilTerbaru = collect();
-
-        if (
-            Schema::hasTable('hasil_kuis') &&
-            Schema::hasTable('users')
-        ) {
-            $hasilTerbaru = DB::table('hasil_kuis')
-                ->join('users', 'hasil_kuis.user_id', '=', 'users.id')
-                ->select(
-                    'hasil_kuis.bab',
-                    'hasil_kuis.nilai',
-                    'hasil_kuis.created_at',
-                    'users.name'
-                )
-                ->latest('hasil_kuis.created_at')
-                ->take(5)
-                ->get();
-        }
 
         return view('dashboard.guru', compact(
             'guru',

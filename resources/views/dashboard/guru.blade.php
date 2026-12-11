@@ -3,11 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Guru - AgroLoka</title>
+    <title>Dashboard Guru | AgroLoka</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --green: #244b32;
+            --green-dark: #183a25;
+            --green-light: #eaf2e9;
+            --cream: #f8f5ec;
+            --gold: #e8c88c;
+            --brown: #806342;
+            --text: #26372b;
+            --muted: #849087;
+            --white: #fff;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -16,228 +28,435 @@
 
         body {
             font-family: 'Nunito', sans-serif;
-            background: #f7f5eb;
-            color: #354b32;
-            margin-left: 270px;
-            width: calc(100% - 270px);
+            background: #f5f7f3;
+            color: var(--text);
         }
 
-        .container {
-            max-width: 1250px;
-            margin: 35px auto;
-            padding: 0 25px;
-        }
-
-        .welcome {
-            background: linear-gradient(120deg, #244b32, #527b4b);
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: var(--green);
             color: white;
-            border-radius: 22px;
-            padding: 35px;
+            padding: 27px 19px;
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
             align-items: center;
-            gap: 20px;
-            overflow: hidden;
+            gap: 12px;
+            padding: 0 8px 28px;
+            border-bottom: 1px solid rgba(255,255,255,.15);
         }
 
-        .welcome h1 {
-            font-size: 30px;
-            font-weight: 900;
-            margin-bottom: 10px;
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            background: var(--gold);
+            color: var(--green);
+            border-radius: 14px;
+            font-size: 25px;
         }
 
-        .welcome p {
-            color: #e5eee2;
-            line-height: 1.7;
-            max-width: 650px;
-        }
-
-        .welcome .teacher-icon {
-            font-size: 85px;
-        }
-
-        .section-title {
-            margin: 32px 0 17px;
+        .brand h2 {
             font-size: 21px;
             font-weight: 900;
         }
 
+        .brand small {
+            color: #d5e3d6;
+            font-size: 11px;
+        }
+
+        .profile {
+            margin: 25px 0;
+            padding: 15px;
+            background: rgba(255,255,255,.09);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: var(--green);
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            font-size: 19px;
+        }
+
+        .profile strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .profile small {
+            color: #d5e3d6;
+            font-size: 11px;
+        }
+
+        .menu-label {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: #b9cdbd;
+            font-weight: 900;
+            margin: 13px 10px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            color: #e7eee8;
+            text-decoration: none;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: var(--gold);
+            color: var(--green-dark);
+        }
+
+        .menu-icon {
+            font-size: 19px;
+            width: 23px;
+            text-align: center;
+        }
+
+        .logout {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,.15);
+        }
+
+        .logout button {
+            width: 100%;
+            border: 0;
+            padding: 13px;
+            background: rgba(255,255,255,.1);
+            color: white;
+            border-radius: 11px;
+            font-family: inherit;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .logout button:hover {
+            background: #a64d40;
+        }
+
+        .main {
+            margin-left: 260px;
+            padding: 30px 36px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 27px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+            font-weight: 900;
+        }
+
+        .topbar p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 3px;
+        }
+
+        .role-badge {
+            background: var(--green-light);
+            color: var(--green);
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .welcome {
+            background: linear-gradient(115deg, #244b32, #3c7048);
+            border-radius: 20px;
+            padding: 30px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            overflow: hidden;
+            margin-bottom: 27px;
+            min-height: 175px;
+        }
+
+        .welcome h2 {
+            font-size: 25px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #e2ede2;
+            font-size: 13px;
+            max-width: 500px;
+            line-height: 1.7;
+        }
+
+        .welcome-icon {
+            font-size: 75px;
+            opacity: .9;
+            padding: 0 25px;
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 900;
+            margin: 26px 0 15px;
+        }
+
         .stats {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 17px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
         }
 
         .stat-card {
             background: white;
-            padding: 23px;
-            border-radius: 17px;
-            border: 1px solid #e9e4d4;
-            box-shadow: 0 5px 18px rgba(50, 70, 40, .04);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid #edf0eb;
+            box-shadow: 0 5px 18px rgba(28,55,34,.035);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
         }
 
         .stat-icon {
-            font-size: 28px;
-            margin-bottom: 12px;
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--green-light);
+            font-size: 20px;
         }
 
-        .stat-card h2 {
-            color: #315b37;
-            font-size: 29px;
+        .stat-card small {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .stat-card h3 {
+            font-size: 27px;
             font-weight: 900;
-        }
-
-        .stat-card p {
-            color: #858b79;
-            font-size: 13px;
-            font-weight: 800;
-            margin-top: 4px;
+            margin-top: 5px;
         }
 
         .content-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1.2fr .8fr;
             gap: 18px;
+            margin-top: 18px;
         }
 
         .panel {
             background: white;
-            border: 1px solid #e9e4d4;
+            border: 1px solid #edf0eb;
             border-radius: 17px;
-            padding: 23px;
+            padding: 22px;
             min-width: 0;
         }
 
         .panel h3 {
-            font-size: 17px;
-            margin-bottom: 18px;
+            font-size: 16px;
             font-weight: 900;
+            margin-bottom: 17px;
         }
 
-        .data-row {
+        .student {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
-            padding: 13px 0;
-            border-bottom: 1px solid #eeeadd;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f2ee;
         }
 
-        .data-row:last-child {
-            border-bottom: none;
+        .student:last-child {
+            border-bottom: 0;
         }
 
-        .data-name {
-            font-size: 14px;
-            font-weight: 800;
+        .student-info {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
         }
 
-        .data-email {
-            font-size: 12px;
-            color: #858b79;
-            margin-top: 3px;
-            word-break: break-word;
-        }
-
-        .data-value {
-            font-size: 14px;
+        .student-avatar {
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #edf3e9;
+            display: grid;
+            place-items: center;
+            color: var(--green);
             font-weight: 900;
-            color: #315b37;
+        }
+
+        .student strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .student small {
+            color: var(--muted);
+            font-size: 11px;
+            overflow-wrap: anywhere;
+        }
+
+        .score {
+            background: #edf5e9;
+            color: var(--green);
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 11px;
             white-space: nowrap;
         }
 
         .empty {
-            color: #858b79;
+            color: var(--muted);
             font-size: 13px;
             padding: 15px 0;
         }
 
-        .quick-menu {
+        .quick-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
+            gap: 14px;
         }
 
         .quick-card {
             display: block;
-            background: white;
-            border: 1px solid #e9e4d4;
-            border-radius: 16px;
-            padding: 22px;
             text-decoration: none;
-            color: #354b32;
+            background: white;
+            border: 1px solid #edf0eb;
+            padding: 20px;
+            border-radius: 15px;
+            color: var(--text);
             transition: .2s;
         }
 
         .quick-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 20px rgba(50, 70, 40, .08);
+            border-color: #8da88f;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(28,55,34,.07);
         }
 
-        .quick-icon {
-            font-size: 30px;
-            margin-bottom: 12px;
+        .quick-card span {
+            font-size: 25px;
         }
 
-        .quick-card h3 {
-            font-size: 15px;
+        .quick-card h4 {
+            font-size: 13px;
+            margin-top: 12px;
             font-weight: 900;
-            margin-bottom: 6px;
         }
 
         .quick-card p {
-            font-size: 12px;
-            color: #858b79;
-            line-height: 1.5;
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 5px;
         }
 
-        footer {
+        .footer {
             text-align: center;
-            padding: 30px 15px;
-            color: #858b79;
-            font-size: 12px;
+            color: var(--muted);
+            font-size: 11px;
+            padding: 30px 0 10px;
         }
 
         @media(max-width: 1100px) {
             .stats {
                 grid-template-columns: repeat(2, 1fr);
             }
-
-            .quick-menu {
-                grid-template-columns: repeat(2, 1fr);
-            }
         }
 
-        @media(max-width: 900px) {
-            body {
-                margin-left: 0;
-                width: 100%;
+        @media(max-width: 850px) {
+            .sidebar {
+                width: 220px;
             }
 
-            .container {
-                padding-top: 55px;
+            .main {
+                margin-left: 220px;
+                padding: 25px 20px;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
             }
         }
 
         @media(max-width: 650px) {
-            .content-grid {
-                grid-template-columns: 1fr;
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                min-height: auto;
             }
 
-            .quick-menu {
-                grid-template-columns: 1fr;
+            .profile {
+                margin: 15px 0;
+            }
+
+            .logout {
+                margin-top: 20px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px 15px;
             }
 
             .welcome {
-                padding: 25px;
+                padding: 23px;
             }
 
-            .welcome h1 {
-                font-size: 23px;
+            .welcome h2 {
+                font-size: 20px;
             }
 
-            .welcome .teacher-icon {
-                font-size: 55px;
+            .welcome-icon {
+                font-size: 48px;
+                padding: 0;
             }
 
             .stats {
@@ -245,11 +464,19 @@
             }
 
             .stat-card {
-                padding: 16px;
+                padding: 14px;
             }
 
-            .stat-card h2 {
-                font-size: 24px;
+            .stat-card h3 {
+                font-size: 23px;
+            }
+
+            .quick-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar h1 {
+                font-size: 21px;
             }
         }
     </style>
@@ -257,138 +484,203 @@
 
 <body>
 
-    @include('layouts.partials.sidebar')
+<aside class="sidebar">
 
-    <main class="container">
+    <div class="brand">
+        <div class="brand-icon">🌱</div>
+        <div>
+            <h2>AgroLoka</h2>
+            <small>Panel Pengelolaan Guru</small>
+        </div>
+    </div>
 
-        <section class="welcome">
-            <div>
-                <h1>Selamat Datang, {{ $guru->name }}! 👨‍🏫</h1>
-                <p>
-                    Selamat datang di Dashboard Guru AgroLoka.
-                    Pantau aktivitas belajar siswa, kelola soal kuis,
-                    dan lihat perkembangan hasil pembelajaran.
-                </p>
+    <div class="profile">
+        <div class="avatar">
+            {{ strtoupper(substr($guru->name, 0, 1)) }}
+        </div>
+        <div>
+            <strong>{{ $guru->name }}</strong>
+            <small>Administrator Guru</small>
+        </div>
+    </div>
+
+    <div class="menu-label">MENU UTAMA</div>
+
+    <nav class="menu">
+        <a href="#dashboard" class="active">
+            <span class="menu-icon">📊</span>
+            Dashboard Guru
+        </a>
+
+        <a href="#siswa">
+            <span class="menu-icon">👥</span>
+            Data Siswa
+        </a>
+
+        <a href="#pengelolaan">
+            <span class="menu-icon">📝</span>
+            Pengelolaan Kuis
+        </a>
+
+        <a href="#hasil">
+            <span class="menu-icon">📈</span>
+            Hasil Belajar
+        </a>
+    </nav>
+
+    <div class="menu-label">AKUN</div>
+
+    <div class="logout">
+        <form action="{{ route('keluar') }}" method="POST">
+            @csrf
+            <button type="submit">🚪 Keluar dari Akun</button>
+        </form>
+    </div>
+
+</aside>
+
+<main class="main" id="dashboard">
+
+    <header class="topbar">
+        <div>
+            <h1>Dashboard Guru</h1>
+            <p>Panel pemantauan dan pengelolaan pembelajaran AgroLoka.</p>
+        </div>
+
+        <div class="role-badge">● AKUN GURU</div>
+    </header>
+
+    <section class="welcome">
+        <div>
+            <h2>Selamat Datang, {{ $guru->name }}! 👋</h2>
+            <p>
+                Selamat datang di panel guru AgroLoka. Pantau perkembangan
+                siswa, kelola soal kuis, dan lihat hasil pembelajaran
+                melalui halaman ini.
+            </p>
+        </div>
+        <div class="welcome-icon">👩‍🌾</div>
+    </section>
+
+    <h3 class="section-title">Ringkasan Pembelajaran</h3>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon">👥</div>
+                <small>DATA SISWA</small>
             </div>
+            <h3>{{ number_format($jumlahSiswa) }}</h3>
+            <small>Total siswa terdaftar</small>
+        </div>
 
-            <div class="teacher-icon">🌾</div>
-        </section>
-
-        <h2 class="section-title">Ringkasan Dashboard</h2>
-
-        <section class="stats">
-
-            <div class="stat-card">
-                <div class="stat-icon">👨‍🎓</div>
-                <h2>{{ $jumlahSiswa }}</h2>
-                <p>Siswa Terdaftar</p>
-            </div>
-
-            <div class="stat-card">
+        <div class="stat-card">
+            <div class="stat-top">
                 <div class="stat-icon">📝</div>
-                <h2>{{ $jumlahSoal }}</h2>
-                <p>Jumlah Soal Kuis</p>
+                <small>BANK SOAL</small>
             </div>
+            <h3>{{ number_format($jumlahSoal) }}</h3>
+            <small>Total soal tersimpan</small>
+        </div>
 
-            <div class="stat-card">
+        <div class="stat-card">
+            <div class="stat-top">
                 <div class="stat-icon">📊</div>
-                <h2>{{ $jumlahHasilKuis }}</h2>
-                <p>Hasil Kuis Tersimpan</p>
+                <small>HASIL KUIS</small>
             </div>
+            <h3>{{ number_format($jumlahHasilKuis) }}</h3>
+            <small>Hasil kuis tersimpan</small>
+        </div>
 
-            <div class="stat-card">
+        <div class="stat-card">
+            <div class="stat-top">
                 <div class="stat-icon">⭐</div>
-                <h2>{{ number_format((float) $rataRataNilai, 1) }}</h2>
-                <p>Rata-rata Nilai Kuis</p>
+                <small>RATA-RATA NILAI</small>
             </div>
+            <h3>{{ number_format((float) $rataRataNilai, 1) }}</h3>
+            <small>Nilai keseluruhan siswa</small>
+        </div>
 
-        </section>
+    </section>
 
-        <h2 class="section-title">Menu Pengelolaan</h2>
+    <h3 class="section-title" id="pengelolaan">Menu Pengelolaan</h3>
 
-        <section class="quick-menu">
+    <section class="quick-grid">
 
-            <a href="#data-siswa" class="quick-card">
-                <div class="quick-icon">👨‍🎓</div>
-                <h3>Data Siswa</h3>
-                <p>Lihat daftar siswa yang telah terdaftar di AgroLoka.</p>
-            </a>
+        <a href="#siswa" class="quick-card">
+            <span>👥</span>
+            <h4>Data Siswa</h4>
+            <p>Lihat daftar akun siswa terdaftar.</p>
+        </a>
 
-            <a href="#hasil-kuis" class="quick-card">
-                <div class="quick-icon">📈</div>
-                <h3>Hasil Belajar</h3>
-                <p>Pantau hasil dan nilai kuis latihan siswa.</p>
-            </a>
+        <a href="#pengelolaan" class="quick-card">
+            <span>📝</span>
+            <h4>Kelola Soal Kuis</h4>
+            <p>Bagian pengelolaan soal kuis.</p>
+        </a>
 
-            <a href="#pengelolaan-kuis" class="quick-card">
-                <div class="quick-icon">📋</div>
-                <h3>Pengelolaan Kuis</h3>
-                <p>Kelola pertanyaan dan pilihan jawaban kuis latihan.</p>
-            </a>
+        <a href="#hasil" class="quick-card">
+            <span>📈</span>
+            <h4>Hasil Belajar</h4>
+            <p>Pantau nilai dan hasil kuis siswa.</p>
+        </a>
 
-        </section>
+    </section>
 
-        <h2 class="section-title" id="data-siswa">Siswa Terbaru</h2>
+    <section class="content-grid">
 
-        <section class="panel">
-            <h3>Daftar Siswa Terdaftar</h3>
+        <div class="panel" id="siswa">
+            <h3>👥 Siswa Terbaru</h3>
 
-            @forelse($siswaTerbaru as $siswa)
-                <div class="data-row">
-                    <div>
-                        <div class="data-name">{{ $siswa->name }}</div>
-                        <div class="data-email">{{ $siswa->email }}</div>
+            @forelse ($siswaTerbaru as $siswa)
+                <div class="student">
+                    <div class="student-info">
+                        <div class="student-avatar">
+                            {{ strtoupper(substr($siswa->name, 0, 1)) }}
+                        </div>
+                        <div>
+                            <strong>{{ $siswa->name }}</strong>
+                            <small>{{ $siswa->email }}</small>
+                        </div>
                     </div>
-
-                    <span class="data-value">Siswa</span>
+                    <span class="score">Siswa</span>
                 </div>
             @empty
                 <p class="empty">Belum ada siswa yang terdaftar.</p>
             @endforelse
-        </section>
+        </div>
 
-        <h2 class="section-title" id="hasil-kuis">Hasil Kuis Terbaru</h2>
+        <div class="panel" id="hasil">
+            <h3>📊 Hasil Kuis Terbaru</h3>
 
-        <section class="panel">
-            <h3>Riwayat Nilai Siswa</h3>
-
-            @forelse($hasilTerbaru as $hasil)
-                <div class="data-row">
-                    <div>
-                        <div class="data-name">{{ $hasil->name }}</div>
-                        <div class="data-email">
-                            Bab {{ $hasil->bab }}
-                            ·
-                            {{ \Illuminate\Support\Carbon::parse($hasil->created_at)->format('d-m-Y') }}
+            @forelse ($hasilTerbaru as $hasil)
+                <div class="student">
+                    <div class="student-info">
+                        <div class="student-avatar">📚</div>
+                        <div>
+                            <strong>{{ $hasil->name }}</strong>
+                            <small>Bab {{ $hasil->bab }}</small>
                         </div>
                     </div>
-
-                    <span class="data-value">
+                    <span class="score">
                         {{ number_format((float) $hasil->nilai, 1) }}
                     </span>
                 </div>
             @empty
                 <p class="empty">
-                    Belum ada hasil kuis yang tersimpan.
+                    Belum ada data hasil kuis yang tersimpan.
                 </p>
             @endforelse
-        </section>
+        </div>
 
-        <h2 class="section-title" id="pengelolaan-kuis">Pengelolaan Kuis</h2>
+    </section>
 
-        <section class="panel">
-            <h3>Kelola Soal Latihan</h3>
-            <p class="empty">
-                Bagian pengelolaan soal akan kita sambungkan pada tahap berikutnya.
-                Untuk sementara, dashboard ini menampilkan ringkasan data yang tersedia.
-            </p>
-        </section>
+    <div class="footer">
+        © {{ date('Y') }} AgroLoka — Panel Pengelolaan Guru
+    </div>
 
-        <footer>
-            © {{ date('Y') }} AgroLoka - Dashboard Guru
-        </footer>
-
-    </main>
+</main>
 
 </body>
 </html>
