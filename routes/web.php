@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GuruController;
 use App\Http\Controllers\MateriController;
 use App\Http\Controllers\LatihanSoalController;
 
@@ -11,25 +12,16 @@ Route::get('/', function () {
 })->name('beranda');
 
 Route::middleware('guest')->group(function () {
+    Route::get('/daftar', [AuthController::class, 'daftar'])->name('daftar');
+    Route::post('/daftar', [AuthController::class, 'prosesDaftar'])->name('daftar.proses');
 
-    Route::get('/daftar', [AuthController::class, 'daftar'])
-        ->name('daftar');
-
-    Route::post('/daftar', [AuthController::class, 'prosesDaftar'])
-        ->name('daftar.proses');
-
-    Route::get('/masuk', [AuthController::class, 'masuk'])
-        ->name('masuk');
-
-    Route::post('/masuk', [AuthController::class, 'prosesMasuk'])
-        ->name('masuk.proses');
-
+    Route::get('/masuk', [AuthController::class, 'masuk'])->name('masuk');
+    Route::post('/masuk', [AuthController::class, 'prosesMasuk'])->name('masuk.proses');
 });
 
 Route::middleware('auth')->group(function () {
 
-    Route::post('/keluar', [AuthController::class, 'keluar'])
-        ->name('keluar');
+    Route::post('/keluar', [AuthController::class, 'keluar'])->name('keluar');
 
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
@@ -39,7 +31,25 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/materi/{slug}', [MateriController::class, 'show'])
         ->name('materi.show');
-        Route::get('/soal-latihan/{nomor}/mulai', [LatihanSoalController::class, 'mulai'])
+
+    Route::prefix('guru')->name('guru.')->group(function () {
+        Route::get('/', [GuruController::class, 'index'])
+            ->name('dashboard');
+
+        Route::post('/siswa', [GuruController::class, 'tambahSiswa'])
+            ->name('siswa.tambah');
+
+        Route::put('/soal/{id}', [GuruController::class, 'perbaruiSoal'])
+            ->name('soal.perbarui');
+
+        Route::delete('/soal/{id}', [GuruController::class, 'hapusSoal'])
+            ->name('soal.hapus');
+
+        Route::get('/nilai/ekspor', [GuruController::class, 'eksporNilai'])
+            ->name('nilai.ekspor');
+    });
+
+    Route::get('/soal-latihan/{nomor}/mulai', [LatihanSoalController::class, 'mulai'])
         ->where('nomor', '0?[1-5]')
         ->name('agroloka.soal.mulai');
 
@@ -54,7 +64,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/soal-latihan/{nomor}/lanjut', [LatihanSoalController::class, 'lanjut'])
         ->where('nomor', '0?[1-5]')
         ->name('agroloka.soal.lanjut');
-        
+
     Route::get('/simulasi/bedah-tanah', function () {
         return view('simulasi.bedah-tanah');
     })->name('simulasi.bedah-tanah');
