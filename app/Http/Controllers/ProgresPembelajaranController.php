@@ -4,11 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\ProgresPembelajaran;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class ProgresPembelajaranController extends Controller
 {
-    private array $daftarMateri = [
+    private array $materiValid = [
         'pengenalan-pengolahan-tanah',
         'sanitasi-dan-syarat-lahan',
         'sistem-pengolahan-lahan',
@@ -16,87 +15,49 @@ class ProgresPembelajaranController extends Controller
         'pola-pengolahan-tanah',
     ];
 
-    private array $tahapan = [
-        'materi' => 'materi_selesai',
-        'video' => 'video_selesai',
-        'simulasi' => 'simulasi_selesai',
-        'kuis' => 'kuis_selesai',
-    ];
-
     public function tandai(Request $request, string $slug, string $tahap)
     {
-        abort_unless(in_array($slug, $this->daftarMateri, true), 404);
-        abort_unless(isset($this->tahapan[$tahap]), 404);
+        abort_unless(in_array($slug, $this->materiValid, true), 404);
+        abort_unless(in_array($tahap, ['materi', 'video', 'simulasi', 'kuis'], true), 404);
 
-        $progres = ProgresPembelajaran::firstOrCreate(
-            [
-                'user_id' => Auth::id(),
-                'materi_slug' => $slug,
-            ]
-        );
+        $progres = ProgresPembelajaran::firstOrCreate([
+            'user_id' => $request->user()->id,
+            'materi_slug' => $slug,
+        ]);
 
-        $urutanTahap = [
-            'materi' => null,
-            'video' => 'materi_selesai',
-            'simulasi' => 'video_selesai',
-            'kuis' => 'simulasi_selesai',
-        ];
+        if ($tahap === 'materi') {
+            $progres->materi_selesai ??= now();
+        }
 
-        $syarat = $urutanTahap[$tahap];
+        if ($tahap === 'video') {
+            abort_unless($progres->materi_selesai, 403, 'Selesaikan materi terlebih dahulu.');
+            $progres->video_selesai ??= now();
+        }
 
-        if ($syarat && !$progres->{$syarat}) {
-            return back()->with(
-                'error',
-                'Selesaikan tahapan sebelumnya terlebih dahulu.'
+        if ($tahap === 'simulasi') {
+            abort_unless(
+                $progres->materi_selesai && $progres->video_selesai,
+                403,
+                'Selesaikan materi dan video terlebih dahulu.'
             );
+
+            $progres->simulasi_selesai ??= now();
         }
 
-        $kolom = $this->tahapan[$tahap];
+        if ($tahap === 'kuis') {
+            abort_unless(
+                $progres->materi_selesai &&
+                $progres->video_selesai &&
+                $progres->simulasi_selesai,
+                403,
+                'Selesaikan materi, video, dan simulasi terlebih dahulu.'
+            );
 
-        if (!$progres->{$kolom}) {
-            $progres->{$kolom} = now();
-            $progres->save();
+            $progres->kuis_selesai ??= now();
         }
 
-        return back()->with(
-            'success',
-            'Progres pembelajaran berhasil disimpan.'
-        );
-    }
+        $progres->save();
 
-    public function status(string $slug): array
-    {
-        $progres = ProgresPembelajaran::where('user_id', Auth::id())
-            ->where('materi_slug', $slug)
-            ->first();
-
-        return [
-            'materi' => (bool) ($progres?->materi_selesai),
-            'video' => (bool) ($progres?->video_selesai),
-            'simulasi' => (bool) ($progres?->simulasi_selesai),
-            'kuis' => (bool) ($progres?->kuis_selesai),
-        ];
-    }
-
-    public function semuaStatus(): array
-    {
-        $data = ProgresPembelajaran::where('user_id', Auth::id())
-            ->get()
-            ->keyBy('materi_slug');
-
-        $hasil = [];
-
-        foreach ($this->daftarMateri as $slug) {
-            $progres = $data->get($slug);
-
-            $hasil[$slug] = [
-                'materi' => (bool) ($progres?->materi_selesai),
-                'video' => (bool) ($progres?->video_selesai),
-                'simulasi' => (bool) ($progres?->simulasi_selesai),
-                'kuis' => (bool) ($progres?->kuis_selesai),
-            ];
-        }
-
-        return $hasil;
+        return back()->with('success', 'Progres pembelajaran berhasil diperbarui.');
     }
 }

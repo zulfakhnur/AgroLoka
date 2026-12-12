@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ProgresPembelajaran;
+use Illuminate\Http\Request;
+
 class MateriController extends Controller
 {
     private function daftarMateri(): array
@@ -592,10 +595,15 @@ class MateriController extends Controller
         $subbabSebelumnya = $semuaMateri[$posisi - 1] ?? null;
         $subbabBerikutnya = $semuaMateri[$posisi + 1] ?? null;
 
+        $progres = ProgresPembelajaran::where('user_id', request()->user()->id)
+        ->where('materi_slug', $slug)
+        ->first();
+
         return view('materi.show', compact(
             'subbab',
             'subbabSebelumnya',
-            'subbabBerikutnya'
+            'subbabBerikutnya',
+            'progres'
         ));
     }
 }
