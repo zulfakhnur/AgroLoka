@@ -1,31 +1,3 @@
-@php
-    $progres = $progres ?? null;
-
-    $materiSelesai = (bool) ($progres?->materi_selesai);
-    $videoSelesai = (bool) ($progres?->video_selesai);
-    $simulasiSelesai = (bool) ($progres?->simulasi_selesai);
-    $kuisSelesai = (bool) ($progres?->kuis_selesai);
-
-    $routeSimulasi = [
-        'pengenalan-pengolahan-tanah' => 'simulasi.bedah-tanah',
-        'sanitasi-dan-syarat-lahan' => 'simulasi.bersihkan-lahan',
-        'sistem-pengolahan-lahan' => 'simulasi.bentuk-lahan',
-        'syarat-dan-alat-pengolahan-mekanis' => 'simulasi.cek-lahan',
-        'pola-pengolahan-tanah' => 'simulasi.rencana-jalur',
-    ];
-
-    $namaRouteSimulasi = $routeSimulasi[$subbab['slug']] ?? null;
-
-    $jumlahSelesai = count(array_filter([
-        $materiSelesai,
-        $videoSelesai,
-        $simulasiSelesai,
-        $kuisSelesai,
-    ]));
-
-    $persentase = ($jumlahSelesai / 4) * 100;
-@endphp
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -33,22 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $subbab['judul'] }} | AgroLoka</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        :root {
-            --green: #285c3a;
-            --dark: #19452b;
-            --light: #e8f0e1;
-            --cream: #f7f1e3;
-            --white: #fffdf7;
-            --brown: #8b6245;
-            --text: #354438;
-            --muted: #71806e;
-            --line: #e6e2d5;
-            --shadow: 0 12px 35px rgba(37, 70, 43, .08);
-        }
-
         * {
             margin: 0;
             padding: 0;
@@ -56,439 +15,386 @@
         }
 
         body {
-            background:
-                radial-gradient(circle at 8% 10%, rgba(201, 220, 183, .45), transparent 25%),
-                linear-gradient(180deg, #f8f4e9 0%, #f3efdf 100%);
-            color: var(--text);
             font-family: 'Nunito', sans-serif;
+            background: #f5f3e9;
+            color: #354536;
+            margin-left: 270px;
         }
 
-        a {
-            color: inherit;
-            text-decoration: none;
+        .page-container {
+            width: 100%;
+            max-width: 1250px;
+            margin: auto;
+            padding: 30px;
         }
 
-        button {
-            font-family: inherit;
-        }
-
-        .navbar {
-            min-height: 76px;
-            padding: 12px 5%;
-            background: rgba(255, 253, 247, .96);
+        .top-navigation {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 20px;
-            box-shadow: 0 3px 18px rgba(39, 75, 45, .06);
-            position: sticky;
-            top: 0;
-            z-index: 20;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            color: var(--green);
-            font-weight: 900;
-            font-size: 23px;
-        }
-
-        .brand-icon {
-            width: 44px;
-            height: 44px;
-            display: grid;
-            place-items: center;
-            background: var(--light);
-            border-radius: 15px;
-            font-size: 25px;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
         }
 
         .back-link {
-            color: var(--green);
-            font-weight: 900;
-            font-size: 15px;
-        }
-
-        .page {
-            width: min(1250px, 94%);
-            padding: 34px 0 76px;
-            margin: auto;
-        }
-
-        .breadcrumb {
-            color: #879184;
-            font-size: 14px;
+            color: #426b48;
+            text-decoration: none;
             font-weight: 800;
-            margin-bottom: 22px;
         }
 
-        .breadcrumb a {
-            color: var(--green);
-        }
-
-        .lesson-header {
-            background: linear-gradient(120deg, #19452b, #397249 75%, #648b51);
-            color: white;
-            border-radius: 28px;
-            padding: clamp(28px, 4vw, 52px);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 28px;
-            box-shadow: var(--shadow);
-        }
-
-        .header-tag {
-            color: #e3eedb;
-            font-size: 13px;
-            letter-spacing: 1.7px;
-            font-weight: 900;
-        }
-
-        .lesson-header h1 {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: clamp(30px, 4vw, 45px);
-            line-height: 1.2;
-            margin: 13px 0;
-        }
-
-        .lesson-header p {
-            color: #e1ebdc;
-            font-size: 18px;
-            line-height: 1.8;
-        }
-
-        .header-icon {
-            width: 105px;
-            height: 105px;
-            flex-shrink: 0;
+        .chapter-label {
+            background: #e4eddf;
+            color: #426b48;
+            padding: 9px 16px;
             border-radius: 30px;
-            background: rgba(255,255,255,.14);
-            display: grid;
-            place-items: center;
-            font-size: 58px;
+            font-size: 13px;
+            font-weight: 800;
         }
 
-        .progress-card {
-            background: var(--white);
-            border: 1px solid var(--line);
-            border-radius: 20px;
-            padding: 22px 27px;
-            margin-top: 22px;
-            box-shadow: var(--shadow);
+        .hero {
+            background: linear-gradient(120deg, #244b32, #47764d);
+            color: white;
+            padding: 35px;
+            border-radius: 22px;
+            margin-bottom: 25px;
         }
 
-        .progress-top {
-            display: flex;
-            justify-content: space-between;
-            color: #6f7d6e;
-            font-size: 15px;
-            font-weight: 900;
+        .hero small {
+            display: block;
+            color: #dcebd9;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(25px, 4vw, 36px);
+            font-weight: 800;
+            line-height: 1.3;
             margin-bottom: 12px;
         }
 
-        .progress-track {
-            height: 12px;
-            border-radius: 20px;
-            background: #e9eddf;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            width: {{ $persentase }}%;
-            background: linear-gradient(90deg, #4b8955, #a4c879);
-            border-radius: 20px;
-        }
-
-        .guide-card {
-            margin-top: 24px;
-            background: #e8efdf;
-            border: 1px solid #dce6d2;
-            border-radius: 24px;
-            padding: 19px 25px;
-            display: flex;
-            align-items: center;
-            gap: 22px;
-        }
-
-        .guide-avatar {
-            width: 88px;
-            height: 88px;
-            flex-shrink: 0;
-            display: grid;
-            place-items: center;
-            border-radius: 22px;
-            background: #f5edda;
-            font-size: 58px;
-        }
-
-        .guide-copy small {
-            color: var(--brown);
-            font-size: 12px;
-            font-weight: 900;
-            letter-spacing: 1.2px;
-        }
-
-        .guide-copy h2 {
-            color: var(--dark);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 23px;
-            margin: 3px 0 5px;
-        }
-
-        .guide-copy p {
-            color: #596b58;
+        .hero p {
+            color: #edf5e9;
             font-size: 16px;
-            line-height: 1.7;
+            line-height: 1.8;
+            max-width: 850px;
         }
 
-        .content-card,
-        .stage-card,
-        .summary-card,
-        .video-card {
-            background: var(--white);
-            border: 1px solid var(--line);
-            border-radius: 26px;
-            box-shadow: var(--shadow);
-            padding: clamp(24px, 4vw, 45px);
-            margin-top: 24px;
+        .content-card {
+            background: #fffefa;
+            border: 1px solid #e8e4d5;
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 18px rgba(48, 65, 43, .05);
         }
 
         .section-heading {
-            color: var(--dark);
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: clamp(22px, 3vw, 28px);
-            margin-bottom: 24px;
+            font-size: 23px;
+            color: #294d32;
+            font-weight: 800;
+            margin-bottom: 18px;
         }
 
-        .material-text {
-            color: #354b39;
-            font-size: clamp(18px, 1.5vw, 21px);
-            line-height: 2;
-            text-align: justify;
+        .instruction-card {
+            background: #f0f5e9;
+            border-left: 5px solid #628c51;
         }
 
-        .material-text p {
-            margin-bottom: 23px;
-        }
-
-        .material-text p:last-child {
-            margin-bottom: 0;
-        }
-
-        .stage-card h2,
-        .video-card h2,
-        .summary-card h2 {
-            color: var(--dark);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 24px;
+        .instruction-card p {
+            font-size: 16px;
+            line-height: 1.8;
             margin-bottom: 12px;
         }
 
-        .stage-card p,
-        .video-card p {
-            color: var(--muted);
+        .instruction-list {
+            padding-left: 24px;
+            margin-top: 12px;
+        }
+
+        .instruction-list li {
             font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 8px;
+            padding-left: 5px;
+        }
+
+        .pak-tani {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            background: #f8f1df;
+            border: 1px solid #eadbb8;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .pak-tani-avatar {
+            width: 65px;
+            height: 65px;
+            min-width: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e8dfc7;
+            border-radius: 50%;
+            font-size: 38px;
+        }
+
+        .pak-tani h3 {
+            color: #76572d;
+            font-size: 17px;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .pak-tani p {
+            color: #65583f;
+            font-size: 15px;
             line-height: 1.8;
         }
 
-        .stage-status {
-            display: inline-block;
-            padding: 7px 13px;
-            border-radius: 30px;
-            background: #e8efdf;
-            color: var(--green);
+        .materi-pembahasan {
+            padding: 22px 0;
+            border-bottom: 1px solid #e9e5d9;
+        }
+
+        .materi-pembahasan:first-child {
+            padding-top: 5px;
+        }
+
+        .materi-pembahasan:last-child {
+            border-bottom: none;
+            padding-bottom: 5px;
+        }
+
+        .materi-pembahasan h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            color: #294d32;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .materi-pembahasan p {
+            color: #454d43;
+            font-size: 17px;
+            line-height: 1.95;
+            text-align: justify;
+            margin: 0;
+        }
+
+        .materi-visual {
+            margin-top: 14px;
+            background: #f4f5eb;
+            padding: 15px 18px;
+            border-radius: 12px;
+        }
+
+        .materi-visual strong {
+            display: block;
+            color: #426b48;
+            margin-bottom: 5px;
+        }
+
+        .materi-visual p {
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .poin-list {
+            padding-left: 22px;
+            margin-top: 10px;
+        }
+
+        .poin-list li {
+            margin-bottom: 7px;
+            line-height: 1.7;
+        }
+
+        .action-area {
+            background: #edf3e8;
+            border-radius: 16px;
+            padding: 22px;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .action-area h3 {
+            color: #294d32;
+            font-size: 19px;
             font-weight: 900;
-            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .action-area p {
+            color: #5d695a;
+            line-height: 1.7;
             margin-bottom: 15px;
         }
 
-        .locked {
-            background: #f2eee4;
-            border-color: #e5dece;
-        }
-
-        .locked .stage-status {
-            background: #e8e1d3;
-            color: #88765c;
-        }
-
-        .video-wrapper {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            overflow: hidden;
-            border-radius: 20px;
-            background: #172b1c;
-            margin-top: 20px;
-        }
-
-        .video-wrapper iframe {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-
-        .video-note {
-            margin-top: 14px;
-        }
-
-        .action-button,
-        .link-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border: 0;
-            cursor: pointer;
-            border-radius: 40px;
-            padding: 15px 25px;
+        .main-button {
+            display: inline-block;
+            border: none;
+            border-radius: 12px;
+            padding: 13px 23px;
+            background: #386b43;
+            color: white;
+            font-family: inherit;
             font-size: 15px;
             font-weight: 900;
-            margin-top: 20px;
+            text-decoration: none;
+            cursor: pointer;
             transition: .2s;
         }
 
-        .action-button,
-        .link-button {
-            background: var(--green);
-            color: white;
-        }
-
-        .action-button:hover,
-        .link-button:hover {
-            background: var(--dark);
+        .main-button:hover {
+            background: #254d30;
             transform: translateY(-2px);
         }
 
-        .completed-button {
-            background: #e8efdf;
-            color: var(--green);
-            cursor: default;
+        .secondary-button {
+            background: #8a7044;
         }
 
-        .summary-card {
-            background: #fffaf0;
-            border-color: #eee2c7;
+        .secondary-button:hover {
+            background: #705832;
         }
 
-        .summary-card ul {
-            padding-left: 24px;
-            color: #536653;
-            font-size: 17px;
-            line-height: 2;
-        }
-
-        .objectives-card {
-            background: #e8efdf;
-            border-color: #dce6d2;
-        }
-
-        .notice {
-            padding: 16px 20px;
-            border-radius: 16px;
-            background: #f5f0df;
-            color: #786344;
-            line-height: 1.8;
-            margin-top: 17px;
+        .completed-label {
+            display: inline-block;
+            color: #28623b;
+            background: #dceedd;
+            padding: 9px 15px;
+            border-radius: 30px;
             font-size: 14px;
+            font-weight: 900;
         }
 
-        .chapter-navigation {
+        .video-frame {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: none;
+            border-radius: 15px;
+            background: #17251a;
+        }
+
+        .video-title {
+            color: #294d32;
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .locked-card {
+            text-align: center;
+            padding: 35px 20px;
+            background: #f2f0e8;
+            border: 1px dashed #c9c4b4;
+            border-radius: 15px;
+            color: #777566;
+        }
+
+        .lock-icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .locked-card h3 {
+            color: #555849;
+            margin-bottom: 7px;
+        }
+
+        .locked-card p {
+            line-height: 1.7;
+        }
+
+        .success-message {
+            background: #e2f1df;
+            color: #28623b;
+            padding: 13px 17px;
+            border-radius: 12px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .error-message {
+            background: #f8e5df;
+            color: #a13c2d;
+            padding: 13px 17px;
+            border-radius: 12px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .objectives-list {
+            padding-left: 23px;
+        }
+
+        .objectives-list li {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 9px;
+        }
+
+        .bottom-navigation {
             display: flex;
             justify-content: space-between;
             gap: 15px;
-            margin-top: 25px;
+            flex-wrap: wrap;
+            margin-top: 30px;
         }
 
-        .chapter-navigation a {
-            color: var(--green);
-            font-size: 15px;
+        .bottom-navigation a {
+            color: #426b48;
+            text-decoration: none;
             font-weight: 900;
-            background: var(--white);
-            border: 1px solid var(--line);
-            padding: 15px 20px;
-            border-radius: 16px;
         }
 
-        footer {
-            background: var(--dark);
-            color: #dce8d7;
-            text-align: center;
-            padding: 30px 20px;
-            font-size: 15px;
-            line-height: 1.9;
+        [hidden] {
+            display: none !important;
         }
 
-        @media(max-width: 700px) {
-            .navbar {
-                padding: 12px 4%;
+        @media (max-width: 900px) {
+            body {
+                margin-left: 0;
             }
 
-            .brand {
+            .page-container {
+                padding: 20px 15px;
+            }
+
+            .content-card {
+                padding: 23px 18px;
+            }
+
+            .hero {
+                padding: 27px 22px;
+            }
+
+            .materi-pembahasan h2 {
                 font-size: 19px;
             }
 
-            .back-link {
-                font-size: 12px;
-            }
-
-            .page {
-                width: 92%;
-                padding: 24px 0 50px;
-            }
-
-            .lesson-header {
-                padding: 26px 23px;
-                border-radius: 22px;
-            }
-
-            .lesson-header p {
+            .materi-pembahasan p {
                 font-size: 16px;
             }
 
-            .header-icon {
-                width: 70px;
-                height: 70px;
-                font-size: 39px;
-            }
-
-            .guide-card {
+            .pak-tani {
+                gap: 12px;
                 padding: 15px;
-                gap: 14px;
             }
 
-            .guide-avatar {
-                width: 65px;
-                height: 65px;
-                font-size: 43px;
-            }
-
-            .guide-copy h2 {
-                font-size: 19px;
-            }
-
-            .guide-copy p {
-                font-size: 14px;
-            }
-
-            .material-text {
-                font-size: 17px;
-                line-height: 1.9;
-            }
-
-            .chapter-navigation {
-                flex-direction: column;
-            }
-        }
-
-        @media(max-width: 420px) {
-            .header-icon {
-                display: none;
+            .pak-tani-avatar {
+                width: 52px;
+                height: 52px;
+                min-width: 52px;
+                font-size: 30px;
             }
         }
     </style>
@@ -496,324 +402,365 @@
 
 <body>
 
-<nav class="navbar">
-    <a href="{{ route('dashboard') }}" class="brand">
-        <span class="brand-icon">🌿</span>
-        <span>AgroLoka</span>
-    </a>
+    @include('layouts.partials.sidebar')
 
-    <a href="{{ route('materi.index') }}" class="back-link">
-        ← Kembali ke Materi
-    </a>
-</nav>
+    @php
+        $materiSudahSelesai = $progres && $progres->materi_selesai;
+        $videoSudahSelesai = $progres && $progres->video_selesai;
+        $simulasiSudahSelesai = $progres && $progres->simulasi_selesai;
+        $kuisSudahSelesai = $progres && $progres->kuis_selesai;
 
-<main class="page">
+        $simulasiRoutes = [
+            'pengenalan-pengolahan-tanah' => 'simulasi.bedah-tanah',
+            'sanitasi-dan-syarat-lahan' => 'simulasi.bersihkan-lahan',
+            'sistem-pengolahan-lahan' => 'simulasi.bentuk-lahan',
+            'syarat-dan-alat-pengolahan-mekanis' => 'simulasi.cek-lahan',
+            'pola-pengolahan-tanah' => 'simulasi.rencana-jalur',
+        ];
 
-    <div class="breadcrumb">
-        <a href="{{ route('materi.index') }}">Materi Pembelajaran</a>
-        / {{ $subbab['judul'] }}
-    </div>
+        $simulasiRoute = $simulasiRoutes[$subbab['slug']] ?? null;
+        $nomorKuis = str_pad($subbab['nomor'], 2, '0', STR_PAD_LEFT);
+    @endphp
 
-    <header class="lesson-header">
-        <div>
-            <span class="header-tag">
-                MATERI {{ $subbab['nomor'] }} · {{ $subbab['kategori'] }}
+    <main class="page-container">
+
+        <div class="top-navigation">
+            <a href="{{ route('materi.index') }}" class="back-link">
+                ← Kembali ke Daftar Materi
+            </a>
+
+            <span class="chapter-label">
+                MATERI {{ $subbab['nomor'] }}
             </span>
-
-            <h1>{{ $subbab['judul'] }}</h1>
-
-            <p>{{ $subbab['deskripsi'] }}</p>
         </div>
 
-        <div class="header-icon">
-            {{ $subbab['ikon'] }}
-        </div>
-    </header>
-
-    <section class="progress-card">
-        <div class="progress-top">
-            <span>Progres Pembelajaran</span>
-            <span>{{ number_format($persentase, 0) }}%</span>
-        </div>
-
-        <div class="progress-track">
-            <div class="progress-fill"></div>
-        </div>
-    </section>
-
-    <section class="guide-card">
-        <div class="guide-avatar">🧑‍🌾</div>
-
-        <div class="guide-copy">
-            <small>SAHABAT BELAJAR AGROLOKA</small>
-            <h2>Pak Tani</h2>
-            <p>
-                Halo, teman-teman! Mari kita belajar bersama.
-                Bacalah seluruh penjelasan materi berikut sampai selesai
-                sebelum melanjutkan ke video pembelajaran.
-            </p>
-        </div>
-    </section>
-
-    <article class="content-card">
-        <h2 class="section-heading">📖 Materi Pembelajaran</h2>
-
-        <div class="material-text">
-            @foreach($subbab['langkah'] as $langkah)
-                <p>{{ $langkah['teks'] }}</p>
-            @endforeach
-        </div>
-    </article>
-
-    <section class="stage-card">
-        <span class="stage-status">
-            {{ $materiSelesai ? '✓ Materi sudah selesai' : 'Tahap 1 · Membaca materi' }}
-        </span>
-
-        <h2>Materi Pembelajaran</h2>
-
-        <p>
-            {{ $materiSelesai
-                ? 'Kamu sudah menyelesaikan bacaan materi ini.'
-                : 'Jika sudah membaca seluruh materi di atas, tandai materi sebagai selesai untuk membuka video pembelajaran.' }}
-        </p>
-
-        @if(!$materiSelesai)
-            <form method="POST" action="{{ route('progres.tandai', [$subbab['slug'], 'materi']) }}">
-                @csrf
-                <button type="submit" class="action-button">
-                    Saya Sudah Selesai Membaca ✓
-                </button>
-            </form>
-        @else
-            <button type="button" class="action-button completed-button" disabled>
-                Materi Selesai ✓
-            </button>
-        @endif
-    </section>
-
-    @if($materiSelesai)
-
-        <section class="video-card">
-            <span class="stage-status">
-                {{ $videoSelesai ? '✓ Video sudah selesai' : 'Tahap 2 · Video pembelajaran' }}
-            </span>
-
-            <h2>▶️ Video Pembelajaran</h2>
-
-            <p>
-                {{ $subbab['video_judul'] }} · {{ $subbab['video_durasi'] }}
-            </p>
-
-            <div class="video-wrapper">
-                <iframe
-                    src="https://www.youtube-nocookie.com/embed/{{ $subbab['video'] }}"
-                    title="{{ $subbab['video_judul'] }}"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen>
-                </iframe>
+        @if(session('success'))
+            <div class="success-message">
+                {{ session('success') }}
             </div>
+        @endif
 
-            <p class="video-note">
-                Simak video sampai selesai untuk memahami contoh penerapan
-                materi dalam kegiatan pertanian.
+        @if(session('error'))
+            <div class="error-message">
+                {{ session('error') }}
+            </div>
+        @endif
+
+        <section class="hero">
+            <small>AGROLOKA • PEMBELAJARAN PERTANIAN</small>
+            <h1>{{ $subbab['judul'] }}</h1>
+            <p>{{ $subbab['deskripsi'] }}</p>
+        </section>
+
+        <section class="content-card instruction-card">
+            <h2 class="section-heading">📖 Petunjuk Belajar</h2>
+
+            <p>
+                Sebelum mempelajari materi, bacalah petunjuk berikut agar
+                kegiatan belajar dapat dilakukan dengan baik dan terarah.
             </p>
 
-            @if(!$videoSelesai)
-                <form method="POST" action="{{ route('progres.tandai', [$subbab['slug'], 'video']) }}">
-                    @csrf
-                    <button type="submit" class="action-button">
-                        Saya Sudah Menonton Video ✓
-                    </button>
-                </form>
+            <ol class="instruction-list">
+                <li>Bacalah seluruh materi dari awal hingga akhir secara berurutan.</li>
+                <li>Perhatikan setiap judul pembahasan dan pahami penjelasan yang disampaikan.</li>
+                <li>Pahami istilah, tahapan, tujuan, serta hal-hal penting yang berkaitan dengan pengolahan tanah.</li>
+                <li>Amati ilustrasi atau contoh yang disediakan untuk membantu memahami materi.</li>
+                <li>Catat informasi penting yang belum dipahami agar dapat dipelajari kembali.</li>
+                <li>Setelah selesai membaca seluruh materi, tekan tombol penyelesaian untuk membuka video pembelajaran.</li>
+            </ol>
+        </section>
 
-                <div class="notice">
-                    Tombol ini merupakan konfirmasi dari siswa.
-                    Sistem belum memverifikasi durasi tontonan YouTube secara otomatis.
+        <section class="pak-tani">
+            <div class="pak-tani-avatar">🧑‍🌾</div>
+
+            <div>
+                <h3>Halo, Sobat AgroLoka!</h3>
+                <p>
+                    Selamat datang di pembelajaran kali ini. Yuk, pelajari materi
+                    berikut dengan teliti. Pahami setiap pembahasan agar kamu
+                    mengetahui bagaimana pengolahan tanah dilakukan dengan tepat
+                    sebelum kegiatan penanaman.
+                </p>
+            </div>
+        </section>
+
+        <section class="content-card" id="materi">
+            <h2 class="section-heading">📚 Materi Pembelajaran</h2>
+
+            @forelse($subbab['langkah'] as $langkah)
+                <article class="materi-pembahasan">
+
+                    <h2>{{ $langkah['judul'] }}</h2>
+
+                    <p>{{ $langkah['teks'] }}</p>
+
+                    @if(!empty($langkah['visual_judul']) || !empty($langkah['visual_teks']))
+                        <div class="materi-visual">
+
+                            @if(!empty($langkah['visual_judul']))
+                                <strong>{{ $langkah['visual_judul'] }}</strong>
+                            @endif
+
+                            @if(!empty($langkah['visual_teks']))
+                                <p>{{ $langkah['visual_teks'] }}</p>
+                            @endif
+
+                        </div>
+                    @endif
+
+                </article>
+            @empty
+                <p>Materi pembelajaran belum tersedia.</p>
+            @endforelse
+
+            <div class="action-area">
+
+                @if($materiSudahSelesai)
+                    <span class="completed-label">
+                        ✓ Materi Telah Diselesaikan
+                    </span>
+
+                    <p style="margin-top: 12px;">
+                        Kamu sudah menyelesaikan pembacaan materi ini.
+                    </p>
+                @else
+                    <h3>Sudah Selesai Membaca?</h3>
+
+                    <p>
+                        Pastikan kamu telah membaca seluruh pembahasan sebelum
+                        melanjutkan ke video pembelajaran.
+                    </p>
+
+                    <form method="POST" action="{{ route('progres.tandai', [$subbab['slug'], 'materi']) }}">
+                        @csrf
+
+                        <button type="submit" class="main-button">
+                            ✓ Tandai Materi Selesai
+                        </button>
+                    </form>
+                @endif
+
+            </div>
+        </section>
+
+        <section class="content-card" id="video">
+            <h2 class="section-heading">🎬 Video Pembelajaran</h2>
+
+            @if($materiSudahSelesai)
+
+                @if(!empty($subbab['video']))
+                    <h3 class="video-title">
+                        {{ $subbab['video_judul'] ?? 'Video Pembelajaran' }}
+                    </h3>
+
+                    <iframe
+                        class="video-frame"
+                        src="https://www.youtube-nocookie.com/embed/{{ $subbab['video'] }}"
+                        title="{{ $subbab['video_judul'] ?? 'Video Pembelajaran AgroLoka' }}"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+
+                    <div class="action-area">
+
+                        @if($videoSudahSelesai)
+                            <span class="completed-label">
+                                ✓ Video Telah Diselesaikan
+                            </span>
+
+                            <p style="margin-top: 12px;">
+                                Video pembelajaran sudah ditandai selesai.
+                            </p>
+                        @else
+                            <h3>Sudah Menonton Video?</h3>
+
+                            <p>
+                                Setelah selesai menonton video sampai akhir,
+                                tandai video sebagai selesai untuk membuka simulasi.
+                            </p>
+
+                            <form method="POST" action="{{ route('progres.tandai', [$subbab['slug'], 'video']) }}">
+                                @csrf
+
+                                <button type="submit" class="main-button">
+                                    ✓ Tandai Video Selesai
+                                </button>
+                            </form>
+                        @endif
+
+                    </div>
+                @else
+                    <div class="locked-card">
+                        <div class="lock-icon">🎬</div>
+                        <h3>Video Belum Tersedia</h3>
+                        <p>Video untuk materi ini belum ditambahkan.</p>
+                    </div>
+                @endif
+
+            @else
+                <div class="locked-card">
+                    <div class="lock-icon">🔒</div>
+                    <h3>Video Masih Terkunci</h3>
+                    <p>
+                        Selesaikan pembacaan materi terlebih dahulu untuk
+                        membuka video pembelajaran.
+                    </p>
+                </div>
+            @endif
+        </section>
+
+        <section class="content-card" id="simulasi">
+            <h2 class="section-heading">🚜 Simulasi Praktik</h2>
+
+            @if($videoSudahSelesai)
+
+                @if($simulasiRoute && \Illuminate\Support\Facades\Route::has($simulasiRoute))
+                    <div class="action-area">
+                        <h3>Waktunya Mencoba!</h3>
+
+                        <p>
+                            Terapkan pengetahuan yang telah kamu pelajari melalui
+                            simulasi interaktif. Ikuti instruksi di dalam simulasi
+                            hingga kegiatan selesai.
+                        </p>
+
+                        <a href="{{ route($simulasiRoute) }}" class="main-button">
+                            Mulai Simulasi →
+                        </a>
+
+                        @if($simulasiSudahSelesai)
+                            <p style="margin-top: 15px;">
+                                <span class="completed-label">
+                                    ✓ Simulasi Telah Diselesaikan
+                                </span>
+                            </p>
+                        @else
+                            <p style="margin-top: 15px;">
+                                Setelah menyelesaikan simulasi, kembali ke halaman
+                                ini untuk menandai simulasi selesai.
+                            </p>
+
+                            <form method="POST" action="{{ route('progres.tandai', [$subbab['slug'], 'simulasi']) }}">
+                                @csrf
+
+                                <button type="submit" class="main-button secondary-button">
+                                    ✓ Tandai Simulasi Selesai
+                                </button>
+                            </form>
+                        @endif
+                    </div>
+                @else
+                    <div class="locked-card">
+                        <div class="lock-icon">⚠️</div>
+                        <h3>Simulasi Belum Tersedia</h3>
+                        <p>Rute simulasi untuk materi ini belum tersedia.</p>
+                    </div>
+                @endif
+
+            @else
+                <div class="locked-card">
+                    <div class="lock-icon">🔒</div>
+                    <h3>Simulasi Masih Terkunci</h3>
+                    <p>
+                        Selesaikan materi dan video pembelajaran terlebih dahulu
+                        untuk membuka simulasi.
+                    </p>
+                </div>
+            @endif
+        </section>
+
+        <section class="content-card" id="kuis">
+            <h2 class="section-heading">✏️ Kuis dan Latihan</h2>
+
+            @if($simulasiSudahSelesai)
+                <div class="action-area">
+                    <h3>Uji Pemahamanmu!</h3>
+
+                    <p>
+                        Kerjakan kuis latihan untuk mengukur pemahamanmu terhadap
+                        materi yang telah dipelajari. Bacalah setiap pertanyaan
+                        dengan teliti sebelum memilih jawaban.
+                    </p>
+
+                    <a href="{{ route('agroloka.soal.mulai', $nomorKuis) }}" class="main-button">
+                        Mulai Kuis →
+                    </a>
+
+                    @if($kuisSudahSelesai)
+                        <p style="margin-top: 15px;">
+                            <span class="completed-label">
+                                ✓ Kuis Telah Diselesaikan
+                            </span>
+                        </p>
+                    @endif
                 </div>
             @else
-                <button type="button" class="action-button completed-button" disabled>
-                    Video Selesai ✓
-                </button>
-            @endif
-        </section>
-
-    @else
-
-        <section class="stage-card locked">
-            <span class="stage-status">🔒 Belum terbuka</span>
-            <h2>Video Pembelajaran</h2>
-            <p>
-                Selesaikan bacaan materi terlebih dahulu untuk membuka video.
-            </p>
-        </section>
-
-    @endif
-
-    @if($videoSelesai)
-
-        <section class="stage-card">
-            <span class="stage-status">
-                {{ $simulasiSelesai ? '✓ Simulasi sudah selesai' : 'Tahap 3 · Simulasi interaktif' }}
-            </span>
-
-            <h2>🚜 Simulasi Interaktif</h2>
-
-            <p>
-                Terapkan pengetahuan yang telah kamu pelajari melalui
-                simulasi interaktif pada materi ini.
-            </p>
-
-            @if($namaRouteSimulasi && \Illuminate\Support\Facades\Route::has($namaRouteSimulasi))
-                <a href="{{ route($namaRouteSimulasi) }}" class="link-button">
-                    Buka Simulasi →
-                </a>
-            @endif
-
-            @if(!$simulasiSelesai)
-                <form method="POST" action="{{ route('progres.tandai', [$subbab['slug'], 'simulasi']) }}">
-                    @csrf
-                    <button type="submit" class="action-button">
-                        Saya Sudah Menyelesaikan Simulasi ✓
-                    </button>
-                </form>
-
-                <div class="notice">
-                    Selesaikan simulasi terlebih dahulu sebelum menekan tombol
-                    konfirmasi penyelesaian.
+                <div class="locked-card">
+                    <div class="lock-icon">🔒</div>
+                    <h3>Kuis Masih Terkunci</h3>
+                    <p>
+                        Selesaikan simulasi praktik terlebih dahulu untuk
+                        membuka kuis dan latihan.
+                    </p>
                 </div>
-            @else
-                <button type="button" class="action-button completed-button" disabled>
-                    Simulasi Selesai ✓
-                </button>
             @endif
         </section>
 
-    @else
+        @if($kuisSudahSelesai)
 
-        <section class="stage-card locked">
-            <span class="stage-status">🔒 Belum terbuka</span>
-            <h2>Simulasi Interaktif</h2>
-            <p>
-                Selesaikan video pembelajaran terlebih dahulu untuk membuka simulasi.
-            </p>
-        </section>
+            <section class="content-card">
+                <h2 class="section-heading">💡 Hal yang Perlu Diingat</h2>
 
-    @endif
+                @php
+                    $langkahTerakhir = collect($subbab['langkah'])->last();
+                    $poinPenting = $langkahTerakhir['poin'] ?? [];
+                @endphp
 
-    @if($simulasiSelesai)
+                @if(is_array($poinPenting) && count($poinPenting))
+                    <ul class="poin-list">
+                        @foreach($poinPenting as $poin)
+                            <li>{{ $poin }}</li>
+                        @endforeach
+                    </ul>
+                @else
+                    <p style="line-height: 1.8; text-align: justify;">
+                        Pahami kembali setiap pembahasan dalam materi ini dan
+                        ingat informasi penting yang berkaitan dengan pengolahan tanah.
+                    </p>
+                @endif
+            </section>
 
-        <section class="stage-card">
-            <span class="stage-status">
-                {{ $kuisSelesai ? '✓ Kuis sudah selesai' : 'Tahap 4 · Kuis latihan' }}
-            </span>
+            <section class="content-card">
+                <h2 class="section-heading">🎯 Tujuan Pembelajaran</h2>
 
-            <h2>📝 Kuis Latihan</h2>
+                @if(is_array($subbab['tujuan'] ?? null))
+                    <ul class="objectives-list">
+                        @foreach($subbab['tujuan'] as $tujuan)
+                            <li>{{ $tujuan }}</li>
+                        @endforeach
+                    </ul>
+                @elseif(!empty($subbab['tujuan']))
+                    <p style="font-size: 16px; line-height: 1.8; text-align: justify;">
+                        {{ $subbab['tujuan'] }}
+                    </p>
+                @else
+                    <p>Tujuan pembelajaran belum tersedia.</p>
+                @endif
+            </section>
 
-            <p>
-                Uji pemahamanmu melalui kuis latihan pilihan ganda
-                berdasarkan materi yang telah dipelajari.
-            </p>
+        @endif
 
-            <a
-                href="{{ route('agroloka.soal.mulai', str_pad($subbab['nomor'], 2, '0', STR_PAD_LEFT)) }}"
-                class="link-button">
-                Mulai Kuis Latihan →
+        <div class="bottom-navigation">
+            <a href="{{ route('materi.index') }}">
+                ← Daftar Materi
             </a>
 
-            @if(!$kuisSelesai)
-                <form method="POST" action="{{ route('progres.tandai', [$subbab['slug'], 'kuis']) }}">
-                    @csrf
-                    <button type="submit" class="action-button">
-                        Saya Sudah Menyelesaikan Kuis ✓
-                    </button>
-                </form>
-
-                <div class="notice">
-                    Selesaikan kuis terlebih dahulu sebelum menekan tombol
-                    konfirmasi penyelesaian.
-                </div>
-            @else
-                <button type="button" class="action-button completed-button" disabled>
-                    Kuis Selesai ✓
-                </button>
-            @endif
-        </section>
-
-    @else
-
-        <section class="stage-card locked">
-            <span class="stage-status">🔒 Belum terbuka</span>
-            <h2>Kuis Latihan</h2>
-            <p>
-                Selesaikan simulasi terlebih dahulu untuk membuka kuis latihan.
-            </p>
-        </section>
-
-    @endif
-
-    @if($kuisSelesai)
-
-        <section class="summary-card">
-            <h2>🌱 Hal yang Perlu Diingat</h2>
-
-            <ul>
-                @foreach($subbab['langkah'][count($subbab['langkah']) - 1]['poin'] as $poin)
-                    <li>{{ $poin }}</li>
-                @endforeach
-            </ul>
-        </section>
-
-        <section class="summary-card objectives-card">
-            <h2>🎯 Tujuan Pembelajaran</h2>
-
-            <ul>
-                @foreach($subbab['tujuan'] as $tujuan)
-                    <li>{{ $tujuan }}</li>
-                @endforeach
-            </ul>
-        </section>
-
-        <section class="stage-card">
-            <span class="stage-status">✓ Seluruh tahap selesai</span>
-            <h2>🎉 Selamat!</h2>
-            <p>
-                Kamu telah menyelesaikan materi {{ $subbab['judul'] }},
-                video pembelajaran, simulasi interaktif, dan kuis latihan.
-                Terus semangat belajar bersama AgroLoka!
-            </p>
-
-            <a href="{{ route('materi.index') }}" class="link-button">
-                Kembali ke Daftar Materi
+            <a href="{{ route('dashboard') }}">
+                Kembali ke Dashboard →
             </a>
-        </section>
+        </div>
 
-    @else
-
-        <section class="stage-card locked">
-            <span class="stage-status">🔒 Belum terbuka</span>
-            <h2>🌱 Hal yang Perlu Diingat dan Tujuan Pembelajaran</h2>
-            <p>
-                Bagian ini akan muncul setelah kamu menyelesaikan kuis latihan.
-            </p>
-        </section>
-
-    @endif
-
-    <div class="chapter-navigation">
-        <a href="{{ route('materi.index') }}">
-            ← Daftar Materi
-        </a>
-    </div>
-
-</main>
-
-<footer>
-    <strong>AgroLoka</strong><br>
-    Belajar pertanian, memahami tanah, dan menumbuhkan masa depan.
-</footer>
+    </main>
 
 </body>
 </html>

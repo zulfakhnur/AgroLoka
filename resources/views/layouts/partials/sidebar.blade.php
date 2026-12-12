@@ -2,70 +2,62 @@
     $user = auth()->user();
     $isGuru = $user && $user->role === 'guru';
 
-    $daftarMateri = [
+    $daftarBab = [
         [
-            'nomor' => '01',
+            'nomor' => 1,
             'judul' => 'Materi 1',
             'slug' => 'pengenalan-pengolahan-tanah',
             'simulasi' => 'simulasi.bedah-tanah',
-            'kuis' => '01',
         ],
         [
-            'nomor' => '02',
+            'nomor' => 2,
             'judul' => 'Materi 2',
             'slug' => 'sanitasi-dan-syarat-lahan',
             'simulasi' => 'simulasi.bersihkan-lahan',
-            'kuis' => '02',
         ],
         [
-            'nomor' => '03',
+            'nomor' => 3,
             'judul' => 'Materi 3',
             'slug' => 'sistem-pengolahan-lahan',
             'simulasi' => 'simulasi.bentuk-lahan',
-            'kuis' => '03',
         ],
         [
-            'nomor' => '04',
+            'nomor' => 4,
             'judul' => 'Materi 4',
             'slug' => 'syarat-dan-alat-pengolahan-mekanis',
             'simulasi' => 'simulasi.cek-lahan',
-            'kuis' => '04',
         ],
         [
-            'nomor' => '05',
+            'nomor' => 5,
             'judul' => 'Materi 5',
             'slug' => 'pola-pengolahan-tanah',
             'simulasi' => 'simulasi.rencana-jalur',
-            'kuis' => '05',
         ],
     ];
 
+    $semuaProgres = $user
+        ? \App\Models\ProgresPembelajaran::where('user_id', $user->id)
+            ->get()
+            ->keyBy('materi_slug')
+        : collect();
+
     $slugAktif = request()->route('slug');
 
-    if (!$slugAktif) {
-        foreach ($daftarMateri as $materi) {
-            if (
-                request()->routeIs($materi['simulasi']) ||
-                request()->routeIs('agroloka.soal') ||
-                request()->routeIs('agroloka.soal.mulai')
-            ) {
-                if (
-                    request()->route('nomor') &&
-                    request()->route('nomor') == $materi['kuis']
-                ) {
-                    $slugAktif = $materi['slug'];
-                }
-
-                if (request()->routeIs($materi['simulasi'])) {
-                    $slugAktif = $materi['slug'];
-                }
-            }
+    foreach ($daftarBab as $bab) {
+        if (request()->routeIs($bab['simulasi'])) {
+            $slugAktif = $bab['slug'];
         }
     }
 
-    $materiTerpilih = collect($daftarMateri)->firstWhere('slug', $slugAktif);
+    if (request()->routeIs('agroloka.soal.mulai')) {
+        $nomorKuis = (int) request()->route('nomor');
 
-    $guruAktif = $isGuru && request()->routeIs('guru.*');
+        foreach ($daftarBab as $bab) {
+            if ($bab['nomor'] === $nomorKuis) {
+                $slugAktif = $bab['slug'];
+            }
+        }
+    }
 @endphp
 
 <style>
@@ -81,7 +73,7 @@
         height: 100vh;
         background: #244b32;
         color: #fff;
-        padding: 24px 17px;
+        padding: 25px 18px;
         display: flex;
         flex-direction: column;
         z-index: 1000;
@@ -95,7 +87,7 @@
         display: flex;
         align-items: center;
         gap: 12px;
-        padding: 5px 10px 22px;
+        padding: 5px 10px 25px;
         border-bottom: 1px solid rgba(255,255,255,.15);
     }
 
@@ -108,11 +100,13 @@
         color: #244b32;
         border-radius: 14px;
         font-size: 25px;
+        flex-shrink: 0;
     }
 
     .sidebar-brand h2 {
         font-size: 23px;
         font-weight: 900;
+        letter-spacing: .5px;
         margin: 0;
     }
 
@@ -121,7 +115,7 @@
     }
 
     .sidebar-subtitle {
-        font-size: 10px;
+        font-size: 11px;
         color: #c9d8c6;
         margin-top: 3px;
         letter-spacing: 1px;
@@ -133,8 +127,8 @@
         gap: 12px;
         background: rgba(255,255,255,.09);
         border-radius: 14px;
-        padding: 13px 12px;
-        margin: 20px 0;
+        padding: 14px 12px;
+        margin: 22px 0;
     }
 
     .sidebar-avatar {
@@ -155,7 +149,7 @@
 
     .sidebar-profile-info strong {
         display: block;
-        font-size: 13px;
+        font-size: 14px;
         color: #fff;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -175,106 +169,94 @@
         font-weight: 900;
         letter-spacing: 1.5px;
         padding: 0 12px;
-        margin: 8px 0 12px;
+        margin: 10px 0 12px;
     }
 
     .sidebar-menu {
         display: flex;
         flex-direction: column;
-        gap: 7px;
+        gap: 6px;
     }
 
-    .sidebar-link,
-    .materi-toggle {
-        width: 100%;
+    .sidebar-menu a,
+    .sidebar-menu .sidebar-disabled {
         display: flex;
         align-items: center;
-        gap: 11px;
+        gap: 10px;
         padding: 12px 13px;
-        border: 0;
         border-radius: 11px;
         color: #e5eee2;
-        background: transparent;
         text-decoration: none;
-        font-family: inherit;
         font-size: 13px;
-        font-weight: 800;
-        text-align: left;
-        cursor: pointer;
+        font-weight: 700;
         transition: .2s ease;
     }
 
-    .sidebar-link:hover,
-    .materi-toggle:hover {
+    .sidebar-menu a:hover {
         background: rgba(255,255,255,.12);
         color: #fff;
     }
 
-    .sidebar-link.active,
-    .materi-toggle.active {
+    .sidebar-menu a.active {
         background: #e8c88c;
         color: #244b32;
     }
 
-    .sidebar-icon {
+    .menu-icon {
         width: 23px;
         text-align: center;
         font-size: 17px;
         flex-shrink: 0;
     }
 
-    .materi-toggle .panah {
-        margin-left: auto;
-        transition: transform .2s ease;
-    }
-
-    .materi-toggle.open .panah {
-        transform: rotate(180deg);
-    }
-
-    .materi-submenu {
-        display: none;
-        margin: 4px 0 8px 15px;
-        padding: 5px 0 5px 13px;
-        border-left: 1px solid rgba(255,255,255,.25);
+    .sidebar-submenu {
+        margin: 5px 0 12px 18px;
+        padding-left: 13px;
+        border-left: 2px solid rgba(232,200,140,.55);
+        display: flex;
         flex-direction: column;
         gap: 4px;
     }
 
-    .materi-submenu.open {
-        display: flex;
-    }
-
-    .materi-submenu a,
-    .materi-submenu .submenu-locked {
-        display: flex;
-        align-items: center;
-        gap: 9px;
+    .sidebar-submenu a,
+    .sidebar-submenu .sidebar-disabled {
         padding: 10px 11px;
-        border-radius: 9px;
-        color: #e5eee2;
-        text-decoration: none;
         font-size: 12px;
-        font-weight: 700;
+        color: #d5e0d1;
+        border-radius: 8px;
     }
 
-    .materi-submenu a:hover {
-        background: rgba(255,255,255,.12);
+    .sidebar-submenu a:hover {
+        background: rgba(255,255,255,.1);
     }
 
-    .materi-submenu a.active {
-        background: rgba(232,200,140,.2);
-        color: #ffe0a7;
+    .sidebar-submenu a.active {
+        color: #244b32;
+        background: #e8c88c;
     }
 
-    .submenu-locked {
-        opacity: .45;
+    .sidebar-submenu .menu-icon {
+        font-size: 14px;
+        width: 20px;
+    }
+
+    .sidebar-disabled {
+        opacity: .48;
         cursor: not-allowed;
+        user-select: none;
+        background: rgba(255,255,255,.035);
     }
 
-    .submenu-lock {
+    .sidebar-lock {
         margin-left: auto;
         font-size: 12px;
+    }
+
+    .sidebar-done {
+        margin-left: auto;
+        color: #b8e6a5;
+        font-size: 13px;
+        font-weight: 900;
     }
 
     .sidebar-footer {
@@ -299,8 +281,8 @@
         cursor: pointer;
     }
 
-    .sidebar-logout:hover {
-        background: #fff;
+    .sidebar-overlay {
+        display: none;
     }
 
     .sidebar-toggle {
@@ -317,10 +299,6 @@
         color: #fff;
         font-size: 22px;
         cursor: pointer;
-    }
-
-    .sidebar-overlay {
-        display: none;
     }
 
     @media(max-width: 900px) {
@@ -346,7 +324,7 @@
     }
 </style>
 
-<button type="button" class="sidebar-toggle" id="sidebarToggle">
+<button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Buka menu">
     ☰
 </button>
 
@@ -366,115 +344,153 @@
         <div class="sidebar-avatar">
             {{ $isGuru ? '👨‍🏫' : '🧑‍🌾' }}
         </div>
-
         <div class="sidebar-profile-info">
             <strong>{{ $user->name ?? 'Pengguna AgroLoka' }}</strong>
             <span>{{ $isGuru ? 'Guru / Pengelola' : 'Siswa / Peserta Belajar' }}</span>
         </div>
     </div>
 
-    <div class="sidebar-section-title">MENU UTAMA</div>
+    @if($isGuru)
 
-    <nav class="sidebar-menu">
+        <div class="sidebar-section-title">MENU GURU</div>
 
-        @if($isGuru)
+        <nav class="sidebar-menu">
+            @if(\Illuminate\Support\Facades\Route::has('guru.dashboard'))
+                <a href="{{ route('guru.dashboard') }}"
+                   class="{{ request()->routeIs('guru.*') ? 'active' : '' }}">
+                    <span class="menu-icon">🏡</span>
+                    <span>Dashboard Guru</span>
+                </a>
+            @endif
+        </nav>
 
-            <a href="{{ route('guru.dashboard') }}"
-               class="sidebar-link {{ request()->routeIs('guru.*') ? 'active' : '' }}">
-                <span class="sidebar-icon">🏡</span>
-                <span>Dashboard Guru</span>
-            </a>
+    @else
 
-        @else
+        <div class="sidebar-section-title">MENU UTAMA</div>
+
+        <nav class="sidebar-menu">
 
             <a href="{{ route('dashboard') }}"
-               class="sidebar-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                <span class="sidebar-icon">🏡</span>
+               class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                <span class="menu-icon">🏡</span>
                 <span>Dashboard</span>
             </a>
 
-            @foreach($daftarMateri as $materi)
+            @foreach($daftarBab as $bab)
 
                 @php
-                    $sedangAktif = $slugAktif === $materi['slug'];
-                    $submenuId = 'submenu-' . $materi['nomor'];
+                    $progresBab = $semuaProgres->get($bab['slug']);
+
+                    $materiTerbuka = true;
+                    $videoTerbuka = (bool) ($progresBab?->materi_selesai);
+                    $simulasiTerbuka = (bool) (
+                        $progresBab?->materi_selesai &&
+                        $progresBab?->video_selesai
+                    );
+                    $kuisTerbuka = (bool) (
+                        $progresBab?->materi_selesai &&
+                        $progresBab?->video_selesai &&
+                        $progresBab?->simulasi_selesai
+                    );
+
+                    $babAktif = $slugAktif === $bab['slug'];
+
+                    $routeKuis = 'agroloka.soal.mulai';
+                    $nomorKuis = str_pad($bab['nomor'], 2, '0', STR_PAD_LEFT);
                 @endphp
 
-                <div class="materi-group">
+                <a href="{{ route('materi.show', $bab['slug']) }}"
+                   class="{{ $babAktif ? 'active' : '' }}">
+                    <span class="menu-icon">📖</span>
+                    <span>{{ $bab['judul'] }}</span>
+                    @if($progresBab?->kuis_selesai)
+                        <span class="sidebar-done">✓</span>
+                    @endif
+                </a>
 
-                    <button
-                        type="button"
-                        class="materi-toggle {{ $sedangAktif ? 'active open' : '' }}"
-                        data-submenu="{{ $submenuId }}"
-                        aria-expanded="{{ $sedangAktif ? 'true' : 'false' }}"
-                    >
-                        <span class="sidebar-icon">📖</span>
-                        <span>{{ $materi['judul'] }}</span>
-                        <span class="panah">⌄</span>
-                    </button>
+                @if($babAktif)
 
-                    <div
-                        class="materi-submenu {{ $sedangAktif ? 'open' : '' }}"
-                        id="{{ $submenuId }}"
-                    >
-                        <a
-                            href="{{ route('materi.show', $materi['slug']) }}"
-                            class="{{ request()->routeIs('materi.show') && $slugAktif === $materi['slug'] ? 'active' : '' }}"
-                        >
-                            📚 <span>Isi Materi</span>
+                    <div class="sidebar-submenu">
+
+                        <a href="{{ route('materi.show', $bab['slug']) }}#materi">
+                            <span class="menu-icon">📚</span>
+                            <span>Materi</span>
+                            @if($progresBab?->materi_selesai)
+                                <span class="sidebar-done">✓</span>
+                            @endif
                         </a>
 
-                        <a href="{{ route('materi.show', $materi['slug']) }}#video">
-                            🎬 <span>Video</span>
-                        </a>
+                        @if($videoTerbuka)
+                            <a href="{{ route('materi.show', $bab['slug']) }}#video">
+                                <span class="menu-icon">🎬</span>
+                                <span>Video</span>
+                                @if($progresBab?->video_selesai)
+                                    <span class="sidebar-done">✓</span>
+                                @endif
+                            </a>
+                        @else
+                            <div class="sidebar-disabled">
+                                <span class="menu-icon">🎬</span>
+                                <span>Video</span>
+                                <span class="sidebar-lock">🔒</span>
+                            </div>
+                        @endif
 
-                        <a
-                            href="{{ route($materi['simulasi']) }}"
-                            class="tautan-simulasi"
-                            data-slug="{{ $materi['slug'] }}"
-                            style="display:none"
-                        >
-                            🧩 <span>Simulasi</span>
-                        </a>
+                        @if($simulasiTerbuka && \Illuminate\Support\Facades\Route::has($bab['simulasi']))
+                            <a href="{{ route($bab['simulasi']) }}">
+                                <span class="menu-icon">🚜</span>
+                                <span>Simulasi</span>
+                                @if($progresBab?->simulasi_selesai)
+                                    <span class="sidebar-done">✓</span>
+                                @endif
+                            </a>
+                        @else
+                            <div class="sidebar-disabled">
+                                <span class="menu-icon">🚜</span>
+                                <span>Simulasi</span>
+                                <span class="sidebar-lock">🔒</span>
+                            </div>
+                        @endif
 
-                        <div
-                            class="submenu-locked kunci-simulasi"
-                            data-slug="{{ $materi['slug'] }}"
-                        >
-                            🧩 <span>Simulasi</span>
-                            <span class="submenu-lock">🔒</span>
-                        </div>
+                        @if($kuisTerbuka && \Illuminate\Support\Facades\Route::has($routeKuis))
+                            <a href="{{ route($routeKuis, $nomorKuis) }}">
+                                <span class="menu-icon">📝</span>
+                                <span>Kuis Latihan</span>
+                                @if($progresBab?->kuis_selesai)
+                                    <span class="sidebar-done">✓</span>
+                                @endif
+                            </a>
+                        @else
+                            <div class="sidebar-disabled">
+                                <span class="menu-icon">📝</span>
+                                <span>Kuis Latihan</span>
+                                <span class="sidebar-lock">🔒</span>
+                            </div>
+                        @endif
 
-                        <a
-                            href="{{ route('agroloka.soal.mulai', $materi['kuis']) }}"
-                            class="tautan-kuis"
-                            data-slug="{{ $materi['slug'] }}"
-                            style="display:none"
-                        >
-                            📝 <span>Kuis</span>
-                        </a>
-
-                        <div
-                            class="submenu-locked kunci-kuis"
-                            data-slug="{{ $materi['slug'] }}"
-                        >
-                            📝 <span>Kuis</span>
-                            <span class="submenu-lock">🔒</span>
-                        </div>
                     </div>
-                </div>
+
+                @endif
 
             @endforeach
 
-        @endif
+            @if(\Illuminate\Support\Facades\Route::has('evaluasi.index'))
+                <a href="{{ route('evaluasi.index') }}"
+                   class="{{ request()->routeIs('evaluasi.*') ? 'active' : '' }}">
+                    <span class="menu-icon">🎯</span>
+                    <span>Evaluasi</span>
+                </a>
+            @endif
 
-    </nav>
+        </nav>
+
+    @endif
 
     <div class="sidebar-footer">
         <form action="{{ route('keluar') }}" method="POST">
             @csrf
             <button type="submit" class="sidebar-logout">
-                <span class="sidebar-icon">🚪</span>
+                <span class="menu-icon">🚪</span>
                 <span>Keluar dari Akun</span>
             </button>
         </form>
@@ -483,72 +499,14 @@
 </aside>
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-    const sidebar = document.getElementById('agrolokaSidebar');
-    const toggle = document.getElementById('sidebarToggle');
-    const overlay = document.getElementById('sidebarOverlay');
+    document.addEventListener('DOMContentLoaded', function () {
+        const sidebar = document.getElementById('agrolokaSidebar');
+        const toggle = document.getElementById('sidebarToggle');
+        const overlay = document.getElementById('sidebarOverlay');
 
-    document.querySelectorAll('.materi-toggle').forEach(function (button) {
-        button.addEventListener('click', function () {
-            const submenu = document.getElementById(button.dataset.submenu);
-            const sedangTerbuka = submenu.classList.contains('open');
+        if (!sidebar || !toggle || !overlay) return;
 
-            document.querySelectorAll('.materi-submenu').forEach(function (item) {
-                item.classList.remove('open');
-            });
-
-            document.querySelectorAll('.materi-toggle').forEach(function (item) {
-                item.classList.remove('open');
-                item.setAttribute('aria-expanded', 'false');
-            });
-
-            if (!sedangTerbuka) {
-                submenu.classList.add('open');
-                button.classList.add('open');
-                button.setAttribute('aria-expanded', 'true');
-            }
-        });
-    });
-
-    function perbaruiKunci() {
-        document.querySelectorAll('.materi-submenu').forEach(function (submenu) {
-            const slug = submenu.querySelector('[data-slug]')?.dataset.slug;
-
-            if (!slug) return;
-
-            const videoSelesai = localStorage.getItem('agroloka_video_' + slug) === '1';
-            const simulasiSelesai = localStorage.getItem('agroloka_simulasi_' + slug) === '1';
-
-            const linkSimulasi = submenu.querySelector('.tautan-simulasi');
-            const kunciSimulasi = submenu.querySelector('.kunci-simulasi');
-            const linkKuis = submenu.querySelector('.tautan-kuis');
-            const kunciKuis = submenu.querySelector('.kunci-kuis');
-
-            if (videoSelesai) {
-                linkSimulasi.style.display = 'flex';
-                kunciSimulasi.style.display = 'none';
-            } else {
-                linkSimulasi.style.display = 'none';
-                kunciSimulasi.style.display = 'flex';
-            }
-
-            if (simulasiSelesai) {
-                linkKuis.style.display = 'flex';
-                kunciKuis.style.display = 'none';
-            } else {
-                linkKuis.style.display = 'none';
-                kunciKuis.style.display = 'flex';
-            }
-        });
-    }
-
-    perbaruiKunci();
-
-    window.addEventListener('storage', perbaruiKunci);
-    window.addEventListener('agroloka-progres-berubah', perbaruiKunci);
-
-    if (toggle && sidebar && overlay) {
-        function tutupSidebar() {
+        function closeSidebar() {
             sidebar.classList.remove('sidebar-open');
             overlay.classList.remove('sidebar-overlay-active');
         }
@@ -558,15 +516,12 @@ document.addEventListener('DOMContentLoaded', function () {
             overlay.classList.toggle('sidebar-overlay-active');
         });
 
-        overlay.addEventListener('click', tutupSidebar);
+        overlay.addEventListener('click', closeSidebar);
 
         sidebar.querySelectorAll('a').forEach(function (link) {
             link.addEventListener('click', function () {
-                if (window.innerWidth <= 900) {
-                    tutupSidebar();
-                }
+                if (window.innerWidth <= 900) closeSidebar();
             });
         });
-    }
-});
+    });
 </script>
