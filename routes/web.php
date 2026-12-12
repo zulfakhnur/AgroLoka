@@ -7,31 +7,22 @@ use App\Http\Controllers\GuruController;
 use App\Http\Controllers\MateriController;
 use App\Http\Controllers\LatihanSoalController;
 use App\Http\Controllers\EvaluasiController;
+use App\Http\Controllers\ProgresPembelajaranController;
 
 Route::get('/', function () {
     return view('welcome');
 })->name('beranda');
 
 Route::middleware('guest')->group(function () {
-
-    Route::get('/daftar', [AuthController::class, 'daftar'])
-        ->name('daftar');
-
-    Route::post('/daftar', [AuthController::class, 'prosesDaftar'])
-        ->name('daftar.proses');
-
-    Route::get('/masuk', [AuthController::class, 'masuk'])
-        ->name('masuk');
-
-    Route::post('/masuk', [AuthController::class, 'prosesMasuk'])
-        ->name('masuk.proses');
-
+    Route::get('/daftar', [AuthController::class, 'daftar'])->name('daftar');
+    Route::post('/daftar', [AuthController::class, 'prosesDaftar'])->name('daftar.proses');
+    Route::get('/masuk', [AuthController::class, 'masuk'])->name('masuk');
+    Route::post('/masuk', [AuthController::class, 'prosesMasuk'])->name('masuk.proses');
 });
 
 Route::middleware('auth')->group(function () {
 
-    Route::post('/keluar', [AuthController::class, 'keluar'])
-        ->name('keluar');
+    Route::post('/keluar', [AuthController::class, 'keluar'])->name('keluar');
 
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
@@ -42,57 +33,95 @@ Route::middleware('auth')->group(function () {
     Route::get('/guru/evaluasi/ekspor', [EvaluasiController::class, 'ekspor'])
         ->name('guru.evaluasi.ekspor');
 
+    Route::post('/progres/{slug}/{tahap}', [ProgresPembelajaranController::class, 'tandai'])
+        ->whereIn('slug', [
+            'pengenalan-pengolahan-tanah',
+            'sanitasi-dan-syarat-lahan',
+            'sistem-pengolahan-lahan',
+            'syarat-dan-alat-pengolahan-mekanis',
+            'pola-pengolahan-tanah',
+        ])
+        ->whereIn('tahap', ['materi', 'video', 'simulasi', 'kuis'])
+        ->name('progres.tandai');
+
     Route::get('/materi', [MateriController::class, 'index'])
         ->name('materi.index');
 
     Route::get('/materi/{slug}', [MateriController::class, 'show'])
+        ->whereIn('slug', [
+            'pengenalan-pengolahan-tanah',
+            'sanitasi-dan-syarat-lahan',
+            'sistem-pengolahan-lahan',
+            'syarat-dan-alat-pengolahan-mekanis',
+            'pola-pengolahan-tanah',
+        ])
+        ->middleware('progres:materi')
         ->name('materi.show');
 
     Route::get('/soal-latihan/{nomor}/mulai', [LatihanSoalController::class, 'mulai'])
         ->where('nomor', '0?[1-5]')
+        ->middleware('progres:kuis')
         ->name('agroloka.soal.mulai');
 
     Route::get('/soal-latihan/{nomor}', [LatihanSoalController::class, 'show'])
         ->where('nomor', '0?[1-5]')
+        ->middleware('progres:kuis')
         ->name('agroloka.soal');
 
     Route::post('/soal-latihan/{nomor}/jawab', [LatihanSoalController::class, 'jawab'])
         ->where('nomor', '0?[1-5]')
+        ->middleware('progres:kuis')
         ->name('agroloka.soal.jawab');
 
     Route::post('/soal-latihan/{nomor}/lanjut', [LatihanSoalController::class, 'lanjut'])
         ->where('nomor', '0?[1-5]')
+        ->middleware('progres:kuis')
         ->name('agroloka.soal.lanjut');
 
     Route::get('/simulasi/bedah-tanah', function () {
         return view('simulasi.bedah-tanah');
-    })->name('simulasi.bedah-tanah');
+    })->middleware('progres:pengenalan-pengolahan-tanah,simulasi')
+      ->name('simulasi.bedah-tanah');
 
     Route::get('/simulasi/bersihkan-lahan', function () {
         return view('simulasi.bersihkan-lahan');
-    })->name('simulasi.bersihkan-lahan');
+    })->middleware('progres:sanitasi-dan-syarat-lahan,simulasi')
+      ->name('simulasi.bersihkan-lahan');
 
     Route::get('/simulasi/bentuk-lahan', function () {
         return view('simulasi.bentuk-lahan');
-    })->name('simulasi.bentuk-lahan');
+    })->middleware('progres:sistem-pengolahan-lahan,simulasi')
+      ->name('simulasi.bentuk-lahan');
 
     Route::get('/simulasi/cek-lahan', function () {
         return view('simulasi.cek-lahan');
-    })->name('simulasi.cek-lahan');
+    })->middleware('progres:syarat-dan-alat-pengolahan-mekanis,simulasi')
+      ->name('simulasi.cek-lahan');
 
     Route::get('/simulasi/rencana-jalur', function () {
         return view('simulasi.rencana-jalur');
-    })->name('simulasi.rencana-jalur');
+    })->middleware('progres:pola-pengolahan-tanah,simulasi')
+      ->name('simulasi.rencana-jalur');
 
     Route::get('/simulasi/pola-pengolahan', function () {
-    return view('simulasi.pola-pengolahan');
+        return view('simulasi.pola-pengolahan');
     })->name('simulasi.pola-pengolahan');
 
-    Route::get('/evaluasi', [EvaluasiController::class, 'index'])->name('evaluasi.index');
-    Route::post('/evaluasi/mulai', [EvaluasiController::class, 'mulai'])->name('evaluasi.mulai');
-    Route::get('/evaluasi/{percobaan}', [EvaluasiController::class, 'kerjakan'])->name('evaluasi.kerjakan');
-    Route::post('/evaluasi/{percobaan}/jawab', [EvaluasiController::class, 'simpanJawaban'])->name('evaluasi.jawab');
-    Route::post('/evaluasi/{percobaan}/kirim', [EvaluasiController::class, 'kirim'])->name('evaluasi.kirim');
-    Route::get('/evaluasi/{percobaan}/selesai', [EvaluasiController::class, 'selesai'])->name('evaluasi.selesai');
+    Route::get('/evaluasi', [EvaluasiController::class, 'index'])
+        ->name('evaluasi.index');
 
+    Route::post('/evaluasi/mulai', [EvaluasiController::class, 'mulai'])
+        ->name('evaluasi.mulai');
+
+    Route::get('/evaluasi/{percobaan}', [EvaluasiController::class, 'kerjakan'])
+        ->name('evaluasi.kerjakan');
+
+    Route::post('/evaluasi/{percobaan}/jawab', [EvaluasiController::class, 'simpanJawaban'])
+        ->name('evaluasi.jawab');
+
+    Route::post('/evaluasi/{percobaan}/kirim', [EvaluasiController::class, 'kirim'])
+        ->name('evaluasi.kirim');
+
+    Route::get('/evaluasi/{percobaan}/selesai', [EvaluasiController::class, 'selesai'])
+        ->name('evaluasi.selesai');
 });

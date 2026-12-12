@@ -23,6 +23,7 @@
             font-family: 'Nunito', sans-serif;
             background: var(--cream);
             color: var(--text);
+            margin-left: 270px;
         }
 
         a { text-decoration: none; color: inherit; }
@@ -351,6 +352,10 @@
             line-height: 1.8;
         }
 
+        @media(max-width: 900px) {
+            body { margin-left: 0; }
+        }
+
         @media(max-width: 750px) {
             .navbar { padding: 0 5%; height: 68px; }
             .nav-links { gap: 13px; font-size: 12px; }
@@ -376,6 +381,8 @@
     </style>
 </head>
 <body>
+
+@include('layouts.partials.sidebar')
 
 <nav class="navbar">
     <a href="{{ route('dashboard') }}" class="brand">

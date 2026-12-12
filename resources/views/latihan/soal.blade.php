@@ -1,5 +1,4 @@
 @php
-    // huruf pilihan jawaban: pilihan ke-0 = A, ke-1 = B, dan seterusnya
     $huruf = ['A', 'B', 'C', 'D', 'E'];
 @endphp
 <!DOCTYPE html>
@@ -14,18 +13,31 @@
     <link rel="stylesheet" href="{{ asset('css/latihan-soal.css') }}">
 
     @if($tahap === 'soal')
-        {{-- Waktu habis: halaman dimuat ulang otomatis, lalu server melewati soal ini --}}
         <meta http-equiv="refresh" content="{{ $sisaWaktu + 1 }};url={{ route('agroloka.soal', $nomor) }}">
     @endif
+
+    <style>
+        body {
+            margin-left: 270px;
+        }
+
+        @media(max-width: 900px) {
+            body {
+                margin-left: 0;
+            }
+        }
+    </style>
 </head>
 <body>
+
+    @include('layouts.partials.sidebar')
+
     <main class="stage">
         <div class="bg"></div>
         <div class="glow"></div>
 
         <a class="kembali" href="{{ route('materi.index') }}">← Kembali ke materi</a>
 
-        {{-- Label kanan atas --}}
         <div class="pill">
             @if($tahap === 'soal' || $tahap === 'dijawab')
                 Soal {{ $nomorSoal + 1 }} / {{ $jumlah }}
@@ -36,15 +48,12 @@
             @endif
         </div>
 
-        {{-- Maskot --}}
         <div class="m-in">
             <div class="m-react">
                 <img src="{{ asset('img/latihan/maskot.png') }}" alt="Pak Tani, maskot AgroLoka">
             </div>
         </div>
 
-
-        {{-- ============ TAHAP 0: TERKUNCI (belum menekan Ayo Latihan) ============ --}}
         @if($tahap === 'terkunci')
 
             <section class="panel pop">
@@ -57,8 +66,6 @@
                 </div>
             </section>
 
-
-        {{-- ============ TAHAP 1: SAPAAN ============ --}}
         @elseif($tahap === 'sapaan')
 
             <section class="panel pop">
@@ -70,13 +77,10 @@
                 </form>
             </section>
 
-
-        {{-- ============ TAHAP 2: SOAL (belum dijawab) ============ --}}
         @elseif($tahap === 'soal')
 
             <section class="panel pop">
 
-                {{-- Pemberitahuan kalau soal sebelumnya dilewati karena waktu habis --}}
                 @if($dilewati > 0)
                     <div class="info-waktu">
                         ⏰ Waktu habis!
@@ -84,9 +88,10 @@
                     </div>
                 @endif
 
-                {{-- Hitung mundur (murni CSS, sisa waktu dihitung server) --}}
                 <div class="waktu" role="timer" style="--sisa: {{ $sisaWaktu }}s">
-                    <div class="waktu-bar"><i style="width: {{ $persenWaktu }}%"></i></div>
+                    <div class="waktu-bar">
+                        <i style="width: {{ $persenWaktu }}%"></i>
+                    </div>
                     <span class="waktu-angka" style="--detik: {{ $sisaWaktu }}"></span>
                 </div>
 
@@ -94,7 +99,6 @@
 
                 @if($jenis === 'essay')
 
-                    {{-- Soal isian singkat: siswa mengetik jawabannya --}}
                     <form method="POST" action="{{ route('agroloka.soal.jawab', $nomor) }}" class="isian-form">
                         @csrf
                         <input type="hidden" name="nomor_soal" value="{{ $nomorSoal }}">
@@ -114,10 +118,10 @@
 
                 @else
 
-                    {{-- Soal pilihan ganda: siswa mengklik satu pilihan --}}
                     <form method="POST" action="{{ route('agroloka.soal.jawab', $nomor) }}">
                         @csrf
                         <input type="hidden" name="nomor_soal" value="{{ $nomorSoal }}">
+
                         <ul class="opsi">
                             @foreach($soal['pilihan'] as $i => $teks)
                                 <li>
@@ -135,8 +139,6 @@
                 @endif
             </section>
 
-
-        {{-- ============ TAHAP 3: SUDAH DIJAWAB (pembahasan) ============ --}}
         @elseif($tahap === 'dijawab')
 
             <section class="panel">
@@ -144,7 +146,6 @@
 
                 @if($jenis === 'essay')
 
-                    {{-- Soal isian singkat: tampilkan jawaban siswa (dan kunci kalau salah) --}}
                     <div class="jawaban-siswa {{ $benar ? 'benar' : 'salah' }}">
                         <span class="label">Jawabanmu</span>
                         <strong>{{ $jawabanSiswa }}</strong>
@@ -155,14 +156,24 @@
                         @endunless
                     </div>
 
+                    <div class="umpan tampil {{ $benar ? '' : 'salah' }}">
+                        @if($benar)
+                            Tepat sekali! Pengetahuanmu tentang lahan keren banget.
+                            {{ $soal['pembahasan'] ?? '' }}
+                        @else
+                            Wah, belum tepat. Pelajari kembali kunci jawaban dan pembahasannya.
+                            {{ $soal['pembahasan'] ?? '' }}
+                            Jangan menyerah, ayo coba lagi!
+                        @endif
+                    </div>
+
                 @else
 
-                    {{-- Soal pilihan ganda: warnai pilihan --}}
                     <ul class="opsi">
                         @foreach($soal['pilihan'] as $i => $teks)
                             <li>
                                 <button type="button" disabled
-                                        class="opt {{ $i === $soal['jawaban'] ? 'benar' : ($i === $jawabanSiswa ? 'salah' : 'redup') }}">
+                                        class="opt {{ $i === $soal['jawaban'] ? 'benar' : ($i === $pilihanSiswa ? 'salah' : 'redup') }}">
                                     <span class="huruf"><span>{{ $huruf[$i] }}</span></span>
                                     <span class="lbl">{{ $teks }}</span>
                                 </button>
@@ -170,20 +181,19 @@
                         @endforeach
                     </ul>
 
-                @endif
+                    <div class="umpan tampil {{ $benar ? '' : 'salah' }}">
+                        @if($benar)
+                            Tepat sekali! Pengetahuanmu tentang lahan keren banget.
+                            {{ $soal['pembahasan'] }}
+                        @else
+                            Wah, belum tepat. Jawaban yang benar adalah {{ $huruf[$soal['jawaban']] }}
+                            ({{ $soal['pilihan'][$soal['jawaban']] }}).
+                            {{ $soal['pembahasan'] }}
+                            Jangan menyerah, ayo coba lagi!
+                        @endif
+                    </div>
 
-                <div class="umpan tampil {{ $benar ? '' : 'salah' }}">
-                    @if($benar)
-                        Tepat sekali! Pengetahuanmu tentang lahan keren banget. {{ $soal['pembahasan'] }}
-                    @elseif($jenis === 'essay')
-                        Wah, belum tepat. {{ $soal['pembahasan'] }}
-                        Jangan menyerah, ayo coba lagi!
-                    @else
-                        Wah, belum tepat. Jawaban yang benar adalah {{ $huruf[$soal['jawaban']] }}
-                        ({{ $soal['pilihan'][$soal['jawaban']] }}). {{ $soal['pembahasan'] }}
-                        Jangan menyerah, ayo coba lagi!
-                    @endif
-                </div>
+                @endif
 
                 <form method="POST" action="{{ route('agroloka.soal.lanjut', $nomor) }}" class="aksi">
                     @csrf
@@ -193,8 +203,6 @@
                 </form>
             </section>
 
-
-        {{-- ============ TAHAP 4: HASIL (tanpa tombol ulangi) ============ --}}
         @else
 
             <section class="panel hasil pop">
@@ -210,16 +218,21 @@
 
                     <div class="skor-info">
                         <b>Nilai {{ $persen }}%</b>
-                        <div class="bar"><i style="width: {{ $persen }}%"></i></div>
+                        <div class="bar">
+                            <i style="width: {{ $persen }}%"></i>
+                        </div>
                         <small>{{ $skor }} dari {{ $jumlah }} jawaban benar</small>
                     </div>
                 </div>
 
                 @if($tidakDijawab > 0)
-                    <p class="pesan">⏰ {{ $tidakDijawab }} soal tidak sempat dijawab karena waktu habis.</p>
+                    <p class="pesan">
+                        ⏰ {{ $tidakDijawab }} soal tidak sempat dijawab karena waktu habis.
+                    </p>
                 @endif
 
                 <p class="pesan">{{ $predikat['pesan'] }}</p>
+
                 <p class="pesan">
                     Mau mencoba lagi? Baca kembali materinya sampai selesai,
                     lalu klik tombol "Ayo Latihan".

@@ -8,11 +8,19 @@
     <link rel="stylesheet" href="{{ asset('css/simulasi.css') }}">
 
     <style>
-        /* ========== KHUSUS SIMULASI 2 ========== */
+        body {
+            margin-left: 280px;
+        }
+
+        @media (max-width: 900px) {
+            body {
+                margin-left: 0;
+            }
+        }
+
         .grid-lahan { grid-template-columns: 1.6fr 1fr; align-items: start; }
         .tahap[hidden] { display: none; }
 
-        /* Lahan: background + benda PNG di atasnya */
         .lahan {
             position: relative;
             aspect-ratio: 16 / 9;
@@ -46,7 +54,6 @@
         .progres-batang { flex: 1; height: 10px; margin-left: 12px; background: var(--hijau-muda); border-radius: 8px; overflow: hidden; }
         .progres-batang div { height: 100%; width: 0; background: var(--ok); transition: width .5s; }
 
-        /* Panel kanan */
         .kosong { color: #5d6b5f; font-size: .9rem; }
         .jenis { display: inline-block; margin: 2px 0 8px; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700; color: #fff; }
         .jenis.gulma { background: var(--ok); }
@@ -101,14 +108,12 @@
         .tombol.kedua { background: var(--cokelat); font-weight: 400; }
         .tombol[hidden] { display: none; }
 
-        /* Pemeriksaan */
         .cek-list { list-style: none; margin: 0 0 12px; padding: 0; font-size: .9rem; }
         .cek-list li { padding: 3px 0; }
         .tabel-gulir { overflow-x: auto; }
         .ringkasan { width: 100%; border-collapse: collapse; font-size: .88rem; }
         .ringkasan th, .ringkasan td { padding: 8px; text-align: left; border-bottom: 1px solid var(--hijau-muda); }
 
-        /* pH */
         .ph-angka { font-size: 2.4rem; font-weight: 700; text-align: center; margin: 6px 0; }
         .ph-skala input[type=range] {
             width: 100%;
@@ -118,24 +123,27 @@
             -webkit-appearance: none;
             appearance: none;
         }
+
         .ph-skala input[type=range]::-webkit-slider-thumb {
             width: 28px; height: 28px; border-radius: 50%;
             background: #fff; border: 4px solid var(--hijau);
             -webkit-appearance: none; cursor: pointer;
         }
+
         .ph-skala input[type=range]::-moz-range-thumb {
             width: 20px; height: 20px; border-radius: 50%;
             background: #fff; border: 4px solid var(--hijau); cursor: pointer;
         }
+
         .ph-label { display: flex; justify-content: space-between; font-size: .78rem; color: #5d6b5f; margin-top: 4px; }
         .ph-status { margin-top: 12px; padding: 12px; border-radius: 12px; font-size: .9rem; }
         .ph-status.ok { background: #E3F0E1; border-left: 5px solid var(--ok); }
         .ph-status.warn { background: #FBEFD9; border-left: 5px solid var(--warn); }
 
-        /* Alat ukur pH: gambar + skala dan jarum dari kode */
         .ph-grid { display: grid; grid-template-columns: 260px 1fr; gap: 20px; align-items: center; }
         .ph-meter { position: relative; width: 100%; max-width: 260px; margin: 0 auto; }
         .ph-meter img { display: block; width: 100%; height: auto; }
+
         .ph-dial {
             position: absolute;
             left: 49.7%;
@@ -144,6 +152,7 @@
             aspect-ratio: 1;
             transform: translate(-50%, -50%);
         }
+
         .ph-dial svg { width: 100%; height: 100%; border-radius: 0; overflow: visible; }
         #jarum { transition: transform .4s; transform-origin: 100px 100px; }
 
@@ -161,9 +170,10 @@
 </head>
 
 <body>
+@include('layouts.partials.sidebar')
+
 <div class="wrap">
 
-    <!-- ===== JUDUL ===== -->
     <header class="misi">
         <div>
             <b>🧹 Simulasi 2: Bersihkan dan Siapkan Lahan</b>
@@ -186,7 +196,6 @@
         <p>Klik benda di lahan, pilih alat yang paling tepat, dan baca penjelasannya. Setelah semua benda tertangani, periksa lahan dan cek pH tanah.</p>
     </details>
 
-    <!-- ===== TAHAP 1: BERSIHKAN LAHAN ===== -->
     <main class="grid grid-lahan tahap" id="tahapBersih">
         <section class="card">
             <h2>Lahan yang akan ditanami</h2>
@@ -204,7 +213,6 @@
         </section>
     </main>
 
-    <!-- ===== TAHAP 2: PERIKSA LAHAN ===== -->
     <section class="card tahap" id="tahapPeriksa" hidden style="margin-top:14px">
         <h2>🔍 Pemeriksaan Lahan</h2>
         <ul class="cek-list">
@@ -229,7 +237,6 @@
         <button class="tombol" id="kePh">🧪 Cek pH Tanah</button>
     </section>
 
-    <!-- ===== TAHAP 3: CEK pH ===== -->
     <section class="card tahap" id="tahapPh" hidden style="margin-top:14px">
         <h2>🧪 Cek pH Tanah</h2>
         <p style="font-size:.9rem">pH tanah diukur dengan alat pengukur pH (soil tester) yang ditancapkan ke tanah. Geser slider untuk mencoba berbagai hasil pengukuran.</p>
@@ -252,7 +259,6 @@
         <button class="tombol" id="keKesimpulan">🌱 Lihat Kesimpulan</button>
     </section>
 
-    <!-- ===== TAHAP 4: KESIMPULAN ===== -->
     <section class="card tahap kesimpulan" id="tahapKesimpulan" hidden>
         <div class="kesimpulan-ikon" id="ikonKesimpulan"></div>
         <h2 id="judulKesimpulan" style="text-align:center;font-size:1.2rem"></h2>
@@ -265,33 +271,29 @@
 </div>
 
 <script>
-    /* ========== 1. DATA ========== */
     const FOLDER = "{{ asset('img/simulasi/simulasi2') }}";
-    const EKSTENSI = 'webp';   // ganti ke 'png' atau 'jpg' kalau format gambar berubah
+    const EKSTENSI = 'webp';
 
-    // Fungsi alat, sesuai teks materi Bab 2
     const ALAT = {
         'kored':       { nama: 'Kored',       ikon: '🪓', fungsi: 'dipakai untuk membersihkan gulma' },
         'cangkul':     { nama: 'Cangkul',     ikon: '⛏️', fungsi: 'dipakai untuk membersihkan dan menggali tanah' },
         'sekop':       { nama: 'Sekop',       ikon: '🥄', fungsi: 'dipakai untuk mengumpulkan sampah dan sisa tanaman' },
         'garpu-tanah': { nama: 'Garpu tanah', ikon: '🍴', fungsi: 'dipakai untuk menarik sisa tanaman' },
         'sabit':       { nama: 'Sabit',       ikon: '🌙', fungsi: 'dipakai untuk memotong bagian tanaman' },
-        'parang':      { nama: 'Parang',      ikon: '🔪', fungsi: 'dipakai untuk memotong bagian tanaman' },
+        'parang':      { nama: 'Parang',      ikon: '🔪', fungsi: 'dipakai untuk memotong bagian tanaman yang keras' },
         'ember':       { nama: 'Ember',       ikon: '🪣', fungsi: 'dipakai untuk menampung hasil pembersihan' },
         'karung':      { nama: 'Karung',      ikon: '🧺', fungsi: 'dipakai untuk menampung hasil pembersihan' }
     };
 
-    // Benda di lahan. x, y = titik tengah benda; w = lebar benda (semua dalam persen dari gambar lahan).
-    // Geser angka x, y, w kalau posisi benda kurang pas dengan background kalian.
     const OBJEK = [
         {
             id: 'gulma', nama: 'Gulma', ikon: '🌿', jenis: ['gulma', 'Gulma'], x: 20, y: 45, w: 9,
-            temuan: 'Gulma tumbuh liar di antara bedengan. Gulma dapat menjadi tempat hidup hama, sehingga perlu dibersihkan.',
+            temuan: 'Gulma tumbuh liar di antara bedengan. Gulma bersaing dengan tanaman dalam memperoleh air, unsur hara, cahaya, dan ruang, serta dapat menjadi tempat hidup hama.',
             tanya: 'Alat apa yang tepat untuk membersihkan gulma?',
             pilihan: ['kored', 'ember', 'cangkul', 'karung'],
             benar: ['kored', 'cangkul'],
-            berhasil: 'Gulma dibersihkan sampai bagian yang dapat tumbuh kembali tertangani.',
-            lanjut: 'Dibersihkan sampai bagian yang dapat tumbuh kembali tertangani'
+            berhasil: 'Gulma dibersihkan sampai ke akarnya agar tidak tumbuh kembali.',
+            lanjut: 'Dibersihkan sampai akar agar tidak tumbuh kembali'
         },
         {
             id: 'daun', nama: 'Tumpukan daun', ikon: '🍂', jenis: ['organik', 'Sampah organik'], x: 46, y: 40, w: 8,
@@ -299,8 +301,8 @@
             tanya: 'Alat apa yang tepat untuk mengumpulkan daun ini?',
             pilihan: ['sabit', 'garpu-tanah', 'parang', 'sekop'],
             benar: ['garpu-tanah', 'sekop'],
-            berhasil: 'Daun dikumpulkan. Bahan organik yang sehat dapat dikelola sesuai cara pengelolaan bahan organik.',
-            lanjut: 'Dikelola sebagai bahan organik'
+            berhasil: 'Daun dikumpulkan. Bahan organik yang sehat dapat diolah menjadi kompos melalui proses yang benar.',
+            lanjut: 'Dapat diolah menjadi kompos'
         },
         {
             id: 'sisa-tanaman', nama: 'Sisa tanaman sehat', ikon: '🥬', jenis: ['organik', 'Sisa tanaman sehat'], x: 71, y: 47, w: 11,
@@ -318,33 +320,33 @@
             pilihan: ['garpu-tanah', 'karung', 'ember', 'kored'],
             benar: ['karung'],
             salahKhusus: {
-                'garpu-tanah': 'Garpu tanah memang dipakai untuk menarik sisa tanaman, tetapi bagian yang sakit perlu dipisahkan dari sisa tanaman sehat. Pilih alat untuk menampungnya secara terpisah.',
-                'ember': 'Ember memang dipakai untuk menampung hasil pembersihan, tetapi bagian tanaman yang sakit perlu dipisahkan agar sumber penyakit tidak menyebar. Coba alat lain.'
+                'garpu-tanah': 'Garpu tanah memang dipakai untuk menarik sisa tanaman, tetapi sisa tanaman sakit tidak boleh dicampur dengan sisa tanaman sehat. Pilih alat untuk menampungnya secara terpisah.',
+                'ember': 'Ember memang dipakai untuk menampung hasil pembersihan, tetapi sisa tanaman sakit perlu ditampung tertutup dan terpisah agar sumber penyakit tidak menyebar. Coba alat lain.'
             },
-            berhasil: 'Sisa tanaman sakit dimasukkan ke karung terpisah dan dibuang dengan tepat, agar sumber penyakit tidak menyebar.',
-            lanjut: 'Dipisahkan dan dibuang dengan tepat'
+            berhasil: 'Sisa tanaman sakit dimasukkan ke karung terpisah. Jangan dijadikan kompos dan jangan dibakar di lahan, agar sumber penyakit tidak menyebar.',
+            lanjut: 'Dipisahkan, tidak dijadikan kompos'
         },
         {
             id: 'plastik', nama: 'Sampah plastik', ikon: '🧴', jenis: ['anorganik', 'Sampah anorganik'], x: 89, y: 74, w: 8,
-            temuan: 'Kantong dan botol plastik tertinggal di saluran air. Sampah anorganik umumnya membutuhkan waktu sangat lama untuk terurai dan tidak boleh dibiarkan mencemari lahan.',
+            temuan: 'Kantong dan botol plastik tersangkut di saluran air. Plastik sangat lama terurai dan dapat menyumbat drainase.',
             tanya: 'Alat apa yang tepat untuk mengumpulkan plastik ini?',
             pilihan: ['kored', 'karung', 'sabit', 'sekop'],
             benar: ['karung', 'sekop'],
-            berhasil: 'Plastik dikumpulkan dan dipilah sebagai sampah anorganik.',
-            lanjut: 'Dikumpulkan dan dipilah sebagai sampah anorganik'
+            berhasil: 'Plastik dikumpulkan. Sampah anorganik dapat digunakan kembali atau disalurkan ke tempat pengelolaan sampah.',
+            lanjut: 'Digunakan kembali atau dibawa ke tempat pengelolaan sampah'
         },
         {
             id: 'kaleng', nama: 'Kaleng bekas', ikon: '🥫', jenis: ['anorganik', 'Sampah anorganik'], x: 58, y: 70, w: 6,
-            temuan: 'Kaleng bekas yang tertinggal di lahan. Kaleng termasuk sampah anorganik dan tidak boleh dibiarkan mencemari lahan.',
+            temuan: 'Kaleng bekas yang tertinggal di lahan. Kaleng termasuk sampah anorganik dan dapat melukai pekerja.',
             tanya: 'Alat apa yang tepat untuk mengumpulkan kaleng ini?',
             pilihan: ['parang', 'sekop', 'kored', 'karung'],
             benar: ['sekop', 'karung'],
-            berhasil: 'Kaleng dikumpulkan dan dipilah sebagai sampah anorganik.',
-            lanjut: 'Dikumpulkan dan dipilah sebagai sampah anorganik'
+            berhasil: 'Kaleng dikumpulkan. Jangan dibuang atau dibakar sembarangan di lahan.',
+            lanjut: 'Digunakan kembali atau dibawa ke tempat pengelolaan sampah'
         },
         {
             id: 'batu', nama: 'Batu', ikon: '🪨', jenis: ['benda', 'Benda pengganggu'], x: 13, y: 80, w: 11,
-            temuan: 'Batu di permukaan lahan perlu disingkirkan, karena lahan untuk sayuran sebaiknya bebas dari batu.',
+            temuan: 'Batu di permukaan lahan dapat menghambat pengolahan tanah dan pertumbuhan akar.',
             tanya: 'Alat apa yang tepat untuk memindahkan batu ini?',
             pilihan: ['sabit', 'sekop', 'kored', 'ember'],
             benar: ['sekop', 'ember'],
@@ -357,7 +359,6 @@
 
     const $ = s => document.querySelector(s);
 
-    // Gambar dengan cadangan emoji: kalau file PNG belum ada, emoji yang tampil
     function gambar(src, ikon, alt) {
         return `<img src="${src}" alt="${alt}" data-ikon="${ikon}" onerror="gantiEmoji(this)">`;
     }
@@ -369,11 +370,9 @@
         img.replaceWith(span);
     }
 
-    let terpilih = null;   // benda yang sedang ditangani
-    let selesai = {};      // id benda -> nama alat yang dipakai
+    let terpilih = null;
+    let selesai = {};
 
-
-    /* ========== 2. TAHAP 1: BERSIHKAN LAHAN ========== */
     function bangunLahan() {
         $('#lahan').style.backgroundImage = `url('${FOLDER}/lahan-kotor.${EKSTENSI}')`;
         $('#lahan').innerHTML = OBJEK.map(o => `
@@ -417,8 +416,9 @@
             el.onclick = () => pilihAlat(el);
         });
 
-        // Di layar kecil panel ada di bawah gambar, jadi gulir ke panel
-        if (window.innerWidth <= 900) $('#panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (window.innerWidth <= 900) {
+            $('#panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
     }
 
     function pilihAlat(tombol) {
@@ -455,8 +455,6 @@
         }
     }
 
-
-    /* ========== 3. PERPINDAHAN TAHAP ========== */
     function tampilkan(id) {
         document.querySelectorAll('.tahap').forEach(el => el.hidden = el.id !== id);
         $('#' + id).scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -470,41 +468,44 @@
 
     $('#kePh').onclick = () => tampilkan('tahapPh');
 
-
-    /* ========== 4. TAHAP 3: CEK pH ========== */
-    // Aturan tanpa celah: di bawah 6 asam, 6 sampai 7 sesuai, di atas 7 basa
     function statusPh(ph) {
         if (ph < 6) return ['warn', '⚠️ Terlalu asam', 'Tanah terlalu asam untuk banyak tanaman sayuran daun. Kondisi tanah perlu diperhatikan dan dapat memerlukan pengelolaan pH.'];
         if (ph <= 7) return ['ok', '✓ Umumnya sesuai', 'Kisaran pH 6–7 umumnya sesuai untuk banyak tanaman sayuran daun.'];
         return ['warn', '⚠️ Terlalu basa', 'Tanah terlalu basa untuk banyak tanaman sayuran daun. Kondisi tanah perlu diperhatikan dan dapat memerlukan pengelolaan pH.'];
     }
 
-    // Skala dan jarum alat ukur dibuat dengan SVG di atas gambar (pH 4 di kiri bawah, pH 9 di kanan bawah)
     const sudut = ph => -120 + (ph - 4) / 5 * 240;
+
     function titik(ph, r) {
         const rad = sudut(ph) * Math.PI / 180;
         return [100 + r * Math.sin(rad), 100 - r * Math.cos(rad)];
     }
+
     function busur(dari, ke, warna) {
         const [x1, y1] = titik(dari, 80), [x2, y2] = titik(ke, 80);
         return `<path d="M${x1} ${y1} A80 80 0 0 1 ${x2} ${y2}" stroke="${warna}" stroke-width="12" fill="none"/>`;
     }
+
     function bangunDial() {
         $('#gambarMeter').src = `${FOLDER}/ph-meter.${EKSTENSI}`;
         let svg = busur(4, 6, '#C65A3A') + busur(6, 7, '#4C8C4A') + busur(7, 9, '#5C7A99');
+
         for (let ph = 4; ph <= 9; ph++) {
             const [a, b] = titik(ph, 70), [c, d] = titik(ph, 88), [tx, ty] = titik(ph, 52);
             svg += `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#26392C" stroke-width="3"/>
                     <text x="${tx}" y="${ty + 7}" text-anchor="middle" font-size="20" font-weight="700" fill="#26392C">${ph}</text>`;
         }
+
         svg += `<g id="jarum"><line x1="100" y1="100" x2="100" y2="26" stroke="#C0392B" stroke-width="5" stroke-linecap="round"/></g>
                 <circle cx="100" cy="100" r="9" fill="#26392C"/>`;
+
         $('#dial').innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true">${svg}</svg>`;
     }
 
     function perbaruiPh() {
         const ph = Number($('#sliderPh').value);
         $('#jarum').style.transform = `rotate(${sudut(ph)}deg)`;
+
         const [kelas, judul, teks] = statusPh(ph);
         $('#angkaPh').textContent = ph.toLocaleString('id-ID');
         $('#statusPh').className = 'ph-status ' + kelas;
@@ -513,8 +514,6 @@
 
     $('#sliderPh').oninput = perbaruiPh;
 
-
-    /* ========== 5. TAHAP 4: KESIMPULAN ========== */
     $('#keKesimpulan').onclick = () => {
         const ph = Number($('#sliderPh').value);
         const sesuai = ph >= 6 && ph <= 7;
@@ -522,9 +521,11 @@
 
         $('#ikonKesimpulan').textContent = sesuai ? '🌱' : '⚠️';
         $('#judulKesimpulan').textContent = sesuai ? 'Lahan lebih siap untuk ditanami' : 'Kondisi pH perlu diperhatikan';
+
         $('#teksKesimpulan').textContent = sesuai
             ? `Lahan sudah dibersihkan dan pH ${angka} berada pada kisaran yang umumnya sesuai untuk banyak tanaman sayuran daun.`
             : `Lahan sudah dibersihkan, tetapi pH ${angka} berada di luar kisaran 6–7 yang umumnya sesuai untuk banyak tanaman sayuran daun. Dalam praktiknya, kondisi tanah perlu diperiksa dan dikelola sesuai kebutuhan tanaman.`;
+
         tampilkan('tahapKesimpulan');
     };
 
@@ -540,8 +541,6 @@
         tampilkan('tahapBersih');
     };
 
-
-    /* ========== TAMPILAN AWAL ========== */
     bangunLahan();
     bangunDial();
     perbaruiPh();
