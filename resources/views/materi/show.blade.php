@@ -1,3 +1,30 @@
+@php
+    $progres = $progres ?? null;
+
+    $materiSelesai = (bool) ($progres?->materi_selesai);
+    $videoSelesai = (bool) ($progres?->video_selesai);
+    $simulasiSelesai = (bool) ($progres?->simulasi_selesai);
+    $kuisSelesai = (bool) ($progres?->kuis_selesai);
+
+    $routeSimulasi = [
+        'pengenalan-pengolahan-tanah' => 'simulasi.bedah-tanah',
+        'sanitasi-dan-syarat-lahan' => 'simulasi.bersihkan-lahan',
+        'sistem-pengolahan-lahan' => 'simulasi.bentuk-lahan',
+        'syarat-dan-alat-pengolahan-mekanis' => 'simulasi.cek-lahan',
+        'pola-pengolahan-tanah' => 'simulasi.rencana-jalur',
+    ];
+
+    $namaRouteSimulasi = $routeSimulasi[$subbab['slug']] ?? null;
+
+    $jumlahSelesai = count(array_filter([
+        $materiSelesai,
+        $videoSelesai,
+        $simulasiSelesai,
+        $kuisSelesai,
+    ]));
+
+    $persentase = ($jumlahSelesai / 4) * 100;
+@endphp
 
 <!DOCTYPE html>
 <html lang="id">
@@ -29,7 +56,6 @@
         }
 
         body {
-            margin-left: 270px;
             background:
                 radial-gradient(circle at 8% 10%, rgba(201, 220, 183, .45), transparent 25%),
                 linear-gradient(180deg, #f8f4e9 0%, #f3efdf 100%);
@@ -48,7 +74,7 @@
 
         .navbar {
             min-height: 76px;
-            padding: 12px max(5%, calc((100% - 1440px) / 2));
+            padding: 12px 5%;
             background: rgba(255, 253, 247, .96);
             display: flex;
             justify-content: space-between;
@@ -58,7 +84,6 @@
             position: sticky;
             top: 0;
             z-index: 20;
-            backdrop-filter: blur(12px);
         }
 
         .brand {
@@ -87,7 +112,7 @@
         }
 
         .page {
-            width: min(1440px, 94%);
+            width: min(1250px, 94%);
             padding: 34px 0 76px;
             margin: auto;
         }
@@ -112,25 +137,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 28px;
-            overflow: hidden;
             box-shadow: var(--shadow);
-            position: relative;
-        }
-
-        .lesson-header::after {
-            content: "🌿";
-            position: absolute;
-            right: 16%;
-            bottom: -52px;
-            font-size: 190px;
-            opacity: .10;
-            transform: rotate(-20deg);
-            pointer-events: none;
-        }
-
-        .header-copy {
-            position: relative;
-            z-index: 1;
         }
 
         .header-tag {
@@ -142,35 +149,31 @@
 
         .lesson-header h1 {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: clamp(30px, 4vw, 48px);
+            font-size: clamp(30px, 4vw, 45px);
             line-height: 1.2;
             margin: 13px 0;
-            max-width: 950px;
         }
 
         .lesson-header p {
             color: #e1ebdc;
             font-size: 18px;
             line-height: 1.8;
-            max-width: 900px;
         }
 
         .header-icon {
-            width: 112px;
-            height: 112px;
+            width: 105px;
+            height: 105px;
             flex-shrink: 0;
             border-radius: 30px;
             background: rgba(255,255,255,.14);
             display: grid;
             place-items: center;
-            font-size: 62px;
-            position: relative;
-            z-index: 1;
+            font-size: 58px;
         }
 
         .progress-card {
             background: var(--white);
-            border: 1px solid rgba(230,226,213,.8);
+            border: 1px solid var(--line);
             border-radius: 20px;
             padding: 22px 27px;
             margin-top: 22px;
@@ -180,7 +183,6 @@
         .progress-top {
             display: flex;
             justify-content: space-between;
-            gap: 15px;
             color: #6f7d6e;
             font-size: 15px;
             font-weight: 900;
@@ -196,10 +198,9 @@
 
         .progress-fill {
             height: 100%;
-            width: 0;
+            width: {{ $persentase }}%;
             background: linear-gradient(90deg, #4b8955, #a4c879);
             border-radius: 20px;
-            transition: width .3s;
         }
 
         .guide-card {
@@ -225,7 +226,7 @@
         }
 
         .guide-copy small {
-            color: #8b6245;
+            color: var(--brown);
             font-size: 12px;
             font-weight: 900;
             letter-spacing: 1.2px;
@@ -244,225 +245,75 @@
             line-height: 1.7;
         }
 
-        .learning-area {
-            margin-top: 22px;
-        }
-
-        .lesson-content {
-            min-width: 0;
-        }
-
-        .dialogue-card,
-        .video-card,
-        .points-card,
-        .enrichment-card,
-        .objectives {
+        .content-card,
+        .stage-card,
+        .summary-card,
+        .video-card {
             background: var(--white);
             border: 1px solid var(--line);
             border-radius: 26px;
             box-shadow: var(--shadow);
-        }
-
-        .dialogue-card {
-            padding: clamp(25px, 4vw, 55px);
-        }
-
-        .dialogue-heading {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 27px;
-        }
-
-        .mini-avatar {
-            width: 58px;
-            height: 58px;
-            display: grid;
-            place-items: center;
-            background: #f1e7c9;
-            border-radius: 18px;
-            font-size: 35px;
-            flex-shrink: 0;
-        }
-
-        .dialogue-heading small {
-            color: #a0805e;
-            font-size: 12px;
-            font-weight: 900;
-            letter-spacing: 1.3px;
-        }
-
-        .dialogue-heading h2 {
-            color: var(--dark);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: clamp(25px, 3vw, 36px);
-            line-height: 1.3;
-            margin-top: 4px;
-        }
-
-        .speech-bubble {
-            text-align: justify;
-            text-justify: inter-word;
-            background: #edf3e8;
-            border: 1px solid #dfe9d7;
-            padding: clamp(25px, 4vw, 48px);
-            border-radius: 7px 25px 25px 25px;
-            color: #354b39;
-            font-size: clamp(19px, 1.55vw, 23px);
-            line-height: 2;
-            font-weight: 600;
-            white-space: pre-line;
-        }
-
-        .visual-card {
+            padding: clamp(24px, 4vw, 45px);
             margin-top: 24px;
-            background: #f7f0df;
-            border: 1px solid #eee2c7;
-            border-radius: 22px;
-            padding: 25px 28px;
-            display: flex;
-            align-items: center;
-            gap: 22px;
-        }
-
-        .visual-icon {
-            width: 82px;
-            height: 82px;
-            flex-shrink: 0;
-            background: #fffaf0;
-            border-radius: 22px;
-            display: grid;
-            place-items: center;
-            font-size: 48px;
-        }
-
-        .visual-card h3 {
-            color: #76553b;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 21px;
-            margin-bottom: 7px;
-        }
-
-        .visual-card p {
-            color: #88755f;
-            font-size: 17px;
-            line-height: 1.8;
-        }
-
-        .points-card,
-        .objectives,
-        .enrichment-card {
-            margin-top: 22px;
-            padding: clamp(24px, 3vw, 36px);
         }
 
         .section-heading {
             color: var(--dark);
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 23px;
-            margin-bottom: 18px;
+            font-size: clamp(22px, 3vw, 28px);
+            margin-bottom: 24px;
         }
 
-        .points-list {
-            list-style: none;
-            display: grid;
-            gap: 15px;
-        }
-
-        .points-list li {
-            display: flex;
-            gap: 13px;
-            color: #536653;
-            font-size: 18px;
-            line-height: 1.8;
-        }
-
-        .points-list .check {
-            color: #5e915d;
-            font-weight: 900;
-            font-size: 21px;
-            flex-shrink: 0;
-        }
-
-        .enrichment-card {
-            background: #fffaf0;
-            border-color: #eee2c7;
-        }
-
-        .enrichment-card .section-heading {
-            color: #76553b;
-        }
-
-        .enrichment-text {
-            display: grid;
-            gap: 17px;
-        }
-
-        .enrichment-text p {
-            color: #5d594c;
-            font-size: 18px;
-            line-height: 1.9;
-            text-align: justify;
-            text-justify: inter-word;
-        }
-
-        .farmer-note {
-            margin-top: 22px;
-            padding: 20px 23px;
-            border-left: 5px solid #8b6245;
-            background: #f2e8d3;
-            border-radius: 5px 16px 16px 5px;
-            color: #6f5139;
-            font-size: 17px;
-            line-height: 1.8;
-            text-align: justify;
-        }
-
-        .objectives {
-            background: #e8efdf;
-            border-color: #dce6d2;
-        }
-
-        .objectives ul {
-            padding-left: 24px;
-            color: #536653;
-            font-size: 17px;
+        .material-text {
+            color: #354b39;
+            font-size: clamp(18px, 1.5vw, 21px);
             line-height: 2;
+            text-align: justify;
         }
 
-        .video-card {
-            padding: clamp(23px, 3vw, 36px);
-            margin-top: 22px;
+        .material-text p {
+            margin-bottom: 23px;
         }
 
-        .video-heading {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 20px;
+        .material-text p:last-child {
+            margin-bottom: 0;
         }
 
-        .video-icon {
-            width: 56px;
-            height: 56px;
-            display: grid;
-            place-items: center;
-            background: #e8efdf;
-            border-radius: 17px;
-            font-size: 28px;
-            flex-shrink: 0;
-        }
-
-        .video-heading h3 {
+        .stage-card h2,
+        .video-card h2,
+        .summary-card h2 {
             color: var(--dark);
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 23px;
+            font-size: 24px;
+            margin-bottom: 12px;
         }
 
-        .video-heading p {
-            color: #879184;
-            font-size: 15px;
-            margin-top: 4px;
+        .stage-card p,
+        .video-card p {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .stage-status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 30px;
+            background: #e8efdf;
+            color: var(--green);
+            font-weight: 900;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .locked {
+            background: #f2eee4;
+            border-color: #e5dece;
+        }
+
+        .locked .stage-status {
+            background: #e8e1d3;
+            color: #88765c;
         }
 
         .video-wrapper {
@@ -472,6 +323,7 @@
             overflow: hidden;
             border-radius: 20px;
             background: #172b1c;
+            margin-top: 20px;
         }
 
         .video-wrapper iframe {
@@ -483,85 +335,67 @@
         }
 
         .video-note {
-            color: #788474;
-            font-size: 15px;
-            line-height: 1.8;
-            margin-top: 15px;
+            margin-top: 14px;
         }
 
-        .controls {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            margin-top: 24px;
-        }
-
-        .control-button {
+        .action-button,
+        .link-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             border: 0;
             cursor: pointer;
             border-radius: 40px;
-            padding: 17px 27px;
-            font-size: 16px;
+            padding: 15px 25px;
+            font-size: 15px;
             font-weight: 900;
+            margin-top: 20px;
             transition: .2s;
         }
 
-        .control-button:hover:not(:disabled) {
+        .action-button,
+        .link-button {
+            background: var(--green);
+            color: white;
+        }
+
+        .action-button:hover,
+        .link-button:hover {
+            background: var(--dark);
             transform: translateY(-2px);
         }
 
-        .previous {
-            background: #e8e9dc;
-            color: #61705e;
-        }
-
-        .next {
-            background: var(--green);
-            color: white;
-            box-shadow: 0 8px 18px rgba(40,92,58,.18);
-        }
-
-        .control-button:disabled {
-            opacity: .4;
-            cursor: not-allowed;
-        }
-
-        .finish {
-            display: none;
+        .completed-button {
             background: #e8efdf;
-            border: 1px solid #dce6d2;
-            border-radius: 24px;
-            padding: 34px;
-            text-align: center;
-            margin-top: 24px;
+            color: var(--green);
+            cursor: default;
         }
 
-        .finish-icon {
-            font-size: 60px;
+        .summary-card {
+            background: #fffaf0;
+            border-color: #eee2c7;
         }
 
-        .finish h3 {
-            color: var(--dark);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 27px;
-            margin: 12px 0;
-        }
-
-        .finish p {
-            color: #72806f;
+        .summary-card ul {
+            padding-left: 24px;
+            color: #536653;
             font-size: 17px;
-            line-height: 1.8;
-            margin-bottom: 20px;
+            line-height: 2;
         }
 
-        .finish a {
-            display: inline-block;
-            background: var(--green);
-            color: white;
-            border-radius: 40px;
-            padding: 15px 24px;
-            font-size: 15px;
-            font-weight: 900;
+        .objectives-card {
+            background: #e8efdf;
+            border-color: #dce6d2;
+        }
+
+        .notice {
+            padding: 16px 20px;
+            border-radius: 16px;
+            background: #f5f0df;
+            color: #786344;
+            line-height: 1.8;
+            margin-top: 17px;
+            font-size: 14px;
         }
 
         .chapter-navigation {
@@ -579,7 +413,6 @@
             border: 1px solid var(--line);
             padding: 15px 20px;
             border-radius: 16px;
-            max-width: 48%;
         }
 
         footer {
@@ -591,70 +424,48 @@
             line-height: 1.9;
         }
 
-        @media (min-width: 1500px) {
-            .page {
-                width: min(1500px, 92%);
-            }
-        }
-
         @media(max-width: 700px) {
-            body {
-                margin-left: 0;
-            }
-
             .navbar {
                 padding: 12px 4%;
-                min-height: 68px;
             }
 
             .brand {
                 font-size: 19px;
             }
 
-            .brand-icon {
-                width: 39px;
-                height: 39px;
-            }
-
             .back-link {
                 font-size: 12px;
-                text-align: right;
             }
 
             .page {
                 width: 92%;
-                padding-top: 24px;
+                padding: 24px 0 50px;
             }
 
             .lesson-header {
+                padding: 26px 23px;
                 border-radius: 22px;
-                padding: 27px 23px;
-            }
-
-            .lesson-header h1 {
-                font-size: 29px;
             }
 
             .lesson-header p {
-                font-size: 15px;
+                font-size: 16px;
             }
 
             .header-icon {
-                width: 65px;
-                height: 65px;
-                border-radius: 20px;
-                font-size: 37px;
+                width: 70px;
+                height: 70px;
+                font-size: 39px;
             }
 
             .guide-card {
-                padding: 17px;
-                gap: 13px;
+                padding: 15px;
+                gap: 14px;
             }
 
             .guide-avatar {
                 width: 65px;
                 height: 65px;
-                font-size: 42px;
+                font-size: 43px;
             }
 
             .guide-copy h2 {
@@ -665,138 +476,68 @@
                 font-size: 14px;
             }
 
-            .speech-bubble {
+            .material-text {
                 font-size: 17px;
                 line-height: 1.9;
-            }
-
-            .visual-card {
-                padding: 18px;
-                gap: 13px;
-            }
-
-            .visual-icon {
-                width: 62px;
-                height: 62px;
-                font-size: 36px;
-            }
-
-            .visual-card h3 {
-                font-size: 18px;
-            }
-
-            .visual-card p {
-                font-size: 14px;
-            }
-
-            .points-list li {
-                font-size: 15px;
-            }
-
-            .enrichment-text p {
-                font-size: 15px;
-            }
-
-            .farmer-note {
-                font-size: 15px;
-            }
-
-            .controls {
-                flex-direction: column;
-            }
-
-            .control-button {
-                width: 100%;
             }
 
             .chapter-navigation {
                 flex-direction: column;
             }
-
-            .chapter-navigation a {
-                max-width: 100%;
-            }
         }
 
         @media(max-width: 420px) {
-            .lesson-header {
-                display: block;
-            }
-
             .header-icon {
                 display: none;
-            }
-
-            .guide-card {
-                align-items: flex-start;
-            }
-
-            .guide-avatar {
-                width: 54px;
-                height: 54px;
-                font-size: 34px;
-            }
-
-            .progress-card {
-                padding: 18px;
-            }
-
-            .progress-top {
-                font-size: 13px;
             }
         }
     </style>
 </head>
 
-
 <body>
 
-@include('layouts.partials.sidebar')
-
 <nav class="navbar">
-    <a href="{{ route('materi.index') }}" class="brand">
-        <span class="brand-icon">🌾</span>
+    <a href="{{ route('dashboard') }}" class="brand">
+        <span class="brand-icon">🌿</span>
         <span>AgroLoka</span>
     </a>
 
     <a href="{{ route('materi.index') }}" class="back-link">
-        ← Kembali ke Daftar Materi
+        ← Kembali ke Materi
     </a>
 </nav>
 
 <main class="page">
+
     <div class="breadcrumb">
-        <a href="{{ route('dashboard') }}">Dashboard</a>
-        /
-        <a href="{{ route('materi.index') }}">Materi</a>
-        /
-        {{ $subbab['judul'] }}
+        <a href="{{ route('materi.index') }}">Materi Pembelajaran</a>
+        / {{ $subbab['judul'] }}
     </div>
 
-    <section class="lesson-header">
-        <div class="header-copy">
-            <div class="header-tag">
-                MATERI PEMBELAJARAN AGROLOKA
-            </div>
+    <header class="lesson-header">
+        <div>
+            <span class="header-tag">
+                MATERI {{ $subbab['nomor'] }} · {{ $subbab['kategori'] }}
+            </span>
 
             <h1>{{ $subbab['judul'] }}</h1>
 
-            <p>
-                {{ $subbab['deskripsi'] ?? 'Pelajari materi pengelolaan lahan pertanian melalui pembelajaran interaktif AgroLoka.' }}
-            </p>
+            <p>{{ $subbab['deskripsi'] }}</p>
         </div>
 
-        <div class="header-icon">🌱</div>
-    </section>
+        <div class="header-icon">
+            {{ $subbab['ikon'] }}
+        </div>
+    </header>
 
     <section class="progress-card">
         <div class="progress-top">
-            <span>Progres Membaca Materi</span>
-            <span id="progressText">0%</span>
+            <span>Progres Pembelajaran</span>
+            <span>{{ number_format($persentase, 0) }}%</span>
         </div>
 
         <div class="progress-track">
-            <div class="progress-fill" id="progressFill"></div>
+            <div class="progress-fill"></div>
         </div>
     </section>
 
@@ -804,242 +545,275 @@
         <div class="guide-avatar">🧑‍🌾</div>
 
         <div class="guide-copy">
-            <small>PENDAMPING BELAJAR</small>
+            <small>SAHABAT BELAJAR AGROLOKA</small>
             <h2>Pak Tani</h2>
             <p>
-                Halo, teman-teman! Mari belajar bersama tentang
-                pengelolaan lahan pertanian. Baca setiap bagian
-                dengan teliti dan pahami penjelasannya, ya!
+                Halo, teman-teman! Mari kita belajar bersama.
+                Bacalah seluruh penjelasan materi berikut sampai selesai
+                sebelum melanjutkan ke video pembelajaran.
             </p>
         </div>
     </section>
 
-    <div class="learning-area">
-        <div class="lesson-content">
+    <article class="content-card">
+        <h2 class="section-heading">📖 Materi Pembelajaran</h2>
 
-            <section class="dialogue-card">
-                <div class="dialogue-heading">
-                    <div class="mini-avatar">🧑‍🌾</div>
+        <div class="material-text">
+            @foreach($subbab['langkah'] as $langkah)
+                <p>{{ $langkah['teks'] }}</p>
+            @endforeach
+        </div>
+    </article>
 
-                    <div>
-                        <small>MARI BELAJAR BERSAMA PAK TANI</small>
-                        <h2 id="judulBagian"></h2>
-                    </div>
-                </div>
+    <section class="stage-card">
+        <span class="stage-status">
+            {{ $materiSelesai ? '✓ Materi sudah selesai' : 'Tahap 1 · Membaca materi' }}
+        </span>
 
-                <div class="speech-bubble" id="isiMateri"></div>
+        <h2>Materi Pembelajaran</h2>
 
-                <div class="visual-card" id="visualCard">
-                    <div class="visual-icon" id="visualIcon">🌱</div>
+        <p>
+            {{ $materiSelesai
+                ? 'Kamu sudah menyelesaikan bacaan materi ini.'
+                : 'Jika sudah membaca seluruh materi di atas, tandai materi sebagai selesai untuk membuka video pembelajaran.' }}
+        </p>
 
-                    <div>
-                        <h3 id="visualJudul"></h3>
-                        <p id="visualDeskripsi"></p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="points-card">
-                <h2 class="section-heading">Hal Penting yang Perlu Dipahami</h2>
-                <ul class="points-list" id="poinMateri"></ul>
-            </section>
-
-            <section class="enrichment-card">
-                <h2 class="section-heading">Contoh dalam Kegiatan Pertanian</h2>
-                <div class="enrichment-text" id="contohMateri"></div>
-
-                <div class="farmer-note" id="catatanPakTani"></div>
-            </section>
-
-            <section class="objectives">
-                <h2 class="section-heading">Tujuan Pembelajaran</h2>
-                <ul id="tujuanMateri"></ul>
-            </section>
-
-            <div class="controls">
-                <button class="control-button previous" id="btnSebelumnya">
-                    ← Bagian Sebelumnya
+        @if(!$materiSelesai)
+            <form method="POST" action="{{ route('progres.tandai', [$subbab['slug'], 'materi']) }}">
+                @csrf
+                <button type="submit" class="action-button">
+                    Saya Sudah Selesai Membaca ✓
                 </button>
+            </form>
+        @else
+            <button type="button" class="action-button completed-button" disabled>
+                Materi Selesai ✓
+            </button>
+        @endif
+    </section>
 
-                <button class="control-button next" id="btnSelanjutnya">
-                    Bagian Selanjutnya →
-                </button>
+    @if($materiSelesai)
+
+        <section class="video-card">
+            <span class="stage-status">
+                {{ $videoSelesai ? '✓ Video sudah selesai' : 'Tahap 2 · Video pembelajaran' }}
+            </span>
+
+            <h2>▶️ Video Pembelajaran</h2>
+
+            <p>
+                {{ $subbab['video_judul'] }} · {{ $subbab['video_durasi'] }}
+            </p>
+
+            <div class="video-wrapper">
+                <iframe
+                    src="https://www.youtube-nocookie.com/embed/{{ $subbab['video'] }}"
+                    title="{{ $subbab['video_judul'] }}"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
             </div>
 
-            <section class="finish" id="materiSelesai">
-                <div class="finish-icon">🎉</div>
+            <p class="video-note">
+                Simak video sampai selesai untuk memahami contoh penerapan
+                materi dalam kegiatan pertanian.
+            </p>
 
-                <h3>Materi Berhasil Dipelajari!</h3>
+            @if(!$videoSelesai)
+                <form method="POST" action="{{ route('progres.tandai', [$subbab['slug'], 'video']) }}">
+                    @csrf
+                    <button type="submit" class="action-button">
+                        Saya Sudah Menonton Video ✓
+                    </button>
+                </form>
 
-                <p>
-                    Hebat! Kamu sudah menyelesaikan seluruh bagian materi.
-                    Selanjutnya, tonton video pembelajaran sebelum
-                    melanjutkan ke simulasi interaktif.
-                </p>
-
-                <a href="#video">Lanjut ke Video Pembelajaran</a>
-            </section>
-
-            <article class="video-card" id="video">
-                <div class="video-heading">
-                    <div class="video-icon">🎬</div>
-
-                    <div>
-                        <h3>Video Pembelajaran</h3>
-                        <p>Tonton video berikut untuk memperdalam pemahamanmu.</p>
-                    </div>
+                <div class="notice">
+                    Tombol ini merupakan konfirmasi dari siswa.
+                    Sistem belum memverifikasi durasi tontonan YouTube secara otomatis.
                 </div>
+            @else
+                <button type="button" class="action-button completed-button" disabled>
+                    Video Selesai ✓
+                </button>
+            @endif
+        </section>
 
-                <div class="video-wrapper">
-                    <iframe
-                        src="https://www.youtube-nocookie.com/embed/{{ $subbab['video'] }}"
-                        title="Video Pembelajaran AgroLoka"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen>
-                    </iframe>
+    @else
+
+        <section class="stage-card locked">
+            <span class="stage-status">🔒 Belum terbuka</span>
+            <h2>Video Pembelajaran</h2>
+            <p>
+                Selesaikan bacaan materi terlebih dahulu untuk membuka video.
+            </p>
+        </section>
+
+    @endif
+
+    @if($videoSelesai)
+
+        <section class="stage-card">
+            <span class="stage-status">
+                {{ $simulasiSelesai ? '✓ Simulasi sudah selesai' : 'Tahap 3 · Simulasi interaktif' }}
+            </span>
+
+            <h2>🚜 Simulasi Interaktif</h2>
+
+            <p>
+                Terapkan pengetahuan yang telah kamu pelajari melalui
+                simulasi interaktif pada materi ini.
+            </p>
+
+            @if($namaRouteSimulasi && \Illuminate\Support\Facades\Route::has($namaRouteSimulasi))
+                <a href="{{ route($namaRouteSimulasi) }}" class="link-button">
+                    Buka Simulasi →
+                </a>
+            @endif
+
+            @if(!$simulasiSelesai)
+                <form method="POST" action="{{ route('progres.tandai', [$subbab['slug'], 'simulasi']) }}">
+                    @csrf
+                    <button type="submit" class="action-button">
+                        Saya Sudah Menyelesaikan Simulasi ✓
+                    </button>
+                </form>
+
+                <div class="notice">
+                    Selesaikan simulasi terlebih dahulu sebelum menekan tombol
+                    konfirmasi penyelesaian.
                 </div>
+            @else
+                <button type="button" class="action-button completed-button" disabled>
+                    Simulasi Selesai ✓
+                </button>
+            @endif
+        </section>
 
-                <p class="video-note">
-                    Perhatikan penjelasan dalam video dan hubungkan
-                    dengan materi yang sudah kamu pelajari.
-                </p>
-            </article>
+    @else
 
-            <section class="chapter-navigation">
-                <a href="{{ route('materi.index') }}">
-                    ← Daftar Materi
-                </a>
+        <section class="stage-card locked">
+            <span class="stage-status">🔒 Belum terbuka</span>
+            <h2>Simulasi Interaktif</h2>
+            <p>
+                Selesaikan video pembelajaran terlebih dahulu untuk membuka simulasi.
+            </p>
+        </section>
 
-                <a href="#video">
-                    Tonton Video Pembelajaran →
-                </a>
-            </section>
+    @endif
 
-        </div>
+    @if($simulasiSelesai)
+
+        <section class="stage-card">
+            <span class="stage-status">
+                {{ $kuisSelesai ? '✓ Kuis sudah selesai' : 'Tahap 4 · Kuis latihan' }}
+            </span>
+
+            <h2>📝 Kuis Latihan</h2>
+
+            <p>
+                Uji pemahamanmu melalui kuis latihan pilihan ganda
+                berdasarkan materi yang telah dipelajari.
+            </p>
+
+            <a
+                href="{{ route('agroloka.soal.mulai', str_pad($subbab['nomor'], 2, '0', STR_PAD_LEFT)) }}"
+                class="link-button">
+                Mulai Kuis Latihan →
+            </a>
+
+            @if(!$kuisSelesai)
+                <form method="POST" action="{{ route('progres.tandai', [$subbab['slug'], 'kuis']) }}">
+                    @csrf
+                    <button type="submit" class="action-button">
+                        Saya Sudah Menyelesaikan Kuis ✓
+                    </button>
+                </form>
+
+                <div class="notice">
+                    Selesaikan kuis terlebih dahulu sebelum menekan tombol
+                    konfirmasi penyelesaian.
+                </div>
+            @else
+                <button type="button" class="action-button completed-button" disabled>
+                    Kuis Selesai ✓
+                </button>
+            @endif
+        </section>
+
+    @else
+
+        <section class="stage-card locked">
+            <span class="stage-status">🔒 Belum terbuka</span>
+            <h2>Kuis Latihan</h2>
+            <p>
+                Selesaikan simulasi terlebih dahulu untuk membuka kuis latihan.
+            </p>
+        </section>
+
+    @endif
+
+    @if($kuisSelesai)
+
+        <section class="summary-card">
+            <h2>🌱 Hal yang Perlu Diingat</h2>
+
+            <ul>
+                @foreach($subbab['langkah'][count($subbab['langkah']) - 1]['poin'] as $poin)
+                    <li>{{ $poin }}</li>
+                @endforeach
+            </ul>
+        </section>
+
+        <section class="summary-card objectives-card">
+            <h2>🎯 Tujuan Pembelajaran</h2>
+
+            <ul>
+                @foreach($subbab['tujuan'] as $tujuan)
+                    <li>{{ $tujuan }}</li>
+                @endforeach
+            </ul>
+        </section>
+
+        <section class="stage-card">
+            <span class="stage-status">✓ Seluruh tahap selesai</span>
+            <h2>🎉 Selamat!</h2>
+            <p>
+                Kamu telah menyelesaikan materi {{ $subbab['judul'] }},
+                video pembelajaran, simulasi interaktif, dan kuis latihan.
+                Terus semangat belajar bersama AgroLoka!
+            </p>
+
+            <a href="{{ route('materi.index') }}" class="link-button">
+                Kembali ke Daftar Materi
+            </a>
+        </section>
+
+    @else
+
+        <section class="stage-card locked">
+            <span class="stage-status">🔒 Belum terbuka</span>
+            <h2>🌱 Hal yang Perlu Diingat dan Tujuan Pembelajaran</h2>
+            <p>
+                Bagian ini akan muncul setelah kamu menyelesaikan kuis latihan.
+            </p>
+        </section>
+
+    @endif
+
+    <div class="chapter-navigation">
+        <a href="{{ route('materi.index') }}">
+            ← Daftar Materi
+        </a>
     </div>
+
 </main>
 
 <footer>
-    <p>AgroLoka - Media Pembelajaran Pengelolaan Lahan Pertanian</p>
-    <p>Belajar pertanian dengan cara yang menarik dan interaktif.</p>
+    <strong>AgroLoka</strong><br>
+    Belajar pertanian, memahami tanah, dan menumbuhkan masa depan.
 </footer>
-
-<script>
-    const langkah = @json($subbab['langkah'] ?? []);
-    const tujuan = @json($subbab['tujuan'] ?? []);
-
-    let posisi = 0;
-
-    const judulBagian = document.getElementById('judulBagian');
-    const isiMateri = document.getElementById('isiMateri');
-    const visualIcon = document.getElementById('visualIcon');
-    const visualJudul = document.getElementById('visualJudul');
-    const visualDeskripsi = document.getElementById('visualDeskripsi');
-    const poinMateri = document.getElementById('poinMateri');
-    const contohMateri = document.getElementById('contohMateri');
-    const catatanPakTani = document.getElementById('catatanPakTani');
-    const tujuanMateri = document.getElementById('tujuanMateri');
-
-    const progressFill = document.getElementById('progressFill');
-    const progressText = document.getElementById('progressText');
-
-    const btnSebelumnya = document.getElementById('btnSebelumnya');
-    const btnSelanjutnya = document.getElementById('btnSelanjutnya');
-
-    const materiSelesai = document.getElementById('materiSelesai');
-
-    function tampilkanLangkah() {
-        if (langkah.length === 0) {
-            judulBagian.textContent = 'Materi belum tersedia';
-            isiMateri.textContent = 'Belum ada isi materi yang dapat ditampilkan.';
-            btnSelanjutnya.disabled = true;
-            return;
-        }
-
-        const data = langkah[posisi];
-        const terakhir = posisi === langkah.length - 1;
-
-        judulBagian.textContent = data.judul ?? '';
-        isiMateri.textContent = data.teks ?? '';
-
-        visualIcon.textContent = data.visual ?? '🌱';
-        visualJudul.textContent = data.visual_judul ?? '';
-        visualDeskripsi.textContent = data.visual_teks ?? '';
-
-        poinMateri.innerHTML = '';
-
-        (data.poin ?? []).forEach(poin => {
-            const li = document.createElement('li');
-            li.innerHTML = '<span class="check">✓</span>';
-
-            const teks = document.createElement('span');
-            teks.textContent = poin;
-
-            li.appendChild(teks);
-            poinMateri.appendChild(li);
-        });
-
-        contohMateri.innerHTML = '';
-
-        const paragraf = document.createElement('p');
-        paragraf.textContent = data.contoh ?? '';
-        contohMateri.appendChild(paragraf);
-
-        catatanPakTani.textContent = data.catatan ?? '';
-
-        tujuanMateri.innerHTML = '';
-
-        tujuan.forEach(item => {
-            const li = document.createElement('li');
-            li.textContent = item;
-            tujuanMateri.appendChild(li);
-        });
-
-        const progres = Math.round(((posisi + 1) / langkah.length) * 100);
-
-        progressFill.style.width = progres + '%';
-        progressText.textContent = progres + '%';
-
-        btnSebelumnya.disabled = posisi === 0;
-
-        btnSelanjutnya.textContent = terakhir
-            ? 'Selesaikan Materi ✓'
-            : 'Bagian Selanjutnya →';
-
-        materiSelesai.style.display = 'none';
-
-        document.querySelector('.enrichment-card').style.display =
-            terakhir ? 'block' : 'none';
-
-        document.querySelector('.objectives').style.display =
-            terakhir ? 'block' : 'none';
-    }
-
-    btnSebelumnya.addEventListener('click', function () {
-        if (posisi > 0) {
-            posisi--;
-            tampilkanLangkah();
-        }
-    });
-
-    btnSelanjutnya.addEventListener('click', function () {
-        if (posisi < langkah.length - 1) {
-            posisi++;
-            tampilkanLangkah();
-        } else {
-            materiSelesai.style.display = 'block';
-            btnSelanjutnya.disabled = true;
-
-            materiSelesai.scrollIntoView({
-                behavior: 'smooth',
-                block: 'center'
-            });
-        }
-    });
-
-    tampilkanLangkah();
-</script>
 
 </body>
 </html>
-
