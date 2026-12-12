@@ -6,6 +6,16 @@
 <title>Simulasi 3: Olah dan Bentuk Lahan | AgroLoka</title>
 <link rel="stylesheet" href="{{ asset('css/simulasi.css') }}">
 <style>
+    body {
+        margin-left: 270px;
+    }
+
+    @media (max-width: 768px) {
+        body {
+            margin-left: 0;
+        }
+    }
+
     .tahap[hidden] { display: none; }
     .card + .card, .tahap { margin-top: 14px; }
     .pilihan { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 10px; }
@@ -41,6 +51,9 @@
 </style>
 </head>
 <body>
+
+@include('layouts.partials.sidebar')
+
 <div class="wrap">
     <header class="misi"><div>
         <b>🌱 Simulasi 3: Olah dan Bentuk Lahan</b>
@@ -50,9 +63,6 @@
 
     <details class="card tujuan" open style="margin-top:14px">
         <summary>Tujuan Simulasi</summary>
-        <p>Membantu kamu memahami cara memilih dan membentuk lahan tanam sebelum penanaman.</p>
-
-        <h3>Setelah simulasi ini, kamu dapat:</h3>
         <ol>
             <li>Memilih sistem bedengan atau larikan berdasarkan kondisi lahan dan cara tanam.</li>
             <li>Mengatur tinggi bedengan atau jarak antarbaris larikan.</li>
@@ -61,14 +71,12 @@
         </ol>
     </details>
 
-    <!-- TAHAP 1: KASUS + SISTEM -->
     <section class="card tahap" id="t1">
         <h2>1. Pilih kasus lahan</h2>
         <div class="pilihan" id="daftarKasus"></div>
         <div id="detailKasus"></div>
     </section>
 
-    <!-- TAHAP 2: ATUR BENTUK -->
     <section class="card tahap" id="t2" hidden>
         <h2 id="judulAtur"></h2>
         <p id="tanyaAtur" style="font-size:.9rem"></p>
@@ -78,7 +86,6 @@
         <button class="tombol" id="keT3" hidden>Lanjut ke Pemupukan →</button>
     </section>
 
-    <!-- TAHAP 3: PUPUK -->
     <section class="card tahap" id="t3" hidden>
         <h2>3. Pupuk kandang</h2>
         <p style="font-size:.9rem">Pupuk kandang menambah bahan organik dan memperbaiki struktur tanah. Amati ciri isi setiap karung, lalu pilih yang siap digunakan.</p>
@@ -93,10 +100,9 @@
         </div>
     </section>
 
-    <!-- TAHAP 4: JARAK TANAM -->
     <section class="card tahap" id="t4" hidden>
         <h2>4. Jarak tanam</h2>
-        <p style="font-size:.9rem">Gambar menunjukkan tanaman saat sudah dewasa, dilihat dari atas. Geser slider untuk mengatur jarak antartanaman dalam satu baris. Jarak tanam sebenarnya mengikuti rekomendasi untuk setiap jenis tanaman.</p>
+        <p style="font-size:.9rem">Gambar menunjukkan tanaman saat sudah dewasa, dilihat dari atas. Geser slider untuk mengatur jarak antartanaman dalam satu baris.</p>
         <p style="font-size:.82rem;color:#5d6b5f">📏 Jarak di simulasi ini dibandingkan dengan lebar tanaman dewasa, bukan dalam sentimeter. Di lapangan, angka jarak tanam mengikuti rekomendasi untuk setiap jenis tanaman, misalnya pada kemasan benih atau panduan budidaya.</p>
         <div class="baris" id="baris"></div>
         <input type="range" id="jarak" min="0.6" max="1.8" step="0.05" value="0.7" aria-label="Jarak tanam">
@@ -104,7 +110,6 @@
         <button class="tombol" id="keT5">Lihat Kesimpulan →</button>
     </section>
 
-    <!-- TAHAP 5: KESIMPULAN -->
     <section class="card tahap kesimpulan" id="t5" hidden>
         <h2>🌱 Hasil Pengolahan Lahan</h2>
         <table class="ringkasan" id="ringkasan"></table>
@@ -122,7 +127,6 @@ const $ = s => document.querySelector(s);
 const img = (nama, ikon, alt) => `<img src="${FOLDER}/${nama}.${EKSTENSI}" alt="${alt}" data-ikon="${ikon}" onerror="this.outerHTML='<span class=cadangan>'+this.dataset.ikon+'</span>'">`;
 const hasil = {};
 
-/* ===== DATA ===== */
 const KASUS = {
     tergenang: {
         nama: 'Kasus A: Lahan mudah tergenang', gambar: 'kasus-tergenang', ikon: '🌧️',
@@ -130,7 +134,7 @@ const KASUS = {
         benar: 'bedengan',
         alasan: {
             bedengan: 'Tepat. Bedengan dibuat lebih tinggi dan dipisahkan saluran, sehingga kelebihan air dapat mengalir ke saluran.',
-            larikan: 'Kurang sesuai. Larikan berfokus pada jalur tanam, sedangkan lahan ini memerlukan pengaturan drainase. Bedengan memiliki saluran di antara petakan sehingga lebih sesuai.'
+            larikan: 'Kurang tepat. Larikan mengatur jalur tanam, tetapi tidak membantu membuang kelebihan air. Lahan ini memerlukan pengaturan drainase.'
         }
     },
     kering: {
@@ -139,7 +143,7 @@ const KASUS = {
         benar: 'larikan',
         alasan: {
             larikan: 'Tepat. Tanaman ditanam berbaris, sehingga larikan membantu mengatur jalur tanam, jarak antarbaris, dan perawatan.',
-            bedengan: 'Kurang sesuai untuk kasus ini. Bedengan membantu mengatur area tanam dan pengelolaan air, sedangkan lahan ini tidak bermasalah dengan drainase dan tanamannya ditanam berbaris. Larikan membantu mengatur jalur tanam dan jarak antarbaris, jadi lebih sesuai.'
+            bedengan: 'Kurang tepat untuk kasus ini. Bedengan bisa saja dibuat, tetapi keunggulan utamanya pada pengaturan drainase, yang tidak menjadi masalah di lahan ini. Untuk tanaman yang ditanam berbaris, larikan lebih sesuai.'
         }
     }
 };
@@ -164,19 +168,42 @@ const ATUR = {
 };
 
 const PUPUK = [
-    { id: 'pupuk-panas', ikon: '♨️', nama: 'Karung 1', ciri: 'Masih ada jerami dan terasa panas.', ok: false, alasan: 'Pupuk yang masih panas belum matang. Panas ini muncul karena proses penguraian masih berlangsung dan dapat mengganggu pertumbuhan tanaman.' },
-    { id: 'pupuk-matang', ikon: '🟫', nama: 'Karung 2', ciri: 'Sudah gembur, tidak terasa panas, dan tidak berbau menyengat.', ok: true, alasan: 'Tepat. Pupuk ini sudah matang karena sudah terurai dengan baik.' },
-    { id: 'pupuk-bau', ikon: '🪰', nama: 'Karung 3', ciri: 'Masih ada jerami dan berbau menyengat.', ok: false, alasan: 'Pupuk yang belum matang dapat menimbulkan bau. Pupuk ini belum siap digunakan.' }
+    {
+        id: 'pupuk-panas',
+        ikon: '♨️',
+        nama: 'Karung 1',
+        ciri: 'Lembap, menggumpal, masih ada jerami, dan terasa panas.',
+        ok: false,
+        alasan: 'Pupuk yang masih panas belum matang. Panas ini muncul karena proses penguraian masih berlangsung dan dapat mengganggu pertumbuhan tanaman.'
+    },
+    {
+        id: 'pupuk-matang',
+        ikon: '🟫',
+        nama: 'Karung 2',
+        ciri: 'Gembur seperti tanah, berwarna gelap, dingin, dan tidak berbau menyengat.',
+        ok: true,
+        alasan: 'Tepat. Pupuk ini sudah matang karena sudah terurai dengan baik.'
+    },
+    {
+        id: 'pupuk-bau',
+        ikon: '🪰',
+        nama: 'Karung 3',
+        ciri: 'Lembap, menggumpal, masih ada jerami, dan berbau menyengat.',
+        ok: false,
+        alasan: 'Bau menyengat menandakan pupuk belum matang. Pupuk ini belum siap digunakan.'
+    }
 ];
 
-/* ===== TAHAP 1 ===== */
 $('#daftarKasus').innerHTML = Object.entries(KASUS).map(([id, k]) =>
-    `<button class="opsi" data-kasus="${id}">${img(k.gambar, k.ikon, k.nama)}<b>${k.nama}</b></button>`).join('');
+    `<button class="opsi" data-kasus="${id}">${img(k.gambar, k.ikon, k.nama)}<b>${k.nama}</b></button>`
+).join('');
 
 document.querySelectorAll('[data-kasus]').forEach(b => b.onclick = () => {
     const k = KASUS[b.dataset.kasus];
     hasil.kasus = k;
+
     document.querySelectorAll('[data-kasus]').forEach(x => x.classList.toggle('aktif', x === b));
+
     $('#detailKasus').innerHTML = `
         <p style="margin-top:14px">${k.teks}</p>
         <p style="font-weight:700">Sistem pengolahan apa yang paling sesuai?</p>
@@ -185,15 +212,27 @@ document.querySelectorAll('[data-kasus]').forEach(b => b.onclick = () => {
             <button class="opsi" data-sistem="larikan"><b>🌱 Sistem larikan / pagar</b><br><small>Jalur atau barisan tempat penanaman</small></button>
         </div>
         <div class="umpan" id="umpanSistem"></div>
-        <button class="tombol" id="keT2" hidden>Lanjut →</button>`;
+        <button class="tombol" id="keT2" hidden>Lanjut →</button>
+    `;
+
     document.querySelectorAll('[data-sistem]').forEach(s => s.onclick = () => {
         const tepat = s.dataset.sistem === k.benar;
+
         s.classList.add(tepat ? 'aktif' : 'salah');
         $('#umpanSistem').className = 'umpan ' + (tepat ? 'ok' : 'salah');
         $('#umpanSistem').textContent = k.alasan[s.dataset.sistem];
-        if (tepat) { hasil.sistem = s.dataset.sistem; $('#keT2').hidden = false; document.querySelectorAll('[data-kasus],[data-sistem]').forEach(x => x.disabled = true); }
+
+        if (tepat) {
+            hasil.sistem = s.dataset.sistem;
+            $('#keT2').hidden = false;
+            document.querySelectorAll('[data-kasus],[data-sistem]').forEach(x => x.disabled = true);
+        }
     });
-    $('#keT2').onclick = () => { bangunAtur(); tampil('t2'); };
+
+    $('#keT2').onclick = () => {
+        bangunAtur();
+        tampil('t2');
+    };
 });
 
 function tampil(id) {
@@ -201,24 +240,35 @@ function tampil(id) {
     $('#' + id).scrollIntoView({ behavior: 'smooth' });
 }
 
-/* ===== TAHAP 2 ===== */
-/* Bedengan: penampang samping. Digambar sekali, lalu bedengan digeser naik-turun dengan animasi. */
-const AIR = 130;   // tinggi permukaan air genangan
+const AIR = 130;
+
 function bibit(x, y) {
     return `<path d="M${x} ${y} v-14" stroke="#3E7B3A" stroke-width="2.5"/>
         <path d="M${x} ${y - 10} q-10 -10 -14 -2 q8 4 14 2z M${x} ${y - 13} q9 -11 14 -3 q-7 5 -14 3z" fill="#6DAA45" stroke="#3E7B3A" stroke-width="1"/>`;
 }
+
 function gambarBedengan() {
     let bed = '';
+
     for (let i = 0; i < 3; i++) {
         const x = 22 + i * 128;
         let tekstur = '';
-        for (let k = 0; k < 9; k++) tekstur += `<circle cx="${x + 12 + (k * 37) % 92}" cy="${104 + (k * 23) % 70}" r="${2 + k % 3}" fill="#6E4A33" opacity=".6"/>`;
+
+        for (let k = 0; k < 9; k++) {
+            tekstur += `<circle cx="${x + 12 + (k * 37) % 92}" cy="${104 + (k * 23) % 70}" r="${2 + k % 3}" fill="#6E4A33" opacity=".6"/>`;
+        }
+
         bed += `<path d="M${x} 190 L${x + 8} 88 Q${x + 54} 80 ${x + 100} 88 L${x + 108} 190 Z" fill="#8B6245" stroke="#5E4130" stroke-width="2"/>
             ${tekstur}${bibit(x + 30, 88)}${bibit(x + 54, 86)}${bibit(x + 78, 88)}`;
     }
+
     return `<svg class="papan" viewBox="0 0 400 200" role="img" aria-label="Penampang samping bedengan dan saluran">
-        <defs><linearGradient id="langit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8C4CC"/><stop offset="1" stop-color="#E6E3D8"/></linearGradient></defs>
+        <defs>
+            <linearGradient id="langit" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#B8C4CC"/>
+                <stop offset="1" stop-color="#E6E3D8"/>
+            </linearGradient>
+        </defs>
         <rect width="400" height="200" fill="url(#langit)"/>
         <rect y="${AIR}" width="400" height="${190 - AIR}" fill="#5C9BD1"/>
         <path d="M30 ${AIR + 8} q8 -4 16 0 M140 ${AIR + 14} q8 -4 16 0 M268 ${AIR + 8} q8 -4 16 0 M360 ${AIR + 16} q8 -4 16 0" stroke="#DCEBF7" stroke-width="2" fill="none"/>
@@ -230,110 +280,192 @@ function gambarBedengan() {
         <text x="8" y="16" font-size="11" fill="#26392C">Penampang samping (dipotong melintang)</text>
     </svg>`;
 }
+
 function aturBedengan(atas) {
     const geser = atas - 88;
     $('#kelompokBedengan').style.transform = `translateY(${geser}px)`;
     $('#labelBed').setAttribute('y', 62 + geser);
-    $('#rendam').setAttribute('height', Math.max(0, atas - AIR));   // air menutupi bedengan yang terlalu rendah
+    $('#rendam').setAttribute('height', Math.max(0, atas - AIR));
 }
 
-/* Larikan: dilihat dari atas, memakai gambar tanaman dewasa. Lebar tanaman = 46 satuan. */
 const TAJUK = 46;
+
 function gambarLarikan(jarak) {
-    let s = '', baris = [];
-    for (let y = 36; y < 214; y += jarak) baris.push(y);
+    let s = '';
+    let baris = [];
+
+    for (let y = 36; y < 214; y += jarak) {
+        baris.push(y);
+    }
+
     baris.forEach(y => {
         s += `<rect x="0" y="${y - 6}" width="400" height="12" fill="#6E4A33" opacity=".7"/>`;
-        for (let x = 36; x < 390; x += 54) s += `<image href="${FOLDER}/tanaman-atas.${EKSTENSI}" x="${x - TAJUK / 2}" y="${y - TAJUK / 2}" width="${TAJUK}" height="${TAJUK}"/>`;
+
+        for (let x = 36; x < 390; x += 54) {
+            s += `<image href="${FOLDER}/tanaman-atas.${EKSTENSI}" x="${x - TAJUK / 2}" y="${y - TAJUK / 2}" width="${TAJUK}" height="${TAJUK}"/>`;
+        }
     });
+
     const celah = jarak - TAJUK;
+
     if (baris.length > 1) {
         const tengah = baris[0] + jarak / 2;
+
         s += celah >= 24
             ? `<text x="200" y="${tengah + 7}" font-size="20" text-anchor="middle">🧑‍🌾</text>
                <text x="232" y="${tengah + 4}" font-size="10" font-weight="700" fill="#fff">jalur perawatan</text>`
             : `<text x="200" y="${tengah + 4}" font-size="10" font-weight="700" text-anchor="middle" fill="#fff" stroke="#C65A3A" stroke-width="3" paint-order="stroke">tidak ada jalur</text>`;
     }
-    return `<svg class="papan" viewBox="0 0 400 220" style="background:#A57A55" role="img" aria-label="Larikan dilihat dari atas">${s}
-        <text x="6" y="14" font-size="11" fill="#fff">Dilihat dari atas</text></svg>`;
+
+    return `<svg class="papan" viewBox="0 0 400 220" style="background:#A57A55" role="img" aria-label="Larikan dilihat dari atas">
+        ${s}
+        <text x="6" y="14" font-size="11" fill="#fff">Dilihat dari atas</text>
+    </svg>`;
 }
 
 function bangunAtur() {
     const a = ATUR[hasil.sistem];
+
     $('#judulAtur').textContent = a.judul;
     $('#tanyaAtur').textContent = a.tanya;
+
     const bedengan = hasil.sistem === 'bedengan';
-    if (bedengan) { $('#gambarAtur').innerHTML = gambarBedengan(); aturBedengan(a.opsi[0][1]); }
-    else $('#gambarAtur').innerHTML = gambarLarikan(a.opsi[0][1]);
-    $('#opsiAtur').innerHTML = a.opsi.map((o, i) => `<button class="opsi" data-i="${i}"><b>${o[0]}</b></button>`).join('');
+
+    if (bedengan) {
+        $('#gambarAtur').innerHTML = gambarBedengan();
+        aturBedengan(a.opsi[0][1]);
+    } else {
+        $('#gambarAtur').innerHTML = gambarLarikan(a.opsi[0][1]);
+    }
+
+    $('#opsiAtur').innerHTML = a.opsi.map((o, i) =>
+        `<button class="opsi" data-i="${i}"><b>${o[0]}</b></button>`
+    ).join('');
+
     document.querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
         const o = a.opsi[b.dataset.i];
+
         document.querySelectorAll('[data-i]').forEach(x => x.classList.toggle('aktif', x === b));
-        if (bedengan) aturBedengan(o[1]); else $('#gambarAtur').innerHTML = gambarLarikan(o[1]);
+
+        if (bedengan) {
+            aturBedengan(o[1]);
+        } else {
+            $('#gambarAtur').innerHTML = gambarLarikan(o[1]);
+        }
+
         $('#umpanAtur').className = 'umpan ' + o[2];
         $('#umpanAtur').textContent = o[3];
+
         hasil.atur = o[0];
-        hasil.aturKet = o[2];     // 'warn' = pilihan cukup baik tapi masih bisa disesuaikan
         $('#keT3').hidden = o[2] === 'salah';
     });
 }
+
 $('#keT3').onclick = () => tampil('t3');
 
-/* ===== TAHAP 3 ===== */
 $('#opsiPupuk').innerHTML = PUPUK.map((p, i) =>
-    `<button class="opsi" data-p="${i}">${img(p.id, p.ikon, p.nama)}<b>${p.nama}</b><br><small>${p.ciri}</small></button>`).join('');
+    `<button class="opsi" data-p="${i}">
+        ${img(p.id, p.ikon, p.nama)}
+        <b>${p.nama}</b><br>
+        <small>${p.ciri}</small>
+    </button>`
+).join('');
+
 document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
     const p = PUPUK[b.dataset.p];
+
     b.classList.add(p.ok ? 'aktif' : 'salah');
+
     $('#umpanPupuk').className = 'umpan ' + (p.ok ? 'ok' : 'salah');
     $('#umpanPupuk').textContent = p.alasan;
-    if (p.ok) { document.querySelectorAll('[data-p]').forEach(x => x.disabled = true); $('#sebar').hidden = false; }
+
+    if (p.ok) {
+        document.querySelectorAll('[data-p]').forEach(x => x.disabled = true);
+        $('#sebar').hidden = false;
+    }
 });
 
-$('#petak').innerHTML = Array(12).fill('<button class="petak" aria-label="Petak lahan"></button>').join('');
+$('#petak').innerHTML = Array(12).fill(
+    '<button class="petak" aria-label="Petak lahan"></button>'
+).join('');
+
 document.querySelectorAll('.petak').forEach(p => p.onclick = () => {
     p.classList.add('berpupuk');
     $('#campur').hidden = document.querySelectorAll('.petak:not(.berpupuk)').length > 0;
 });
+
 $('#campur').onclick = () => {
-    document.querySelectorAll('.petak').forEach(p => { p.classList.add('tercampur'); p.disabled = true; });
+    document.querySelectorAll('.petak').forEach(p => {
+        p.classList.add('tercampur');
+        p.disabled = true;
+    });
+
     $('#campur').hidden = true;
     $('#umpanSebar').className = 'umpan ok';
-    $('#umpanSebar').textContent = 'Pupuk sudah tersebar merata dan tercampur dengan tanah. Bahan organik bertambah dan membantu memperbaiki struktur tanah. Jumlah pupuk di lapangan disesuaikan dengan kondisi tanah, jenis tanaman, dan petunjuk pemupukan.';
+    $('#umpanSebar').textContent = 'Pupuk sudah tersebar merata dan tercampur dengan tanah. Warna tanah lebih gelap karena bahan organiknya bertambah. Jumlah pupuk di lapangan disesuaikan dengan kondisi tanah, jenis tanaman, dan petunjuk pemupukan.';
     $('#keT4').hidden = false;
 };
-$('#keT4').onclick = () => { tampil('t4'); aturJarak(); };
 
-/* ===== TAHAP 4 ===== */
-$('#baris').innerHTML = [0, 1, 2, 3].map(() => img('tanaman-atas', '🥬', 'Tanaman dewasa dilihat dari atas')).join('');
+$('#keT4').onclick = () => {
+    tampil('t4');
+    aturJarak();
+};
+
+$('#baris').innerHTML = [0, 1, 2, 3].map(() =>
+    img('tanaman-atas', '🥬', 'Tanaman dewasa dilihat dari atas')
+).join('');
+
 function aturJarak() {
-    const d = Number($('#jarak').value), lebar = 22;
+    const d = Number($('#jarak').value);
+    const lebar = 22;
     const awal = 50 - 1.5 * d * lebar;
-    $('#baris').querySelectorAll('img, .cadangan').forEach((el, i) => el.style.left = (awal + i * d * lebar) + '%');
+
+    $('#baris').querySelectorAll('img, .cadangan').forEach((el, i) => {
+        el.style.left = (awal + i * d * lebar) + '%';
+    });
+
     $('#baris').classList.toggle('tumpuk', d < 0.95);
+
     const [kelas, teks, label] = d < 0.95
-        ? ['salah', 'Terlalu rapat. Daun antartanaman bertumpuk, sehingga tanaman bersaing memperoleh air, unsur hara, dan cahaya. Kelembapan di sekitar daun juga meningkat sehingga beberapa penyakit lebih mudah berkembang.', 'Terlalu rapat']
+        ? [
+            'salah',
+            'Terlalu rapat. Daun antartanaman bertumpuk, sehingga tanaman bersaing memperoleh air, unsur hara, dan cahaya. Kelembapan di sekitar daun juga meningkat sehingga beberapa penyakit lebih mudah berkembang.',
+            'Terlalu rapat'
+        ]
         : d <= 1.15
-        ? ['ok', 'Sesuai. Setiap tanaman dewasa memiliki ruang tumbuh yang cukup tanpa banyak lahan terbuang.', 'Sesuai']
-        : ['warn', 'Terlalu lebar. Tanaman memiliki ruang, tetapi banyak lahan kosong sehingga penggunaan lahan kurang efisien.', 'Terlalu lebar'];
+        ? [
+            'ok',
+            'Sesuai. Setiap tanaman dewasa memiliki ruang tumbuh yang cukup tanpa banyak lahan terbuang.',
+            'Sesuai'
+        ]
+        : [
+            'warn',
+            'Terlalu lebar. Tanaman memiliki ruang, tetapi banyak lahan kosong sehingga penggunaan lahan kurang efisien.',
+            'Terlalu lebar'
+        ];
+
     $('#umpanJarak').className = 'umpan ' + kelas;
     $('#umpanJarak').textContent = teks;
     hasil.jarak = label;
 }
+
 $('#jarak').oninput = aturJarak;
 
-/* ===== TAHAP 5 ===== */
 $('#keT5').onclick = () => {
     const sistem = hasil.sistem === 'bedengan' ? 'Bedengan' : 'Larikan / pagar';
+
     $('#ringkasan').innerHTML = [
-        ['Kondisi lahan', hasil.kasus.nama], ['Sistem pengolahan', sistem],
-        [hasil.sistem === 'bedengan' ? 'Tinggi bedengan' : 'Jarak antarbaris',
-         hasil.atur + (hasil.aturKet === 'warn' ? ' (cukup, masih bisa disesuaikan)' : '')],
-        ['Pupuk kandang', 'Matang, disebar merata, dan dicampur'], ['Jarak tanam', hasil.jarak]
+        ['Kondisi lahan', hasil.kasus.nama],
+        ['Sistem pengolahan', sistem],
+        [hasil.sistem === 'bedengan' ? 'Tinggi bedengan' : 'Jarak antarbaris', hasil.atur],
+        ['Pupuk kandang', 'Matang, disebar merata, dan dicampur'],
+        ['Jarak tanam', hasil.jarak]
     ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+
     $('#teksAkhir').textContent = hasil.jarak === 'Sesuai'
         ? 'Lahan diolah dengan sistem yang sesuai kondisinya, diberi pupuk kandang matang secara merata, dan jarak tanam memberi ruang tumbuh yang cukup. Lahan lebih siap untuk tahap budidaya berikutnya.'
         : 'Lahan sudah diolah dan dipupuk dengan baik, tetapi jarak tanam masih perlu disesuaikan dengan ukuran tanaman saat dewasa dan rekomendasi untuk jenis tanamannya.';
+
     tampil('t5');
 };
 </script>
