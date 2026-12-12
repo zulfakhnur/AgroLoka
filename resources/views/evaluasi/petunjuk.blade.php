@@ -26,7 +26,6 @@
                 <li>Evaluasi hanya dapat dikerjakan <b>satu kali</b>.</li>
                 <li>Waktu mulai berjalan saat kamu menekan <b>Mulai Evaluasi</b> dan tetap berjalan walaupun halaman ditutup.</li>
                 <li>Jawaban tersimpan otomatis setiap kali kamu memilih.</li>
-                <li>Tandai <b>Ragu-ragu</b> untuk soal yang ingin kamu periksa lagi.</li>
                 <li>Saat waktu habis, jawaban yang sudah tersimpan akan dikirim otomatis.</li>
             </ol>
         @endif
@@ -34,7 +33,7 @@
         <form method="POST" action="{{ route('evaluasi.mulai') }}" style="margin-top:20px">
             @csrf
             <button class="tombol" type="submit">{{ $sedangBerjalan ? '▶ Lanjutkan Evaluasi' : '▶ Mulai Evaluasi' }}</button>
-            <a class="tombol kedua" href="{{ route('beranda') }}">Kembali</a>
+            <a class="tombol kedua" href="{{ route('dashboard') }}">Kembali</a>
         </form>
     </div>
 </div>

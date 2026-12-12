@@ -8,5 +8,4 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-// Nilai otomatis evaluasi yang waktunya habis tetapi belum dikirim siswa
-Schedule::command('evaluasi:selesaikan-kedaluwarsa')->everyMinute();
+// Schedule::command('evaluasi:selesaikan-kedaluwarsa')->everyMinute();

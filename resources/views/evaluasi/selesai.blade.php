@@ -30,7 +30,7 @@
         </p>
         <p style="font-size:.85rem;color:#5d6b5f">Dikirim {{ $percobaan->waktu_selesai->translatedFormat('d F Y, H:i') }}</p>
 
-        <a class="tombol" href="{{ route('beranda') }}">🏠 Kembali ke Beranda</a>
+        <a class="tombol" href="{{ route('dashboard') }}">🏠 Kembali ke Dashboard</a>
     </div>
 </div>
 </body>
