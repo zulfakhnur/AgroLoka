@@ -12,6 +12,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/latihan-soal.css') }}">
+
+    @if($tahap === 'soal')
+        {{-- Waktu habis: halaman dimuat ulang otomatis, lalu server melewati soal ini --}}
+        <meta http-equiv="refresh" content="{{ $sisaWaktu + 1 }};url={{ route('agroloka.soal', $nomor) }}">
+    @endif
 </head>
 <body>
     <main class="stage">
@@ -70,6 +75,21 @@
         @elseif($tahap === 'soal')
 
             <section class="panel pop">
+
+                {{-- Pemberitahuan kalau soal sebelumnya dilewati karena waktu habis --}}
+                @if($dilewati > 0)
+                    <div class="info-waktu">
+                        ⏰ Waktu habis!
+                        {{ $dilewati > 1 ? $dilewati . ' soal dilewati.' : 'Soal sebelumnya dilewati.' }}
+                    </div>
+                @endif
+
+                {{-- Hitung mundur (murni CSS, sisa waktu dihitung server) --}}
+                <div class="waktu" role="timer" style="--sisa: {{ $sisaWaktu }}s">
+                    <div class="waktu-bar"><i style="width: {{ $persenWaktu }}%"></i></div>
+                    <span class="waktu-angka" style="--detik: {{ $sisaWaktu }}"></span>
+                </div>
+
                 <h2 class="tanya">{{ $nomorSoal + 1 }}. {{ $soal['tanya'] }}</h2>
 
                 @if($jenis === 'essay')
@@ -77,6 +97,7 @@
                     {{-- Soal isian singkat: siswa mengetik jawabannya --}}
                     <form method="POST" action="{{ route('agroloka.soal.jawab', $nomor) }}" class="isian-form">
                         @csrf
+                        <input type="hidden" name="nomor_soal" value="{{ $nomorSoal }}">
                         <input type="text" name="jawaban_teks" class="isian" maxlength="100"
                                placeholder="Ketik jawaban singkatmu..." autocomplete="off" autofocus required>
 
@@ -96,6 +117,7 @@
                     {{-- Soal pilihan ganda: siswa mengklik satu pilihan --}}
                     <form method="POST" action="{{ route('agroloka.soal.jawab', $nomor) }}">
                         @csrf
+                        <input type="hidden" name="nomor_soal" value="{{ $nomorSoal }}">
                         <ul class="opsi">
                             @foreach($soal['pilihan'] as $i => $teks)
                                 <li>
@@ -176,6 +198,10 @@
         @else
 
             <section class="panel hasil pop">
+                @if($dilewati > 0)
+                    <div class="info-waktu">⏰ Waktu habis di soal terakhir.</div>
+                @endif
+
                 <div class="kecil">Latihan selesai</div>
                 <h2>{{ $predikat['judul'] }}</h2>
 
@@ -188,6 +214,10 @@
                         <small>{{ $skor }} dari {{ $jumlah }} jawaban benar</small>
                     </div>
                 </div>
+
+                @if($tidakDijawab > 0)
+                    <p class="pesan">⏰ {{ $tidakDijawab }} soal tidak sempat dijawab karena waktu habis.</p>
+                @endif
 
                 <p class="pesan">{{ $predikat['pesan'] }}</p>
                 <p class="pesan">

@@ -10,6 +10,7 @@
    5. Teks dialog dan teks soal
    6. Pilihan jawaban
    6b. Soal isian singkat (essay)
+   6c. Waktu menjawab (hitung mundur)
    7. Kotak pembahasan
    8. Petunjuk kecil
    9. Layar hasil
@@ -373,6 +374,76 @@ body {
 .jawaban-siswa.salah {
   border-color: var(--merah);
   background: #fff4f2;
+}
+
+
+/* =====================================================================
+   6c. WAKTU MENJAWAB (hitung mundur tanpa JavaScript)
+   Sisa waktu dihitung server lalu dikirim lewat HTML:
+     style="--sisa: 42s"   -> lama animasi
+     style="--detik: 42"   -> angka awal
+     style="width: 70%"    -> lebar awal bar
+   ===================================================================== */
+@property --detik {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.waktu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.waktu-bar {
+  flex: 1;
+  height: 12px;
+  border-radius: 99px;
+  background: #dcead8;
+  overflow: hidden;
+}
+
+.waktu-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background-color: var(--pill-2);
+  animation: waktu-susut var(--sisa) linear forwards;
+}
+
+.waktu-angka {
+  min-width: 3.8em;
+  text-align: right;
+  color: #12341c;
+  font: 800 .95rem var(--font-isi);
+  font-variant-numeric: tabular-nums;
+  counter-reset: detik var(--detik);
+  animation: waktu-hitung var(--sisa) linear forwards;
+}
+
+.waktu-angka::after {
+  content: counter(detik) " dtk";
+}
+
+@keyframes waktu-susut {
+  to { width: 0; background-color: var(--merah); }
+}
+
+@keyframes waktu-hitung {
+  to { --detik: 0; }
+}
+
+/* pemberitahuan: soal dilewati karena waktu habis */
+.info-waktu {
+  margin-bottom: 12px;
+  padding: 8px 14px;
+  border: 3px solid #f0a030;
+  border-radius: 14px;
+  background: #fff6e0;
+  color: #7a4b00;
+  font: 700 .9rem var(--font-isi);
 }
 
 
@@ -787,6 +858,21 @@ body {
     font-size: .8rem;
   }
 
+  .waktu {
+    margin-bottom: 6px;
+  }
+
+  .waktu-bar {
+    height: 8px;
+  }
+
+  .info-waktu {
+    margin-bottom: 6px;
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: .8rem;
+  }
+
   .isian-form {
     margin-top: 8px;
   }
@@ -845,5 +931,11 @@ body {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+  }
+
+  /* hitung mundur bukan hiasan: tetap berjalan sesuai sisa waktu */
+  .waktu-bar i,
+  .waktu-angka {
+    animation-duration: var(--sisa) !important;
   }
 }

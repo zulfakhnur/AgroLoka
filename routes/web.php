@@ -84,6 +84,10 @@ Route::middleware('auth')->group(function () {
         return view('simulasi.rencana-jalur');
     })->name('simulasi.rencana-jalur');
 
+    Route::get('/simulasi/pola-pengolahan', function () {
+    return view('simulasi.pola-pengolahan');
+    })->name('simulasi.pola-pengolahan');
+
     Route::get('/evaluasi', [EvaluasiController::class, 'index'])->name('evaluasi.index');
     Route::post('/evaluasi/mulai', [EvaluasiController::class, 'mulai'])->name('evaluasi.mulai');
     Route::get('/evaluasi/{percobaan}', [EvaluasiController::class, 'kerjakan'])->name('evaluasi.kerjakan');

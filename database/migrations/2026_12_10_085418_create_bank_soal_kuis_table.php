@@ -14,8 +14,10 @@ return new class extends Migration
             $table->string('bab', 2);
             $table->unsignedInteger('nomor_soal');
             $table->text('pertanyaan');
-            $table->json('pilihan');
-            $table->unsignedTinyInteger('jawaban_benar');
+            $table->json('pilihan')->nullable();
+            $table->tinyInteger('jawaban_benar')->nullable();
+            $table->text('jawaban_essay')->nullable();
+            $table->json('kata_kunci')->nullable();
             $table->text('pembahasan')->nullable();
             $table->timestamps();
 
@@ -28,8 +30,18 @@ return new class extends Migration
                     'bab' => str_pad($bab, 2, '0', STR_PAD_LEFT),
                     'nomor_soal' => $index + 1,
                     'pertanyaan' => $soal['tanya'],
-                    'pilihan' => json_encode($soal['pilihan']),
-                    'jawaban_benar' => $soal['jawaban'],
+                    'pilihan' => isset($soal['pilihan'])
+                        ? json_encode($soal['pilihan'])
+                        : null,
+                    'jawaban_benar' => $soal['jenis'] === 'pilihan_ganda'
+                        ? $soal['jawaban']
+                        : null,
+                    'jawaban_essay' => $soal['jenis'] === 'essay'
+                        ? $soal['kunci']
+                        : null,
+                    'kata_kunci' => isset($soal['kata_kunci'])
+                        ? json_encode($soal['kata_kunci'])
+                        : null,
                     'pembahasan' => $soal['pembahasan'] ?? null,
                     'created_at' => now(),
                     'updated_at' => now(),

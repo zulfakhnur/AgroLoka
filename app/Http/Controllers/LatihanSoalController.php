@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\HasilKuis;
 use App\Support\SesiLatihan;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 class LatihanSoalController extends Controller
 {
@@ -38,6 +40,14 @@ class LatihanSoalController extends Controller
             ]);
         }
 
+        // soal yang waktunya habis dilewati otomatis (+ yang dilewati saat siswa mengirim jawaban)
+        $dilewati = $sesi->perbaruiWaktu() + (int) $request->session()->get('dilewati', 0);
+
+        // latihan selesai (selesai biasa atau waktu soal terakhir habis): simpan nilai sekali saja
+        if ($sesi->tahap() === 'hasil' && ! $sesi->sudahTersimpan()) {
+            $this->simpanHasil($request, $sesi, $nomor);
+        }
+
         return view('latihan.soal', [
             'tahap'        => $sesi->tahap(),
             'nomor'        => $nomor,
@@ -52,6 +62,10 @@ class LatihanSoalController extends Controller
             'skor'         => $sesi->skor(),
             'persen'       => $sesi->persen(),
             'predikat'     => $sesi->predikat(),
+            'sisaWaktu'    => $sesi->sisaWaktu(),        // detik
+            'persenWaktu'  => $sesi->persenWaktu(),      // untuk lebar bar
+            'dilewati'     => $dilewati,                 // soal yang baru saja dilewati karena waktu habis
+            'tidakDijawab' => $sesi->tidakDijawab(),
         ]);
     }
 
@@ -66,6 +80,20 @@ class LatihanSoalController extends Controller
         $sesi = $this->buatSesi($request, $nomor, $data);
 
         if ($sesi->ada()) {
+            $dilewati = $sesi->perbaruiWaktu();
+
+            // jawaban untuk soal yang sudah lewat (waktu habis) diabaikan
+            $masihSoalIni = $sesi->tahap() === 'soal'
+                && (int) $request->input('nomor_soal') === $sesi->nomorSoal();
+
+            if ($dilewati > 0) {
+                $request->session()->flash('dilewati', $dilewati);   // diberitahukan di halaman berikutnya
+            }
+
+            if (! $masihSoalIni) {
+                return redirect()->route('agroloka.soal', $nomor);
+            }
+
             if ($sesi->jenisSoal() === 'essay') {
                 $request->validate(
                     ['jawaban_teks' => ['required', 'string', 'max:100']],
@@ -105,6 +133,40 @@ class LatihanSoalController extends Controller
     }
 
     /* ---------- Alat bantu ---------- */
+
+    /**
+     * Menyimpan nilai ke tabel hasil_kuis. Tabel inilah yang dibaca dashboard guru
+     * dan tombol "Ekspor Nilai" (CSV yang dibuka di Excel).
+     * Satu percobaan = satu baris. Kode percobaan yang unik mencegah baris ganda
+     * walaupun halaman hasil di-refresh.
+     */
+    private function simpanHasil(Request $request, SesiLatihan $sesi, string $nomor): void
+    {
+        $user = $request->user();
+
+        if (! $user->isSiswa()) {
+            return;   // hanya nilai siswa yang direkap
+        }
+
+        try {
+            HasilKuis::firstOrCreate(
+                ['kode_percobaan' => $sesi->kode()],
+                [
+                    'user_id'       => $user->id,
+                    'bab'           => $nomor,
+                    'jumlah_benar'  => $sesi->skor(),
+                    'jumlah_soal'   => $sesi->jumlahSoal(),
+                    'nilai'         => round($sesi->skor() / $sesi->jumlahSoal() * 100, 2),
+                    'waktu_mulai'   => $sesi->waktuMulai() ? Carbon::createFromTimestamp($sesi->waktuMulai()) : null,
+                    'waktu_selesai' => $sesi->waktuSelesai() ? Carbon::createFromTimestamp($sesi->waktuSelesai()) : now(),
+                ]
+            );
+
+            $sesi->tandaiTersimpan();
+        } catch (\Throwable $e) {
+            report($e);   // gagal menyimpan (misalnya tabel belum ada) tidak boleh merusak halaman hasil
+        }
+    }
 
     /** Mengambil data sub bab dari config. Nomor di luar 01-05 menghasilkan 404. */
     private function ambilData(string $nomor): array
