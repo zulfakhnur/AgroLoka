@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ProgresPembelajaran extends Model
 {
@@ -24,9 +23,4 @@ class ProgresPembelajaran extends Model
         'simulasi_selesai' => 'datetime',
         'kuis_selesai' => 'datetime',
     ];
-
-    public function user(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
-    }
 }
