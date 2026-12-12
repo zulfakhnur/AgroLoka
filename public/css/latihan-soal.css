@@ -9,6 +9,7 @@
    4. Kotak dialog (panel)
    5. Teks dialog dan teks soal
    6. Pilihan jawaban
+   6b. Soal isian singkat (essay)
    7. Kotak pembahasan
    8. Petunjuk kecil
    9. Layar hasil
@@ -301,6 +302,81 @@ body {
 
 
 /* =====================================================================
+   6b. SOAL ISIAN SINGKAT (essay)
+   ===================================================================== */
+.isian-form {
+  margin-top: 18px;
+}
+
+/* kotak tempat siswa mengetik jawaban */
+.isian {
+  width: 100%;
+  padding: 14px 18px;
+  border: 3px solid var(--pill-2);
+  border-radius: 18px;
+  background: #f3fff1;
+  color: var(--teks);
+  font: 500 clamp(1rem, 1.6vw, 1.15rem) / 1.3 var(--font-isi);
+}
+
+.isian::placeholder {
+  color: #6b7f6f;
+}
+
+.isian:focus {
+  border-color: var(--hijau);
+  outline: 4px solid #ffe36b;
+  outline-offset: 2px;
+}
+
+/* pesan kalau jawaban dikosongkan */
+.galat {
+  margin-top: 8px;
+  color: var(--merah);
+  font: 700 .88rem var(--font-isi);
+}
+
+/* setelah menjawab: kotak yang menampilkan jawaban siswa dan kunci */
+.jawaban-siswa {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 18px;
+  padding: 14px 18px;
+  border: 3px solid var(--pill-2);
+  border-radius: 18px;
+  background: #f3fff1;
+}
+
+.jawaban-siswa .label {
+  color: #4a5d4e;
+  font: 700 .78rem var(--font-isi);
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+.jawaban-siswa strong {
+  margin-bottom: 6px;
+  color: #12341c;
+  font: 800 1.15rem var(--font-isi);
+}
+
+.jawaban-siswa strong:last-child {
+  margin-bottom: 0;
+}
+
+.jawaban-siswa.benar {
+  border-color: #1b8f2c;
+  background: #e6f7e4;
+}
+
+.jawaban-siswa.salah {
+  border-color: var(--merah);
+  background: #fff4f2;
+}
+
+
+/* =====================================================================
    7. KOTAK PEMBAHASAN
    ===================================================================== */
 .umpan {
@@ -500,7 +576,8 @@ body {
     font-size: .95rem;
   }
 
-  .opt {
+  .opt,
+  .isian {
     min-height: 52px;
   }
 }
@@ -708,6 +785,23 @@ body {
     padding: 8px 12px;
     border-radius: 14px;
     font-size: .8rem;
+  }
+
+  .isian-form {
+    margin-top: 8px;
+  }
+
+  .isian {
+    min-height: 0;
+    padding: 8px 12px;
+    border-radius: 14px;
+    font-size: .85rem;
+  }
+
+  .jawaban-siswa {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 14px;
   }
 
   .hint {

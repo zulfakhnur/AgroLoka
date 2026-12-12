@@ -10,6 +10,10 @@ use Illuminate\Contracts\Session\Session;
  * Mengatur kemajuan latihan satu siswa untuk SATU sub bab.
  * Kemajuan disimpan di session Laravel, jadi tidak hilang saat halaman dimuat ulang.
  *
+ * Ada dua jenis soal (lihat config/agroloka_soal.php):
+ *   pilihan_ganda -> siswa memilih satu dari 4 pilihan (jawaban disimpan sebagai ANGKA 0-3)
+ *   essay         -> siswa mengetik jawaban singkat (jawaban disimpan sebagai TEKS)
+ *
  * Tahap latihan:
  *   sapaan  -> sapaan Pak Tani, belum ada soal
  *   soal    -> soal tampil, menunggu jawaban
@@ -37,7 +41,7 @@ class SesiLatihan
         $this->simpan([
             'tahap'   => 'sapaan',
             'nomor'   => 0,        // soal yang sedang tampil (mulai dari 0)
-            'jawaban' => [],       // pilihan siswa per soal
+            'jawaban' => [],       // jawaban siswa per soal (angka atau teks)
         ]);
     }
 
@@ -72,21 +76,27 @@ class SesiLatihan
         return $this->nomorSoal() === $this->jumlahSoal() - 1;
     }
 
-    /** Pilihan siswa di soal sekarang (null kalau belum menjawab). */
-    public function pilihanSiswa(): ?int
+    /** Jenis soal sekarang: 'pilihan_ganda' atau 'essay'. */
+    public function jenisSoal(): string
+    {
+        return $this->soalSekarang()['jenis'] ?? 'pilihan_ganda';
+    }
+
+    /** Jawaban siswa di soal sekarang: angka (pilihan ganda), teks (essay), atau null. */
+    public function jawabanSiswa(): int|string|null
     {
         return $this->ambil()['jawaban'][$this->nomorSoal()] ?? null;
     }
 
     public function jawabanBenar(): bool
     {
-        return $this->pilihanSiswa() === $this->soalSekarang()['jawaban'];
+        return $this->periksa($this->soalSekarang(), $this->jawabanSiswa());
     }
 
     /* ---------- Aksi siswa ---------- */
 
     /** Mencatat jawaban. Hanya bisa sekali per soal. */
-    public function catatJawaban(int $pilihan): void
+    public function catatJawaban(int|string $jawaban): void
     {
         $status = $this->ambil();
 
@@ -94,7 +104,7 @@ class SesiLatihan
             return;   // sudah dijawab atau bukan saatnya menjawab
         }
 
-        $status['jawaban'][$status['nomor']] = $pilihan;
+        $status['jawaban'][$status['nomor']] = $jawaban;
         $status['tahap'] = 'dijawab';
 
         $this->simpan($status);
@@ -123,6 +133,59 @@ class SesiLatihan
         $this->simpan($status);
     }
 
+    /* ---------- Memeriksa jawaban ---------- */
+
+    /** Apakah jawaban siswa benar untuk soal ini? (berlaku untuk kedua jenis soal) */
+    private function periksa(array $soal, int|string|null $jawaban): bool
+    {
+        if ($jawaban === null) {
+            return false;
+        }
+
+        if (($soal['jenis'] ?? 'pilihan_ganda') === 'essay') {
+            return $this->periksaEssay($soal, (string) $jawaban);
+        }
+
+        return $jawaban === $soal['jawaban'];   // pilihan ganda: bandingkan nomor pilihan
+    }
+
+    /**
+     * Essay dianggap BENAR bila jawaban memuat SALAH SATU kata di 'kata_kunci'.
+     * Huruf besar/kecil dan spasi berlebih diabaikan.
+     * Kata kunci berupa angka dicocokkan utuh, jadi "30" tidak cocok dengan "130".
+     */
+    private function periksaEssay(array $soal, string $jawaban): bool
+    {
+        $jawaban = $this->rapikan($jawaban);
+
+        foreach ($soal['kata_kunci'] ?? [] as $kata) {
+            $kata = $this->rapikan((string) $kata);
+
+            if ($kata === '') {
+                continue;
+            }
+
+            if (ctype_digit(str_replace('.', '', $kata))) {
+                // kata kunci angka: tidak boleh menempel dengan angka lain
+                $pola = '/(?<!\p{N})' . preg_quote($kata, '/') . '(?!\p{N})/u';
+
+                if (preg_match($pola, $jawaban) === 1) {
+                    return true;
+                }
+            } elseif (str_contains($jawaban, $kata)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /** Huruf kecil dan spasi ganda dirapikan, supaya "  Gulma " sama dengan "gulma". */
+    private function rapikan(string $teks): string
+    {
+        return trim(preg_replace('/\s+/u', ' ', mb_strtolower($teks)));
+    }
+
     /* ---------- Nilai ---------- */
 
     /** Jumlah jawaban yang benar. */
@@ -130,8 +193,8 @@ class SesiLatihan
     {
         $skor = 0;
 
-        foreach ($this->ambil()['jawaban'] as $nomor => $pilihan) {
-            if ($pilihan === $this->daftarSoal[$nomor]['jawaban']) {
+        foreach ($this->ambil()['jawaban'] as $nomor => $jawaban) {
+            if ($this->periksa($this->daftarSoal[$nomor], $jawaban)) {
                 $skor++;
             }
         }
@@ -139,7 +202,7 @@ class SesiLatihan
         return $skor;
     }
 
-    /** Nilai dalam persen, contoh: 4 benar dari 5 soal = 80. */
+    /** Nilai dalam persen, contoh: 16 benar dari 20 soal = 80. */
     public function persen(): int
     {
         return (int) round($this->skor() / $this->jumlahSoal() * 100);

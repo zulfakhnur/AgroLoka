@@ -45,7 +45,8 @@ class LatihanSoalController extends Controller
             'jumlah'       => $sesi->jumlahSoal(),
             'nomorSoal'    => $sesi->nomorSoal(),
             'soal'         => $sesi->soalSekarang(),
-            'pilihanSiswa' => $sesi->pilihanSiswa(),
+            'jenis'        => $sesi->jenisSoal(),        // pilihan_ganda atau essay
+            'jawabanSiswa' => $sesi->jawabanSiswa(),     // angka (pilihan ganda) atau teks (essay)
             'benar'        => $sesi->jawabanBenar(),
             'terakhir'     => $sesi->adalahSoalTerakhir(),
             'skor'         => $sesi->skor(),
@@ -54,20 +55,37 @@ class LatihanSoalController extends Controller
         ]);
     }
 
-    /** Siswa mengklik salah satu pilihan jawaban. */
+    /**
+     * Siswa mengirim jawaban.
+     * Pilihan ganda: mengklik salah satu pilihan (field "pilihan").
+     * Essay: mengetik jawaban singkat (field "jawaban_teks").
+     */
     public function jawab(Request $request, string $nomor)
     {
         [$nomor, $data] = $this->ambilData($nomor);
         $sesi = $this->buatSesi($request, $nomor, $data);
 
         if ($sesi->ada()) {
-            $batas = count($sesi->soalSekarang()['pilihan']) - 1;
+            if ($sesi->jenisSoal() === 'essay') {
+                $request->validate(
+                    ['jawaban_teks' => ['required', 'string', 'max:100']],
+                    [
+                        'jawaban_teks.required' => 'Ketik jawabanmu dulu ya.',
+                        'jawaban_teks.max'      => 'Jawaban terlalu panjang (maksimal 100 huruf).',
+                    ]
+                );
 
-            $request->validate([
-                'pilihan' => ['required', 'integer', 'between:0,' . $batas],
-            ]);
+                $sesi->catatJawaban($request->input('jawaban_teks'));
 
-            $sesi->catatJawaban((int) $request->input('pilihan'));
+            } else {
+                $batas = count($sesi->soalSekarang()['pilihan']) - 1;
+
+                $request->validate([
+                    'pilihan' => ['required', 'integer', 'between:0,' . $batas],
+                ]);
+
+                $sesi->catatJawaban((int) $request->input('pilihan'));
+            }
         }
 
         return redirect()->route('agroloka.soal', $nomor);

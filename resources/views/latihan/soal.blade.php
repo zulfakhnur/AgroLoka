@@ -72,21 +72,45 @@
             <section class="panel pop">
                 <h2 class="tanya">{{ $nomorSoal + 1 }}. {{ $soal['tanya'] }}</h2>
 
-                <form method="POST" action="{{ route('agroloka.soal.jawab', $nomor) }}">
-                    @csrf
-                    <ul class="opsi">
-                        @foreach($soal['pilihan'] as $i => $teks)
-                            <li>
-                                <button type="submit" name="pilihan" value="{{ $i }}" class="opt">
-                                    <span class="huruf"><span>{{ $huruf[$i] }}</span></span>
-                                    <span class="lbl">{{ $teks }}</span>
-                                </button>
-                            </li>
-                        @endforeach
-                    </ul>
-                </form>
+                @if($jenis === 'essay')
 
-                <div class="hint">Klik salah satu jawaban</div>
+                    {{-- Soal isian singkat: siswa mengetik jawabannya --}}
+                    <form method="POST" action="{{ route('agroloka.soal.jawab', $nomor) }}" class="isian-form">
+                        @csrf
+                        <input type="text" name="jawaban_teks" class="isian" maxlength="100"
+                               placeholder="Ketik jawaban singkatmu..." autocomplete="off" autofocus required>
+
+                        @error('jawaban_teks')
+                            <div class="galat">{{ $message }}</div>
+                        @enderror
+
+                        <div class="aksi">
+                            <button type="submit" class="btn">Kirim jawaban ▶</button>
+                        </div>
+                    </form>
+
+                    <div class="hint">Isian singkat: ketik jawabanmu, lalu tekan Enter</div>
+
+                @else
+
+                    {{-- Soal pilihan ganda: siswa mengklik satu pilihan --}}
+                    <form method="POST" action="{{ route('agroloka.soal.jawab', $nomor) }}">
+                        @csrf
+                        <ul class="opsi">
+                            @foreach($soal['pilihan'] as $i => $teks)
+                                <li>
+                                    <button type="submit" name="pilihan" value="{{ $i }}" class="opt">
+                                        <span class="huruf"><span>{{ $huruf[$i] }}</span></span>
+                                        <span class="lbl">{{ $teks }}</span>
+                                    </button>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </form>
+
+                    <div class="hint">Klik salah satu jawaban</div>
+
+                @endif
             </section>
 
 
@@ -96,21 +120,42 @@
             <section class="panel">
                 <h2 class="tanya">{{ $nomorSoal + 1 }}. {{ $soal['tanya'] }}</h2>
 
-                <ul class="opsi">
-                    @foreach($soal['pilihan'] as $i => $teks)
-                        <li>
-                            <button type="button" disabled
-                                    class="opt {{ $i === $soal['jawaban'] ? 'benar' : ($i === $pilihanSiswa ? 'salah' : 'redup') }}">
-                                <span class="huruf"><span>{{ $huruf[$i] }}</span></span>
-                                <span class="lbl">{{ $teks }}</span>
-                            </button>
-                        </li>
-                    @endforeach
-                </ul>
+                @if($jenis === 'essay')
+
+                    {{-- Soal isian singkat: tampilkan jawaban siswa (dan kunci kalau salah) --}}
+                    <div class="jawaban-siswa {{ $benar ? 'benar' : 'salah' }}">
+                        <span class="label">Jawabanmu</span>
+                        <strong>{{ $jawabanSiswa }}</strong>
+
+                        @unless($benar)
+                            <span class="label">Kunci jawaban</span>
+                            <strong>{{ $soal['kunci'] ?? '' }}</strong>
+                        @endunless
+                    </div>
+
+                @else
+
+                    {{-- Soal pilihan ganda: warnai pilihan --}}
+                    <ul class="opsi">
+                        @foreach($soal['pilihan'] as $i => $teks)
+                            <li>
+                                <button type="button" disabled
+                                        class="opt {{ $i === $soal['jawaban'] ? 'benar' : ($i === $jawabanSiswa ? 'salah' : 'redup') }}">
+                                    <span class="huruf"><span>{{ $huruf[$i] }}</span></span>
+                                    <span class="lbl">{{ $teks }}</span>
+                                </button>
+                            </li>
+                        @endforeach
+                    </ul>
+
+                @endif
 
                 <div class="umpan tampil {{ $benar ? '' : 'salah' }}">
                     @if($benar)
                         Tepat sekali! Pengetahuanmu tentang lahan keren banget. {{ $soal['pembahasan'] }}
+                    @elseif($jenis === 'essay')
+                        Wah, belum tepat. {{ $soal['pembahasan'] }}
+                        Jangan menyerah, ayo coba lagi!
                     @else
                         Wah, belum tepat. Jawaban yang benar adalah {{ $huruf[$soal['jawaban']] }}
                         ({{ $soal['pilihan'][$soal['jawaban']] }}). {{ $soal['pembahasan'] }}
