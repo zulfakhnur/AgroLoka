@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Evaluasi Terkirim | AgroLoka</title>
-    @include('evaluasi._gaya')
+    <link rel="stylesheet" href="{{ asset('css/evaluasi.css') }}?v={{ filemtime(public_path('css/evaluasi.css')) }}">
 </head>
 <body>
 @php $lulus = $percobaan->nilai >= $percobaan->evaluasi->batas_lulus; @endphp
