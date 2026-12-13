@@ -626,10 +626,22 @@
             <p>Pantau nilai dan hasil kuis siswa.</p>
         </a>
 
+        <a href="{{ route('guru.nilai.ekspor') }}" class="quick-card">
+            <span>📊</span>
+            <h4>Rekap Semua Nilai</h4>
+            <p>Unduh Excel: rekap per siswa, evaluasi, dan latihan.</p>
+        </a>
+
         <a href="{{ route('guru.evaluasi.ekspor') }}" class="quick-card">
             <span>🎯</span>
             <h4>Nilai Evaluasi</h4>
-            <p>Unduh nilai evaluasi siswa (CSV).</p>
+            <p>Unduh nilai evaluasi siswa (Excel).</p>
+        </a>
+
+        <a href="{{ route('guru.latihan.ekspor') }}" class="quick-card">
+            <span>📝</span>
+            <h4>Nilai Latihan</h4>
+            <p>Unduh nilai latihan semua sub bab (Excel).</p>
         </a>
 
     </section>

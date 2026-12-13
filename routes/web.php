@@ -8,6 +8,7 @@ use App\Http\Controllers\MateriController;
 use App\Http\Controllers\LatihanSoalController;
 use App\Http\Controllers\EvaluasiController;
 use App\Http\Controllers\ProgresPembelajaranController;
+use App\Http\Controllers\NilaiExportController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -30,8 +31,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/guru', [GuruController::class, 'index'])
         ->name('guru.dashboard');
 
-    Route::get('/guru/evaluasi/ekspor', [EvaluasiController::class, 'ekspor'])
+    Route::get('/guru/evaluasi/ekspor', [NilaiExportController::class, 'evaluasi'])
         ->name('guru.evaluasi.ekspor');
+    Route::get('/guru/latihan/ekspor', [NilaiExportController::class, 'latihan'])
+        ->name('guru.latihan.ekspor');
+    Route::get('/guru/nilai/ekspor', [NilaiExportController::class, 'semua'])
+        ->name('guru.nilai.ekspor');
 
     Route::post('/progres/{slug}/{tahap}', [ProgresPembelajaranController::class, 'tandai'])
         ->whereIn('slug', [
