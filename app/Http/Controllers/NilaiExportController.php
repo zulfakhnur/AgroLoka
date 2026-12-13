@@ -11,11 +11,8 @@ use OpenSpout\Common\Entity\Style\Color;
 use OpenSpout\Common\Entity\Style\Style;
 use Spatie\SimpleExcel\SimpleExcelWriter;
 
-
 class NilaiExportController extends Controller
 {
-    /* ---------- Tiga tombol di dashboard guru ---------- */
-
     public function evaluasi(Request $request)
     {
         $this->pastikanGuru($request);
@@ -44,23 +41,24 @@ class NilaiExportController extends Controller
 
         $penulis = $this->buatPenulis('rekap-nilai-agroloka');
         $this->isiSheet($penulis, 'Rekap per Siswa', $this->barisRekap());
+
         $penulis->addNewSheetAndMakeItCurrent();
         $this->isiSheet($penulis, 'Evaluasi', $this->barisEvaluasi());
+
         $penulis->addNewSheetAndMakeItCurrent();
         $this->isiSheet($penulis, 'Latihan', $this->barisLatihan());
 
         return $penulis->toBrowser();
     }
 
-
-    /* ---------- Data tiap sheet (kunci array = judul kolom) ---------- */
-
     private function barisEvaluasi(): array
     {
         $baris = [];
 
         $data = PercobaanEvaluasi::with('user', 'evaluasi')
-            ->whereNotNull('waktu_selesai')->orderBy('waktu_selesai')->get();
+            ->whereNotNull('waktu_selesai')
+            ->orderBy('waktu_selesai')
+            ->get();
 
         foreach ($data as $i => $p) {
             $baris[] = [
@@ -68,10 +66,12 @@ class NilaiExportController extends Controller
                 'Nama' => $p->user->name,
                 'Email' => $p->user->email,
                 'Evaluasi' => $p->evaluasi->judul ?? '-',
-                'Nilai' => (float) $p->nilai,            // angka, bukan teks
+                'Nilai' => (float) $p->nilai,
                 'Benar' => $p->jumlah_benar,
                 'Jumlah Soal' => $p->jumlah_soal,
-                'Status' => $p->nilai >= ($p->evaluasi->batas_lulus ?? 70) ? 'Lulus' : 'Belum lulus',
+                'Status' => $p->nilai >= ($p->evaluasi->batas_lulus ?? 70)
+                    ? 'Lulus'
+                    : 'Belum lulus',
                 'Mulai' => $p->waktu_mulai?->format('d-m-Y H:i'),
                 'Selesai' => $p->waktu_selesai?->format('d-m-Y H:i'),
                 'Durasi (menit)' => round($p->durasi_detik / 60, 1),
@@ -85,7 +85,10 @@ class NilaiExportController extends Controller
     {
         $baris = [];
 
-        $data = HasilKuis::with('user')->orderBy('bab')->orderBy('waktu_selesai')->get();
+        $data = HasilKuis::with('user')
+            ->orderBy('bab')
+            ->orderBy('waktu_selesai')
+            ->get();
 
         foreach ($data as $i => $h) {
             $durasi = ($h->waktu_mulai && $h->waktu_selesai)
@@ -110,58 +113,81 @@ class NilaiExportController extends Controller
         return $baris;
     }
 
-    /** Satu baris per siswa: nilai terbaik tiap latihan, rata-rata latihan, nilai evaluasi */
     private function barisRekap(): array
     {
-        $latihan = HasilKuis::select('user_id', 'bab', DB::raw('MAX(nilai) as terbaik'))
-            ->groupBy('user_id', 'bab')->get()->groupBy('user_id');
+        $latihan = HasilKuis::select(
+            'user_id',
+            'bab',
+            DB::raw('MAX(nilai) as terbaik')
+        )
+            ->groupBy('user_id', 'bab')
+            ->get()
+            ->groupBy('user_id');
 
-        $evaluasi = PercobaanEvaluasi::whereNotNull('waktu_selesai')->get()->groupBy('user_id');
+        $evaluasi = PercobaanEvaluasi::whereNotNull('waktu_selesai')
+            ->get()
+            ->groupBy('user_id');
 
         $baris = [];
-        foreach (User::where('role', 'siswa')->orderBy('name')->get() as $i => $siswa) {
-            $nilai = ($latihan[$siswa->id] ?? collect())->pluck('terbaik', 'bab');
 
-            $baris_siswa = ['No' => $i + 1, 'Nama' => $siswa->name, 'Email' => $siswa->email];
+        foreach (User::where('role', 'siswa')->orderBy('name')->get() as $i => $siswa) {
+            $nilai = ($latihan[$siswa->id] ?? collect())
+                ->pluck('terbaik', 'bab');
+
+            $barisSiswa = [
+                'No' => $i + 1,
+                'Nama' => $siswa->name,
+                'Email' => $siswa->email,
+            ];
+
             $terisi = [];
 
             foreach (['01', '02', '03', '04', '05'] as $bab) {
-                $n = isset($nilai[$bab]) ? (float) $nilai[$bab] : null;
-                $baris_siswa['Latihan ' . (int) $bab] = $n;
+                $n = isset($nilai[$bab])
+                    ? (float) $nilai[$bab]
+                    : null;
+
+                $barisSiswa['Latihan ' . (int) $bab] = $n;
+
                 if ($n !== null) {
                     $terisi[] = $n;
                 }
             }
 
-            $baris_siswa['Rata-rata Latihan'] = $terisi ? round(array_sum($terisi) / count($terisi), 2) : null;
-            $baris_siswa['Nilai Evaluasi'] = isset($evaluasi[$siswa->id]) ? (float) $evaluasi[$siswa->id]->max('nilai') : null;
+            $barisSiswa['Rata-rata Latihan'] = $terisi
+                ? round(array_sum($terisi) / count($terisi), 2)
+                : null;
 
-            $baris[] = $baris_siswa;
+            $barisSiswa['Nilai Evaluasi'] = isset($evaluasi[$siswa->id])
+                ? (float) $evaluasi[$siswa->id]->max('nilai')
+                : null;
+
+            $baris[] = $barisSiswa;
         }
 
         return $baris;
     }
 
-
-    /* ---------- Bantuan ---------- */
-
-        private function buatPenulis(string $dasarNama): SimpleExcelWriter
-        {
-            $gayaJudul = (new Style())
-                ->setFontBold()
-                ->setFontColor(Color::WHITE)
-                ->setBackgroundColor('285C3A');   // hijau AgroLoka
-
-            return SimpleExcelWriter::streamDownload($dasarNama . '-' . now()->format('Y-m-d') . '.xlsx')
-                ->setHeaderStyle($gayaJudul);
-        }
-
-    private function isiSheet(SimpleExcelWriter $penulis, string $namaSheet, array $baris): void
+    private function buatPenulis(string $dasarNama): SimpleExcelWriter
     {
+        $gayaJudul = (new Style())
+            ->withFontBold(true)
+            ->withFontColor(Color::WHITE)
+            ->withBackgroundColor('285C3A');
+
+        return SimpleExcelWriter::streamDownload(
+            $dasarNama . '-' . now()->format('Y-m-d') . '.xlsx'
+        )->setHeaderStyle($gayaJudul);
+    }
+
+    private function isiSheet(
+        SimpleExcelWriter $penulis,
+        string $namaSheet,
+        array $baris
+    ): void {
         $penulis->nameCurrentSheet($namaSheet);
 
         if ($baris === []) {
-            // Sheet kosong tetap diberi judul kolom agar tidak membingungkan
             $penulis->addRow(['Belum ada data' => '']);
             return;
         }
@@ -171,10 +197,13 @@ class NilaiExportController extends Controller
 
     private function pastikanGuru(Request $request): void
     {
-        abort_unless($request->user()->isGuru(), 403, 'Anda tidak memiliki akses sebagai guru.');
+        abort_unless(
+            $request->user()->isGuru(),
+            403,
+            'Anda tidak memiliki akses sebagai guru.'
+        );
     }
 
-    /** Percobaan evaluasi yang waktunya habis (siswa menutup browser) dinilai dulu sebelum diekspor */
     private function nilaiYangKedaluwarsa(): void
     {
         foreach (PercobaanEvaluasi::kedaluwarsa()->get() as $p) {

@@ -484,60 +484,7 @@
 
 <body>
 
-<aside class="sidebar">
-
-    <div class="brand">
-        <div class="brand-icon">🌱</div>
-        <div>
-            <h2>AgroLoka</h2>
-            <small>Panel Pengelolaan Guru</small>
-        </div>
-    </div>
-
-    <div class="profile">
-        <div class="avatar">
-            {{ strtoupper(substr($guru->name, 0, 1)) }}
-        </div>
-        <div>
-            <strong>{{ $guru->name }}</strong>
-            <small>Administrator Guru</small>
-        </div>
-    </div>
-
-    <div class="menu-label">MENU UTAMA</div>
-
-    <nav class="menu">
-        <a href="#dashboard" class="active">
-            <span class="menu-icon">📊</span>
-            Dashboard Guru
-        </a>
-
-        <a href="#siswa">
-            <span class="menu-icon">👥</span>
-            Data Siswa
-        </a>
-
-        <a href="#pengelolaan">
-            <span class="menu-icon">📝</span>
-            Pengelolaan Kuis
-        </a>
-
-        <a href="#hasil">
-            <span class="menu-icon">📈</span>
-            Hasil Belajar
-        </a>
-    </nav>
-
-    <div class="menu-label">AKUN</div>
-
-    <div class="logout">
-        <form action="{{ route('keluar') }}" method="POST">
-            @csrf
-            <button type="submit">🚪 Keluar dari Akun</button>
-        </form>
-    </div>
-
-</aside>
+@include('dashboard.partials.sidebar')
 
 <main class="main" id="dashboard">
 
@@ -608,7 +555,7 @@
 
     <section class="quick-grid">
 
-        <a href="#siswa" class="quick-card">
+        <a href="{{ route('guru.siswa') }}" class="quick-card">
             <span>👥</span>
             <h4>Data Siswa</h4>
             <p>Lihat daftar akun siswa terdaftar.</p>
@@ -648,7 +595,7 @@
 
     <section class="content-grid">
 
-        <div class="panel" id="siswa">
+        <div class="panel" id="data-siswa-lama">
             <h3>👥 Siswa Terbaru</h3>
 
             @forelse ($siswaTerbaru as $siswa)
@@ -694,6 +641,7 @@
 
     </section>
 
+    <livewire:guru.data-siswa />
     <div class="footer">
         © {{ date('Y') }} AgroLoka — Panel Pengelolaan Guru
     </div>

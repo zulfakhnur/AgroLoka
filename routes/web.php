@@ -15,28 +15,64 @@ Route::get('/', function () {
 })->name('beranda');
 
 Route::middleware('guest')->group(function () {
-    Route::get('/daftar', [AuthController::class, 'daftar'])->name('daftar');
-    Route::post('/daftar', [AuthController::class, 'prosesDaftar'])->name('daftar.proses');
-    Route::get('/masuk', [AuthController::class, 'masuk'])->name('masuk');
-    Route::post('/masuk', [AuthController::class, 'prosesMasuk'])->name('masuk.proses');
+    Route::get('/daftar', [AuthController::class, 'daftar'])
+        ->name('daftar');
+
+    Route::post('/daftar', [AuthController::class, 'prosesDaftar'])
+        ->name('daftar.proses');
+
+    Route::get('/masuk', [AuthController::class, 'masuk'])
+        ->name('masuk');
+
+    Route::post('/masuk', [AuthController::class, 'prosesMasuk'])
+        ->name('masuk.proses');
 });
 
 Route::middleware('auth')->group(function () {
 
-    Route::post('/keluar', [AuthController::class, 'keluar'])->name('keluar');
+    Route::post('/keluar', [AuthController::class, 'keluar'])
+        ->name('keluar');
 
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
 
+    /*
+    |--------------------------------------------------------------------------
+    | DASHBOARD GURU
+    |--------------------------------------------------------------------------
+    */
+
     Route::get('/guru', [GuruController::class, 'index'])
         ->name('guru.dashboard');
 
+    Route::get('/guru/siswa', function () {
+        abort_unless(auth()->user()->role === 'guru', 403);
+
+        return view('dashboard.data-siswa', [
+            'guru' => auth()->user(),
+        ]);
+    })->name('guru.siswa');
+
+    /*
+    |--------------------------------------------------------------------------
+    | EKSPOR NILAI GURU
+    |--------------------------------------------------------------------------
+    */
+
     Route::get('/guru/evaluasi/ekspor', [NilaiExportController::class, 'evaluasi'])
         ->name('guru.evaluasi.ekspor');
+
     Route::get('/guru/latihan/ekspor', [NilaiExportController::class, 'latihan'])
         ->name('guru.latihan.ekspor');
+
     Route::get('/guru/nilai/ekspor', [NilaiExportController::class, 'semua'])
         ->name('guru.nilai.ekspor');
+
+    /*
+    |--------------------------------------------------------------------------
+    | PROGRES PEMBELAJARAN
+    |--------------------------------------------------------------------------
+    */
 
     Route::post('/progres/{slug}/{tahap}', [ProgresPembelajaranController::class, 'tandai'])
         ->whereIn('slug', [
@@ -48,6 +84,12 @@ Route::middleware('auth')->group(function () {
         ])
         ->whereIn('tahap', ['materi', 'video', 'simulasi', 'kuis'])
         ->name('progres.tandai');
+
+    /*
+    |--------------------------------------------------------------------------
+    | MATERI
+    |--------------------------------------------------------------------------
+    */
 
     Route::get('/materi', [MateriController::class, 'index'])
         ->name('materi.index');
@@ -62,6 +104,12 @@ Route::middleware('auth')->group(function () {
         ])
         ->middleware('progres:materi')
         ->name('materi.show');
+
+    /*
+    |--------------------------------------------------------------------------
+    | KUIS LATIHAN
+    |--------------------------------------------------------------------------
+    */
 
     Route::get('/soal-latihan/{nomor}/mulai', [LatihanSoalController::class, 'mulai'])
         ->where('nomor', '0?[1-5]')
@@ -83,34 +131,46 @@ Route::middleware('auth')->group(function () {
         ->middleware('progres:kuis')
         ->name('agroloka.soal.lanjut');
 
+    /*
+    |--------------------------------------------------------------------------
+    | SIMULASI INTERAKTIF
+    |--------------------------------------------------------------------------
+    */
+
     Route::get('/simulasi/bedah-tanah', function () {
         return view('simulasi.bedah-tanah');
     })->middleware('progres:pengenalan-pengolahan-tanah,simulasi')
-      ->name('simulasi.bedah-tanah');
+        ->name('simulasi.bedah-tanah');
 
     Route::get('/simulasi/bersihkan-lahan', function () {
         return view('simulasi.bersihkan-lahan');
     })->middleware('progres:sanitasi-dan-syarat-lahan,simulasi')
-      ->name('simulasi.bersihkan-lahan');
+        ->name('simulasi.bersihkan-lahan');
 
     Route::get('/simulasi/bentuk-lahan', function () {
         return view('simulasi.bentuk-lahan');
     })->middleware('progres:sistem-pengolahan-lahan,simulasi')
-      ->name('simulasi.bentuk-lahan');
+        ->name('simulasi.bentuk-lahan');
 
     Route::get('/simulasi/cek-lahan', function () {
         return view('simulasi.cek-lahan');
     })->middleware('progres:syarat-dan-alat-pengolahan-mekanis,simulasi')
-      ->name('simulasi.cek-lahan');
+        ->name('simulasi.cek-lahan');
 
     Route::get('/simulasi/rencana-jalur', function () {
         return view('simulasi.rencana-jalur');
     })->middleware('progres:pola-pengolahan-tanah,simulasi')
-      ->name('simulasi.rencana-jalur');
+        ->name('simulasi.rencana-jalur');
 
     Route::get('/simulasi/pola-pengolahan', function () {
         return view('simulasi.pola-pengolahan');
     })->name('simulasi.pola-pengolahan');
+
+    /*
+    |--------------------------------------------------------------------------
+    | EVALUASI
+    |--------------------------------------------------------------------------
+    */
 
     Route::get('/evaluasi', [EvaluasiController::class, 'index'])
         ->name('evaluasi.index');
