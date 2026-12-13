@@ -40,7 +40,7 @@
             'nomor' => '05',
             'judul' => 'Pola Pengolahan Tanah',
             'slug' => 'pola-pengolahan-tanah',
-            'simulasi' => 'simulasi.rencana-jalur',
+            'simulasi' => 'simulasi.pola-pengolahan',
         ],
     ];
 
