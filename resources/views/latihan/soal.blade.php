@@ -173,7 +173,7 @@
                         @foreach($soal['pilihan'] as $i => $teks)
                             <li>
                                 <button type="button" disabled
-                                        class="opt {{ $i === $soal['jawaban'] ? 'benar' : ($i === $pilihanSiswa ? 'salah' : 'redup') }}">
+                                        class="opt {{ $i === $soal['jawaban'] ? 'benar' : ($i === $jawabanSiswa ? 'salah' : 'redup') }}">
                                     <span class="huruf"><span>{{ $huruf[$i] }}</span></span>
                                     <span class="lbl">{{ $teks }}</span>
                                 </button>
