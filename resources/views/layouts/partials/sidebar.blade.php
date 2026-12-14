@@ -1,3 +1,4 @@
+
 @php
     $user = auth()->user();
 
@@ -282,6 +283,7 @@
     .agro-submenu a.locked {
         opacity: .4;
         cursor: not-allowed;
+        pointer-events: none;
     }
 
     .stage-check {
@@ -405,12 +407,14 @@
 
             $babAktif = $slugAktif === $bab['slug'];
 
-            $materiSelesai = $progresBab && $progresBab->materi_selesai;
-            $videoSelesai = $progresBab && $progresBab->video_selesai;
-            $simulasiSelesai = $progresBab && $progresBab->simulasi_selesai;
-            $kuisSelesai = $progresBab && $progresBab->kuis_selesai;
+            $materiSelesai = $progresBab && (bool) $progresBab->materi_selesai;
+            $videoSelesai = $progresBab && (bool) $progresBab->video_selesai;
+            $simulasiSelesai = $progresBab && (bool) $progresBab->simulasi_selesai;
+            $kuisSelesai = $progresBab && (bool) $progresBab->kuis_selesai;
 
             $videoTerbuka = (bool) $materiSelesai;
+            $simulasiTerbuka = $videoTerbuka && (bool) $videoSelesai;
+            $latihanTerbuka = $simulasiTerbuka && (bool) $simulasiSelesai;
         @endphp
 
         <div class="agro-bab">
@@ -441,12 +445,12 @@
                             @endif
                         </a>
                     @else
-                        <a href="javascript:void(0)" class="locked">
+                        <a href="javascript:void(0)" class="locked" aria-disabled="true" title="Selesaikan materi terlebih dahulu">
                             <span>🔒 Video</span>
                         </a>
                     @endif
 
-                    @if(\Illuminate\Support\Facades\Route::has($bab['simulasi']))
+                    @if($simulasiTerbuka && \Illuminate\Support\Facades\Route::has($bab['simulasi']))
                         <a href="{{ route($bab['simulasi']) }}">
                             <span>🚜 Simulasi</span>
                             @if($simulasiSelesai)
@@ -454,17 +458,23 @@
                             @endif
                         </a>
                     @else
-                        <a href="javascript:void(0)" class="locked">
-                            <span>🚜 Simulasi</span>
+                        <a href="javascript:void(0)" class="locked" aria-disabled="true" title="Selesaikan materi dan video terlebih dahulu">
+                            <span>🔒 Simulasi</span>
                         </a>
                     @endif
 
-                    <a href="{{ route('agroloka.soal.mulai', $bab['nomor']) }}">
-                        <span>✏️ Kuis</span>
-                        @if($kuisSelesai)
-                            <span class="stage-check">✓</span>
-                        @endif
-                    </a>
+                    @if($latihanTerbuka)
+                        <a href="{{ route('agroloka.soal.mulai', $bab['nomor']) }}">
+                            <span>✏️ Latihan</span>
+                            @if($kuisSelesai)
+                                <span class="stage-check">✓</span>
+                            @endif
+                        </a>
+                    @else
+                        <a href="javascript:void(0)" class="locked" aria-disabled="true" title="Selesaikan materi, video, dan simulasi terlebih dahulu">
+                            <span>🔒 Latihan</span>
+                        </a>
+                    @endif
 
                 </div>
             @endif
@@ -484,7 +494,7 @@
         <a href="javascript:void(0)"
            class="agro-sidebar-link locked"
            aria-disabled="true"
-           title="Selesaikan materi, video, simulasi, dan kuis pada kelima bab terlebih dahulu">
+           title="Selesaikan materi, video, simulasi, dan latihan pada kelima bab terlebih dahulu">
             <span class="side-icon">🔒</span>
             Evaluasi
         </a>
