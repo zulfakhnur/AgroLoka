@@ -1,4 +1,5 @@
-﻿@php
+﻿
+@php
     $user = auth()->user();
 
     $halamanTanpaSidebar =
@@ -67,6 +68,17 @@
             }
         }
     }
+
+    // Evaluasi terbuka hanya jika seluruh aktivitas 5 BAB selesai.
+    $evaluasiTerbuka = collect($daftarBab)->every(function ($bab) use ($progresSemua) {
+        $progres = $progresSemua->get($bab['slug']);
+
+        return $progres
+            && $progres->materi_selesai
+            && $progres->video_selesai
+            && $progres->simulasi_selesai
+            && $progres->kuis_selesai;
+    });
 @endphp
 
 @if(!$halamanTanpaSidebar && $user)
@@ -179,6 +191,12 @@
         color: #244b32;
     }
 
+    .agro-sidebar-link.locked {
+        opacity: .4;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
     .side-icon {
         width: 23px;
         text-align: center;
@@ -259,6 +277,7 @@
     .agro-submenu a.locked {
         opacity: .4;
         cursor: not-allowed;
+        pointer-events: none;
     }
 
     .stage-check {
@@ -452,10 +471,21 @@
 
     <div class="agro-sidebar-label">LAINNYA</div>
 
-    <a href="{{ route('evaluasi.index') }}" class="agro-sidebar-link">
-        <span class="side-icon">📊</span>
-        Evaluasi
-    </a>
+    @if($evaluasiTerbuka)
+        <a href="{{ route('evaluasi.index') }}"
+           class="agro-sidebar-link {{ request()->routeIs('evaluasi.index') ? 'active' : '' }}">
+            <span class="side-icon">📊</span>
+            Evaluasi
+        </a>
+    @else
+        <a href="javascript:void(0)"
+           class="agro-sidebar-link locked"
+           aria-disabled="true"
+           title="Selesaikan seluruh materi, video, simulasi, dan latihan BAB 1–5 terlebih dahulu">
+            <span class="side-icon">🔒</span>
+            Evaluasi
+        </a>
+    @endif
 
     <div class="agro-sidebar-bottom">
         <form action="{{ route('keluar') }}" method="POST">
