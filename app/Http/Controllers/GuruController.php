@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Symfony\Component\HttpKernel\Exception\HttpException;
+use App\Http\Controllers\GuruController;
+use App\Http\Controllers\GuruSoalController;
 
 class GuruController extends Controller
 {
