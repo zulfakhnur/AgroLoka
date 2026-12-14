@@ -405,6 +405,8 @@
     @include('layouts.partials.sidebar')
 
     @php
+        $progres = $progres ?? null;
+
         $materiSudahSelesai = $progres && $progres->materi_selesai;
         $videoSudahSelesai = $progres && $progres->video_selesai;
         $simulasiSudahSelesai = $progres && $progres->simulasi_selesai;
