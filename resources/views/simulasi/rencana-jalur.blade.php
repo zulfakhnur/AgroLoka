@@ -6,14 +6,30 @@
     <title>Simulasi 5: Rencanakan Jalur Traktor | AgroLoka</title>
 
     <link rel="stylesheet" href="{{ asset('css/simulasi.css') }}">
+
     <style>
         body {
+            margin: 0;
             margin-left: 270px;
+            min-height: 100vh;
+        }
+
+        .wrap {
+            width: calc(100% - 40px);
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            box-sizing: border-box;
         }
 
         @media (max-width: 900px) {
             body {
                 margin-left: 0;
+            }
+
+            .wrap {
+                width: 100%;
+                padding: 75px 15px 20px;
             }
         }
     </style>
