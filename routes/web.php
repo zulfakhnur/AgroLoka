@@ -9,6 +9,7 @@ use App\Http\Controllers\LatihanSoalController;
 use App\Http\Controllers\EvaluasiController;
 use App\Http\Controllers\ProgresPembelajaranController;
 use App\Http\Controllers\NilaiExportController;
+use App\Http\Controllers\GuruSoalController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -44,6 +45,15 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/guru', [GuruController::class, 'index'])
         ->name('guru.dashboard');
+
+    Route::middleware('guru')->prefix('guru/soal')->name('guru.soal.')->group(function () {
+        Route::get('/', [GuruSoalController::class, 'index'])->name('index');
+        Route::get('/buat', [GuruSoalController::class, 'create'])->name('create');
+        Route::post('/', [GuruSoalController::class, 'store'])->name('store');
+        Route::get('/{soal}/ubah', [GuruSoalController::class, 'edit'])->whereNumber('soal')->name('edit');
+        Route::put('/{soal}', [GuruSoalController::class, 'update'])->whereNumber('soal')->name('update');
+        Route::delete('/{soal}', [GuruSoalController::class, 'destroy'])->whereNumber('soal')->name('destroy');
+    });
 
     Route::get('/guru/siswa', function () {
         abort_unless(auth()->user()->role === 'guru', 403);
