@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\BankSoalKuis;
 use App\Models\HasilKuis;
 use App\Support\SesiLatihan;
 use Illuminate\Http\Request;
@@ -169,12 +169,20 @@ class LatihanSoalController extends Controller
     }
 
     /** Mengambil data sub bab dari config. Nomor di luar 01-05 menghasilkan 404. */
+    /** Judul/sapaan dari config, soal dari database. Nomor di luar 01-05 menghasilkan 404. */
     private function ambilData(string $nomor): array
     {
         $nomor = str_pad($nomor, 2, '0', STR_PAD_LEFT);
         $data  = config('agroloka_soal.' . $nomor);
 
         abort_if(empty($data), 404);
+
+        // soal diambil dari database (diubah guru); config hanya cadangan bila tabel kosong
+        $soalDb = BankSoalKuis::where('bab', $nomor)->orderBy('nomor_soal')->get();
+
+        if ($soalDb->isNotEmpty()) {
+            $data['soal'] = $soalDb->map->keFormatLatihan()->all();
+        }
 
         return [$nomor, $data];
     }

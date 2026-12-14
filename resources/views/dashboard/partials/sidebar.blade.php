@@ -32,7 +32,7 @@
             Data Siswa
         </a>
 
-        <a href="{{ route('guru.dashboard') }}#pengelolaan">
+        <a href="{{ route('guru.soal.index') }}">
             <span class="menu-icon">📋</span>
             Pengelolaan Kuis
         </a>

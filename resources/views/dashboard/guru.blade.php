@@ -561,7 +561,7 @@
             <p>Lihat daftar akun siswa terdaftar.</p>
         </a>
 
-        <a href="#pengelolaan" class="quick-card">
+        <a href="{{ route('guru.soal.index') }}" class="quick-card">
             <span>📝</span>
             <h4>Kelola Soal Kuis</h4>
             <p>Bagian pengelolaan soal kuis.</p>
