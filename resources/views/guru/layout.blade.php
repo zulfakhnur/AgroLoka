@@ -104,6 +104,7 @@
         <a href="{{ route('guru.dashboard') }}" class="{{ request()->routeIs('guru.dashboard') ? 'active' : '' }}">📊 Dashboard Guru</a>
         <a href="{{ route('guru.siswa') }}" class="{{ request()->routeIs('guru.siswa') ? 'active' : '' }}">👥 Data Siswa</a>
         <a href="{{ route('guru.soal.index') }}" class="{{ request()->routeIs('guru.soal.*') ? 'active' : '' }}">📝 Kelola Soal Latihan</a>
+        <a href="{{ route('guru.soal-evaluasi.index') }}" class="{{ request()->routeIs('guru.soal-evaluasi.*') ? 'active' : '' }}">🧪 Kelola Soal Evaluasi</a>
         <a href="{{ route('guru.hasil') }}" class="{{ request()->routeIs('guru.hasil') ? 'active' : '' }}">📈 Hasil Belajar</a>
     </nav>
 

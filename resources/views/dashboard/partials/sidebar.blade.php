@@ -32,9 +32,16 @@
             Data Siswa
         </a>
 
-        <a href="{{ route('guru.soal.index') }}">
+        <a href="{{ route('guru.soal.index') }}"
+           class="{{ request()->routeIs('guru.soal.*') ? 'active' : '' }}">
             <span class="menu-icon">📋</span>
-            Pengelolaan Kuis
+            Kelola Soal Latihan
+        </a>
+
+        <a href="{{ route('guru.soal-evaluasi.index') }}"
+            class="{{ request()->routeIs('guru.soal-evaluasi.*') ? 'active' : '' }}">
+            <span class="menu-icon">🧪</span>
+            Kelola Soal Evaluasi
         </a>
 
         <a href="{{ route('guru.hasil') }}"

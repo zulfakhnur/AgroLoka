@@ -9,8 +9,9 @@ use App\Http\Controllers\LatihanSoalController;
 use App\Http\Controllers\EvaluasiController;
 use App\Http\Controllers\ProgresPembelajaranController;
 use App\Http\Controllers\NilaiExportController;
-use App\Http\Controllers\HasilBelajarController;
 use App\Http\Controllers\GuruSoalController;
+use App\Http\Controllers\GuruSoalEvaluasiController;
+use App\Http\Controllers\HasilBelajarController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -67,6 +68,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/guru/hasil', [HasilBelajarController::class, 'index'])
         ->middleware('guru')
         ->name('guru.hasil');
+
+    Route::middleware('guru')->prefix('guru/soal-evaluasi')->name('guru.soal-evaluasi.')->group(function () {
+        Route::get('/', [GuruSoalEvaluasiController::class, 'index'])->name('index');
+        Route::get('/{soal}/ubah', [GuruSoalEvaluasiController::class, 'edit'])->whereNumber('soal')->name('edit');
+        Route::put('/{soal}', [GuruSoalEvaluasiController::class, 'update'])->whereNumber('soal')->name('update');
+    });
 
     /*
     |--------------------------------------------------------------------------
