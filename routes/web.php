@@ -9,6 +9,7 @@ use App\Http\Controllers\LatihanSoalController;
 use App\Http\Controllers\EvaluasiController;
 use App\Http\Controllers\ProgresPembelajaranController;
 use App\Http\Controllers\NilaiExportController;
+use App\Http\Controllers\HasilBelajarController;
 use App\Http\Controllers\GuruSoalController;
 
 Route::get('/', function () {
@@ -62,6 +63,10 @@ Route::middleware('auth')->group(function () {
             'guru' => auth()->user(),
         ]);
     })->name('guru.siswa');
+
+    Route::get('/guru/hasil', [HasilBelajarController::class, 'index'])
+        ->middleware('guru')
+        ->name('guru.hasil');
 
     /*
     |--------------------------------------------------------------------------

@@ -37,7 +37,8 @@
             Pengelolaan Kuis
         </a>
 
-        <a href="{{ route('guru.dashboard') }}#hasil">
+        <a href="{{ route('guru.hasil') }}"
+           class="{{ request()->routeIs('guru.hasil') ? 'active' : '' }}">
             <span class="menu-icon">📈</span>
             Hasil Belajar
         </a>

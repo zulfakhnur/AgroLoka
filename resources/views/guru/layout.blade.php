@@ -92,6 +92,7 @@
             .card { overflow-x: auto; }
         }
     </style>
+    @stack('gaya')
 </head>
 <body>
 
@@ -100,8 +101,10 @@
 
     <div class="menu-label">MENU</div>
     <nav class="menu">
-        <a href="{{ route('guru.dashboard') }}">📊 Dashboard Guru</a>
-        <a href="{{ route('guru.soal.index') }}" class="active">📝 Kelola Soal Latihan</a>
+        <a href="{{ route('guru.dashboard') }}" class="{{ request()->routeIs('guru.dashboard') ? 'active' : '' }}">📊 Dashboard Guru</a>
+        <a href="{{ route('guru.siswa') }}" class="{{ request()->routeIs('guru.siswa') ? 'active' : '' }}">👥 Data Siswa</a>
+        <a href="{{ route('guru.soal.index') }}" class="{{ request()->routeIs('guru.soal.*') ? 'active' : '' }}">📝 Kelola Soal Latihan</a>
+        <a href="{{ route('guru.hasil') }}" class="{{ request()->routeIs('guru.hasil') ? 'active' : '' }}">📈 Hasil Belajar</a>
     </nav>
 
     <div class="menu-label">AKUN</div>
