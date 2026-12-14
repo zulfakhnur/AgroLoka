@@ -7,6 +7,8 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+    @vite('resources/js/app.js')
+
     <style>
         :root {
             --green: #244b32;
@@ -479,6 +481,27 @@
                 font-size: 21px;
             }
         }
+
+        .chart-box {
+            position: relative;
+            height: 320px;
+        }
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .chart-grid .chart-box {
+            height: 260px;
+        }
+
+        @media(max-width: 850px) {
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
@@ -593,8 +616,26 @@
 
     </section>
 
-    <section class="content-grid">
+    <section class="chart-grid">
 
+        <div class="panel">
+            <h3>📈 Rata-rata Nilai Latihan per Bab</h3>
+            <div class="chart-box">
+                <canvas id="grafikLatihan"></canvas>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>🎯 Kelulusan Evaluasi</h3>
+            <div class="chart-box">
+                <canvas id="grafikEvaluasi"></canvas>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="content-grid">
+    
         <div class="panel" id="data-siswa-lama">
             <h3>👥 Siswa Terbaru</h3>
 
@@ -646,6 +687,65 @@
     </div>
 
 </main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        Chart.defaults.font.family = "'Nunito', sans-serif";
+
+        const hijau = '#3c7048';
+        const biru = '#257de0';
+        const oranye = '#f47230';
+
+        // 1. Rata-rata nilai latihan per bab
+        const latihan = @json($grafikLatihan);
+
+        new Chart(document.getElementById('grafikLatihan'), {
+            type: 'bar',
+            data: {
+                labels: latihan.label,
+                datasets: [{
+                    label: 'Rata-rata nilai',
+                    data: latihan.nilai,
+                    backgroundColor: hijau,
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, max: 100 } }
+            }
+        });
+
+        // 2. Kelulusan evaluasi
+        const evaluasi = @json($grafikEvaluasi);
+
+        new Chart(document.getElementById('grafikEvaluasi'), {
+            type: 'doughnut',
+            data: {
+                labels: evaluasi.label,
+                datasets: [{
+                    data: evaluasi.nilai,
+                    backgroundColor: [biru, oranye],
+                    borderColor: '#ffffff',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '62%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { boxWidth: 10, boxHeight: 10 }
+                    }
+                }
+            }
+        });
+    });
+</script>
 
 </body>
 </html>
