@@ -133,7 +133,8 @@
             margin-bottom: 8px;
         }
 
-        input {
+        input,
+        select {
             width: 100%;
             padding: 14px 16px;
             border: 1px solid #DDDCCF;
@@ -145,7 +146,8 @@
             transition: .2s;
         }
 
-        input:focus {
+        input:focus,
+        select:focus {
             border-color: #285C3A;
             box-shadow: 0 0 0 3px rgba(40, 92, 58, .1);
         }
@@ -266,6 +268,15 @@
                     placeholder="Masukkan nama lengkap"
                     required
                 >
+            </div>
+
+            <div class="form-group">
+                <label for="jenis_kelamin">Jenis Kelamin</label>
+                <select id="jenis_kelamin" name="jenis_kelamin" required>
+                    <option value="">Pilih Jenis Kelamin</option>
+                    <option value="Laki-laki" {{ old('jenis_kelamin') == 'Laki-laki' ? 'selected' : '' }}>Laki-laki</option>
+                    <option value="Perempuan" {{ old('jenis_kelamin') == 'Perempuan' ? 'selected' : '' }}>Perempuan</option>
+                </select>
             </div>
 
             <div class="form-group">

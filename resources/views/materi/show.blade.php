@@ -405,12 +405,24 @@
     @include('layouts.partials.sidebar')
 
     @php
-        $progres = $progres ?? null;
+        $progres = \App\Models\ProgresPembelajaran::where('user_id', auth()->id())
+            ->where('materi_slug', $subbab['slug'])
+            ->first();
 
         $materiSudahSelesai = $progres && $progres->materi_selesai;
         $videoSudahSelesai = $progres && $progres->video_selesai;
         $simulasiSudahSelesai = $progres && $progres->simulasi_selesai;
         $kuisSudahSelesai = $progres && $progres->kuis_selesai;
+
+        $videoId = $subbab['video'] ?? '';
+
+        if (preg_match('~(?:youtu\.be/|youtube(?:-nocookie)?\.com/(?:watch\?v=|embed/|shorts/))([A-Za-z0-9_-]{11})~', $videoId, $hasilVideo)) {
+            $videoId = $hasilVideo[1];
+        }
+
+        $videoEmbedUrl = $videoId
+            ? 'https://www.youtube-nocookie.com/embed/' . $videoId
+            : null;
 
         $simulasiRoutes = [
             'pengenalan-pengolahan-tanah' => 'simulasi.bedah-tanah',
@@ -423,6 +435,7 @@
         $simulasiRoute = $simulasiRoutes[$subbab['slug']] ?? null;
         $nomorKuis = str_pad($subbab['nomor'], 2, '0', STR_PAD_LEFT);
     @endphp
+
 
     <main class="page-container">
 
@@ -557,7 +570,7 @@
 
                     <iframe
                         class="video-frame"
-                        src="https://www.youtube-nocookie.com/embed/{{ $subbab['video'] }}"
+                        src="{{ $videoEmbedUrl }}"
                         title="{{ $subbab['video_judul'] ?? 'Video Pembelajaran AgroLoka' }}"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowfullscreen>

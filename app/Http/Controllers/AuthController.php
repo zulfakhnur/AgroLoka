@@ -20,12 +20,15 @@ class AuthController extends Controller
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'jenis_kelamin' => ['required', 'in:Laki-laki,Perempuan'],
             'password' => ['required', 'confirmed', Password::min(8)],
         ], [
             'name.required' => 'Nama wajib diisi.',
             'email.required' => 'Email wajib diisi.',
             'email.email' => 'Format email tidak valid.',
             'email.unique' => 'Email sudah terdaftar.',
+            'jenis_kelamin.required' => 'Silakan pilih jenis kelamin.',
+            'jenis_kelamin.in' => 'Pilihan jenis kelamin tidak valid.',
             'password.required' => 'Kata sandi wajib diisi.',
             'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
             'password.min' => 'Kata sandi minimal 8 karakter.',
@@ -34,6 +37,7 @@ class AuthController extends Controller
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
+            'jenis_kelamin' => $request->jenis_kelamin,
             'password' => Hash::make($request->password),
             'role' => 'siswa',
         ]);
