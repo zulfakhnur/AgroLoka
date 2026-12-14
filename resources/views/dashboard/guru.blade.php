@@ -641,7 +641,6 @@
 
     </section>
 
-    <livewire:guru.data-siswa />
     <div class="footer">
         © {{ date('Y') }} AgroLoka — Panel Pengelolaan Guru
     </div>
