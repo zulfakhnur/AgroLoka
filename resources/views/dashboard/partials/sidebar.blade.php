@@ -1,3 +1,203 @@
+
+<style>
+    .sidebar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 270px;
+        height: var(--sidebar-document-height, 100vh);
+        min-height: 100vh;
+        box-sizing: border-box;
+        background: #244b32;
+        color: white;
+        padding: 24px 17px;
+        overflow-y: visible;
+        overflow-x: hidden;
+        z-index: 1000;
+        font-family: 'Nunito', sans-serif;
+    }
+
+    .sidebar::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+        background: #66836a;
+        border-radius: 10px;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 5px 10px 25px;
+        border-bottom: 1px solid rgba(255,255,255,.15);
+        margin-bottom: 22px;
+    }
+
+    .brand-icon {
+        width: 43px;
+        height: 43px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #e8dcb9;
+        color: #244b32;
+        border-radius: 13px;
+        font-size: 23px;
+        flex-shrink: 0;
+    }
+
+    .brand h2 {
+        margin: 0;
+        font-size: 21px;
+        font-weight: 900;
+    }
+
+    .brand small {
+        display: block;
+        font-size: 11px;
+        color: #d3dfd1;
+        margin-top: 3px;
+    }
+
+    .profile {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px;
+        border-radius: 13px;
+        background: rgba(255,255,255,.09);
+        margin-bottom: 25px;
+        min-width: 0;
+    }
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #e8dcb9;
+        color: #244b32;
+        font-size: 18px;
+        font-weight: 900;
+    }
+
+    .profile strong {
+        display: block;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .profile small {
+        display: block;
+        color: #cbd9c9;
+        font-size: 11px;
+        margin-top: 3px;
+    }
+
+    .menu-label {
+        color: #b8cbb6;
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 1.4px;
+        padding: 0 11px;
+        margin: 20px 0 9px;
+    }
+
+    .menu {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .menu a {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 12px 13px;
+        border-radius: 11px;
+        color: #e5eee3;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 800;
+        transition: .2s;
+    }
+
+    .menu a:hover,
+    .menu a.active {
+        background: #e7edda;
+        color: #244b32;
+    }
+
+    .menu-icon {
+        width: 23px;
+        min-width: 23px;
+        text-align: center;
+        font-size: 17px;
+    }
+
+    .logout {
+        margin-top: 25px;
+        padding-top: 15px;
+        border-top: 1px solid rgba(255,255,255,.15);
+    }
+
+    .logout form {
+        margin: 0;
+    }
+
+    .logout button {
+        width: 100%;
+        border: none;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 12px 13px;
+        border-radius: 11px;
+        background: transparent;
+        color: #f0d9d0;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 800;
+        cursor: pointer;
+        text-align: left;
+    }
+
+    .logout button:hover {
+        background: rgba(255,255,255,.1);
+    }
+
+    @media (max-width: 900px) {
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 270px;
+            height: 100vh;
+            min-height: 100vh;
+            overflow-y: auto;
+            transform: translateX(-100%);
+            transition: transform .3s ease;
+            z-index: 1000;
+        }
+
+        .sidebar.open {
+            transform: translateX(0);
+        }
+    }
+
+    @media (max-width: 480px) {
+        .sidebar {
+            width: 250px;
+            padding: 20px 14px;
+        }
+    }
+</style>
+
 <aside class="sidebar">
     <div class="brand">
         <div class="brand-icon">🌱</div>
@@ -39,7 +239,7 @@
         </a>
 
         <a href="{{ route('guru.soal-evaluasi.index') }}"
-            class="{{ request()->routeIs('guru.soal-evaluasi.*') ? 'active' : '' }}">
+           class="{{ request()->routeIs('guru.soal-evaluasi.*') ? 'active' : '' }}">
             <span class="menu-icon">🧪</span>
             Kelola Soal Evaluasi
         </a>
@@ -60,3 +260,41 @@
         </form>
     </div>
 </aside>
+
+<script>
+    function agroAturTinggiSidebarGuru() {
+        const sidebar = document.querySelector('.sidebar');
+
+        if (!sidebar || window.innerWidth <= 900) return;
+
+        const tinggiDokumen = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight,
+            document.body.offsetHeight,
+            document.documentElement.offsetHeight
+        );
+
+        sidebar.style.setProperty(
+            '--sidebar-document-height',
+            tinggiDokumen + 'px'
+        );
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        agroAturTinggiSidebarGuru();
+
+        window.addEventListener('load', agroAturTinggiSidebarGuru);
+        window.addEventListener('resize', agroAturTinggiSidebarGuru);
+
+        if ('ResizeObserver' in window) {
+            const pengamat = new ResizeObserver(function () {
+                agroAturTinggiSidebarGuru();
+            });
+
+            pengamat.observe(document.body);
+        }
+
+        setTimeout(agroAturTinggiSidebarGuru, 300);
+        setTimeout(agroAturTinggiSidebarGuru, 1000);
+    });
+</script>
