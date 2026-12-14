@@ -429,7 +429,7 @@
             'sanitasi-dan-syarat-lahan' => 'simulasi.bersihkan-lahan',
             'sistem-pengolahan-lahan' => 'simulasi.bentuk-lahan',
             'syarat-dan-alat-pengolahan-mekanis' => 'simulasi.cek-lahan',
-            'pola-pengolahan-tanah' => 'simulasi.rencana-jalur',
+            'pola-pengolahan-tanah' => 'simulasi.pola-pengolahan',
         ];
 
         $simulasiRoute = $simulasiRoutes[$subbab['slug']] ?? null;

@@ -179,11 +179,6 @@ Route::middleware('auth')->group(function () {
     })->middleware('progres:syarat-dan-alat-pengolahan-mekanis,simulasi')
         ->name('simulasi.cek-lahan');
 
-    Route::get('/simulasi/rencana-jalur', function () {
-        return view('simulasi.rencana-jalur');
-    })->middleware('progres:pola-pengolahan-tanah,simulasi')
-        ->name('simulasi.rencana-jalur');
-
     Route::get('/simulasi/pola-pengolahan', function () {
         return view('simulasi.pola-pengolahan');
     })->name('simulasi.pola-pengolahan');
