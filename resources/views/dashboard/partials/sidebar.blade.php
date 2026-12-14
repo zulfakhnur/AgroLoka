@@ -1,105 +1,31 @@
-
-@php
-    $user = auth()->user();
-
-    $halamanTanpaSidebar =
-        request()->routeIs('evaluasi.*') ||
-        request()->is('evaluasi') ||
-        request()->is('evaluasi/*');
-
-    $daftarBab = [
-        [
-            'nomor' => '01',
-            'judul' => 'Pengenalan Pengolahan Tanah',
-            'slug' => 'pengenalan-pengolahan-tanah',
-            'simulasi' => 'simulasi.bedah-tanah',
-        ],
-        [
-            'nomor' => '02',
-            'judul' => 'Sanitasi dan Syarat Lahan',
-            'slug' => 'sanitasi-dan-syarat-lahan',
-            'simulasi' => 'simulasi.bersihkan-lahan',
-        ],
-        [
-            'nomor' => '03',
-            'judul' => 'Sistem Pengolahan Lahan',
-            'slug' => 'sistem-pengolahan-lahan',
-            'simulasi' => 'simulasi.bentuk-lahan',
-        ],
-        [
-            'nomor' => '04',
-            'judul' => 'Syarat dan Alat Pengolahan Mekanis',
-            'slug' => 'syarat-dan-alat-pengolahan-mekanis',
-            'simulasi' => 'simulasi.cek-lahan',
-        ],
-        [
-            'nomor' => '05',
-            'judul' => 'Pola Pengolahan Tanah',
-            'slug' => 'pola-pengolahan-tanah',
-            'simulasi' => 'simulasi.rencana-jalur',
-        ],
-    ];
-
-    $progresSemua = $user
-        ? \App\Models\ProgresPembelajaran::where('user_id', $user->id)
-            ->get()
-            ->keyBy('materi_slug')
-        : collect();
-
-    $slugAktif = request()->route('slug');
-
-    foreach ($daftarBab as $bab) {
-        if (request()->routeIs($bab['simulasi'])) {
-            $slugAktif = $bab['slug'];
-        }
-    }
-
-    $nomorKuisAktif = request()->route('nomor');
-
-    if (request()->routeIs('agroloka.soal.*') && $nomorKuisAktif) {
-        $nomorKuisAktif = str_pad($nomorKuisAktif, 2, '0', STR_PAD_LEFT);
-
-        foreach ($daftarBab as $bab) {
-            if ($bab['nomor'] === $nomorKuisAktif) {
-                $slugAktif = $bab['slug'];
-            }
-        }
-    }
-@endphp
-
-@if(!$halamanTanpaSidebar && $user)
-
 <style>
-    .agro-sidebar {
-        position: fixed;
+    .sidebar {
+        position: absolute;
         top: 0;
         left: 0;
-        bottom: 0;
         width: 270px;
-        height: 100vh;
-        height: 100dvh;
+        height: var(--sidebar-document-height, 100vh);
+        min-height: 100vh;
         box-sizing: border-box;
         background: #244b32;
         color: white;
-        z-index: 1000;
-        overflow-y: auto;
-        overflow-x: hidden;
         padding: 24px 17px;
-        transition: transform .3s ease;
+        overflow-y: visible;
+        overflow-x: hidden;
+        z-index: 1000;
         font-family: 'Nunito', sans-serif;
-        overscroll-behavior: contain;
     }
 
-    .agro-sidebar::-webkit-scrollbar {
+    .sidebar::-webkit-scrollbar {
         width: 5px;
     }
 
-    .agro-sidebar::-webkit-scrollbar-thumb {
+    .sidebar::-webkit-scrollbar-thumb {
         background: #66836a;
         border-radius: 10px;
     }
 
-    .agro-sidebar-brand {
+    .brand {
         display: flex;
         align-items: center;
         gap: 12px;
@@ -108,7 +34,7 @@
         margin-bottom: 22px;
     }
 
-    .agro-sidebar-logo {
+    .brand-icon {
         width: 43px;
         height: 43px;
         display: flex;
@@ -121,48 +47,73 @@
         flex-shrink: 0;
     }
 
-    .agro-sidebar-brand h2 {
+    .brand h2 {
         margin: 0;
         font-size: 21px;
         font-weight: 900;
     }
 
-    .agro-sidebar-brand span {
+    .brand small {
         display: block;
         font-size: 11px;
         color: #d3dfd1;
-        margin-top: 2px;
+        margin-top: 3px;
     }
 
-    .agro-sidebar-user {
+    .profile {
+        display: flex;
+        align-items: center;
+        gap: 12px;
         padding: 13px;
         border-radius: 13px;
         background: rgba(255,255,255,.09);
-        margin-bottom: 22px;
+        margin-bottom: 25px;
+        min-width: 0;
     }
 
-    .agro-sidebar-user small {
+    .avatar {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #e8dcb9;
+        color: #244b32;
+        font-size: 18px;
+        font-weight: 900;
+    }
+
+    .profile strong {
         display: block;
-        color: #cbd9c9;
-        font-size: 11px;
-        margin-bottom: 4px;
-    }
-
-    .agro-sidebar-user strong {
-        font-size: 14px;
+        font-size: 13px;
         overflow-wrap: anywhere;
     }
 
-    .agro-sidebar-label {
+    .profile small {
+        display: block;
+        color: #cbd9c9;
+        font-size: 11px;
+        margin-top: 3px;
+    }
+
+    .menu-label {
         color: #b8cbb6;
         font-size: 10px;
         font-weight: 900;
         letter-spacing: 1.4px;
         padding: 0 11px;
-        margin: 18px 0 9px;
+        margin: 20px 0 9px;
     }
 
-    .agro-sidebar-link {
+    .menu {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .menu a {
         display: flex;
         align-items: center;
         gap: 11px;
@@ -170,113 +121,35 @@
         border-radius: 11px;
         color: #e5eee3;
         text-decoration: none;
-        font-size: 14px;
-        font-weight: 800;
-        margin-bottom: 5px;
-        transition: .2s;
-    }
-
-    .agro-sidebar-link:hover,
-    .agro-sidebar-link.active {
-        background: #e7edda;
-        color: #244b32;
-    }
-
-    .side-icon {
-        width: 23px;
-        text-align: center;
-        font-size: 17px;
-        flex-shrink: 0;
-    }
-
-    .agro-bab {
-        margin-bottom: 7px;
-    }
-
-    .agro-bab-link {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 12px;
-        color: #e5eee3;
-        text-decoration: none;
-        border-radius: 11px;
         font-size: 13px;
         font-weight: 800;
         transition: .2s;
     }
 
-    .agro-bab-link:hover,
-    .agro-bab-link.active {
+    .menu a:hover,
+    .menu a.active {
         background: #e7edda;
         color: #244b32;
     }
 
-    .agro-bab-number {
-        width: 29px;
-        height: 29px;
-        min-width: 29px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background: rgba(255,255,255,.14);
-        border-radius: 8px;
-        font-size: 11px;
+    .menu-icon {
+        width: 23px;
+        min-width: 23px;
+        text-align: center;
+        font-size: 17px;
     }
 
-    .agro-bab-link.active .agro-bab-number {
-        background: #c8d9bd;
-        color: #244b32;
-    }
-
-    .agro-bab-title {
-        flex: 1;
-        line-height: 1.4;
-    }
-
-    .agro-submenu {
-        margin: 5px 0 10px 28px;
-        padding-left: 12px;
-        border-left: 1px solid rgba(255,255,255,.25);
-    }
-
-    .agro-submenu a {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        padding: 9px 10px;
-        color: #d5e2d2;
-        text-decoration: none;
-        border-radius: 8px;
-        font-size: 12px;
-        font-weight: 700;
-        margin: 3px 0;
-    }
-
-    .agro-submenu a:hover,
-    .agro-submenu a.active {
-        color: white;
-        background: rgba(255,255,255,.12);
-    }
-
-    .agro-submenu a.locked {
-        opacity: .4;
-        cursor: not-allowed;
-    }
-
-    .stage-check {
-        color: #b9e5a9;
-        font-size: 12px;
-    }
-
-    .agro-sidebar-bottom {
+    .logout {
         margin-top: 25px;
         padding-top: 15px;
         border-top: 1px solid rgba(255,255,255,.15);
     }
 
-    .agro-logout {
+    .logout form {
+        margin: 0;
+    }
+
+    .logout button {
         width: 100%;
         border: none;
         display: flex;
@@ -293,203 +166,134 @@
         text-align: left;
     }
 
-    .agro-logout:hover {
+    .logout button:hover {
         background: rgba(255,255,255,.1);
     }
 
-    .agro-mobile-header,
-    .agro-sidebar-overlay {
-        display: none;
-    }
-
-    @media(max-width: 900px) {
-        .agro-sidebar {
+    @media (max-width: 900px) {
+        .sidebar {
+            position: fixed;
             top: 0;
-            bottom: 0;
+            left: 0;
+            width: 270px;
             height: 100vh;
-            height: 100dvh;
+            min-height: 100vh;
+            overflow-y: auto;
             transform: translateX(-100%);
+            transition: transform .3s ease;
+            z-index: 1000;
         }
 
-        .agro-sidebar.open {
+        .sidebar.open {
             transform: translateX(0);
         }
+    }
 
-        .agro-mobile-header {
-            display: flex;
-            position: sticky;
-            top: 0;
-            z-index: 900;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
-            background: #244b32;
-            color: white;
-        }
-
-        .agro-mobile-header button {
-            border: none;
-            background: transparent;
-            color: white;
-            font-size: 25px;
-            cursor: pointer;
-        }
-
-        .agro-sidebar-overlay.show {
-            display: block;
-            position: fixed;
-            inset: 0;
-            z-index: 999;
-            background: rgba(0,0,0,.45);
+    @media (max-width: 480px) {
+        .sidebar {
+            width: 250px;
+            padding: 20px 14px;
         }
     }
 </style>
 
-<div class="agro-mobile-header">
-    <button type="button" onclick="agroToggleSidebar()">☰</button>
-    <strong>🌱 AgroLoka</strong>
-</div>
-
-<div
-    class="agro-sidebar-overlay"
-    id="agroSidebarOverlay"
-    onclick="agroToggleSidebar()">
-</div>
-
-<aside class="agro-sidebar" id="agroSidebar">
-
-    <div class="agro-sidebar-brand">
-        <div class="agro-sidebar-logo">🌱</div>
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-icon">🌱</div>
         <div>
             <h2>AgroLoka</h2>
-            <span>Media Pembelajaran Pertanian</span>
+            <small>Panel Pengelolaan Guru</small>
         </div>
     </div>
 
-    <div class="agro-sidebar-user">
-        <small>Selamat datang,</small>
-        <strong>{{ $user->name }}</strong>
+    <div class="profile">
+        <div class="avatar">
+            {{ strtoupper(substr($guru->name, 0, 1)) }}
+        </div>
+        <div>
+            <strong>{{ $guru->name }}</strong>
+            <small>Administrator Guru</small>
+        </div>
     </div>
 
-    <div class="agro-sidebar-label">MENU UTAMA</div>
+    <div class="menu-label">MENU UTAMA</div>
 
-    <a href="{{ route('dashboard') }}"
-       class="agro-sidebar-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-        <span class="side-icon">🏠</span>
-        Dashboard
-    </a>
+    <nav class="menu">
+        <a href="{{ route('guru.dashboard') }}"
+           class="{{ request()->routeIs('guru.dashboard') ? 'active' : '' }}">
+            <span class="menu-icon">📊</span>
+            Dashboard Guru
+        </a>
 
-    <div class="agro-sidebar-label">PEMBELAJARAN</div>
+        <a href="{{ route('guru.siswa') }}"
+           class="{{ request()->routeIs('guru.siswa') ? 'active' : '' }}">
+            <span class="menu-icon">👥</span>
+            Data Siswa
+        </a>
 
-    @foreach($daftarBab as $bab)
-        @php
-            $progresBab = $progresSemua->get($bab['slug']);
-            $babAktif = $slugAktif === $bab['slug'];
+        <a href="{{ route('guru.soal.index') }}"
+           class="{{ request()->routeIs('guru.soal.*') ? 'active' : '' }}">
+            <span class="menu-icon">📋</span>
+            Kelola Soal Latihan
+        </a>
 
-            $materiSelesai = $progresBab && $progresBab->materi_selesai;
-            $videoSelesai = $progresBab && $progresBab->video_selesai;
-            $simulasiSelesai = $progresBab && $progresBab->simulasi_selesai;
-            $kuisSelesai = $progresBab && $progresBab->kuis_selesai;
+        <a href="{{ route('guru.soal-evaluasi.index') }}"
+           class="{{ request()->routeIs('guru.soal-evaluasi.*') ? 'active' : '' }}">
+            <span class="menu-icon">🧪</span>
+            Kelola Soal Evaluasi
+        </a>
 
-            $videoTerbuka = (bool) $materiSelesai;
-            $simulasiTerbuka = (bool) ($materiSelesai && $videoSelesai);
-            $kuisTerbuka = (bool) ($materiSelesai && $videoSelesai && $simulasiSelesai);
-        @endphp
+        <a href="{{ route('guru.hasil') }}"
+           class="{{ request()->routeIs('guru.hasil') ? 'active' : '' }}">
+            <span class="menu-icon">📈</span>
+            Hasil Belajar
+        </a>
+    </nav>
 
-        <div class="agro-bab">
+    <div class="menu-label">AKUN</div>
 
-            <a href="{{ route('materi.show', $bab['slug']) }}"
-               class="agro-bab-link {{ $babAktif ? 'active' : '' }}">
-
-                <span class="agro-bab-number">{{ $bab['nomor'] }}</span>
-                <span class="agro-bab-title">{{ $bab['judul'] }}</span>
-                <span>{{ $babAktif ? '▼' : '›' }}</span>
-            </a>
-
-            @if($babAktif)
-                <div class="agro-submenu">
-
-                    <a href="{{ route('materi.show', $bab['slug']) }}#materi">
-                        <span>📖 Materi</span>
-                        @if($materiSelesai)
-                            <span class="stage-check">✓</span>
-                        @endif
-                    </a>
-
-                    @if($videoTerbuka)
-                        <a href="{{ route('materi.show', $bab['slug']) }}#video">
-                            <span>🎬 Video</span>
-                            @if($videoSelesai)
-                                <span class="stage-check">✓</span>
-                            @endif
-                        </a>
-                    @else
-                        <a href="javascript:void(0)" class="locked">
-                            <span>🔒 Video</span>
-                        </a>
-                    @endif
-
-                    @if($simulasiTerbuka && \Illuminate\Support\Facades\Route::has($bab['simulasi']))
-                        <a href="{{ route($bab['simulasi']) }}">
-                            <span>🚜 Simulasi</span>
-                            @if($simulasiSelesai)
-                                <span class="stage-check">✓</span>
-                            @endif
-                        </a>
-                    @else
-                        <a href="javascript:void(0)" class="locked">
-                            <span>🔒 Simulasi</span>
-                        </a>
-                    @endif
-
-                    @if($kuisTerbuka)
-                        <a href="{{ route('agroloka.soal.mulai', $bab['nomor']) }}">
-                            <span>✏️ Latihan</span>
-                            @if($kuisSelesai)
-                                <span class="stage-check">✓</span>
-                            @endif
-                        </a>
-                    @else
-                        <a href="javascript:void(0)" class="locked">
-                            <span>🔒 Latihan</span>
-                        </a>
-                    @endif
-
-                </div>
-            @endif
-
-        </div>
-    @endforeach
-
-    <div class="agro-sidebar-label">LAINNYA</div>
-
-    <a href="{{ route('evaluasi.index') }}" class="agro-sidebar-link">
-        <span class="side-icon">📊</span>
-        Evaluasi
-    </a>
-
-    <div class="agro-sidebar-bottom">
+    <div class="logout">
         <form action="{{ route('keluar') }}" method="POST">
             @csrf
-            <button type="submit" class="agro-logout">
-                <span class="side-icon">🚪</span>
-                Keluar
-            </button>
+            <button type="submit">🚪 Keluar dari Akun</button>
         </form>
     </div>
-
 </aside>
 
 <script>
-    function agroToggleSidebar() {
-        const sidebar = document.getElementById('agroSidebar');
-        const overlay = document.getElementById('agroSidebarOverlay');
+    function agroAturTinggiSidebarGuru() {
+        const sidebar = document.querySelector('.sidebar');
 
-        if (!sidebar || !overlay) return;
+        if (!sidebar || window.innerWidth <= 900) return;
 
-        sidebar.classList.toggle('open');
-        overlay.classList.toggle('show');
+        const tinggiDokumen = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight,
+            document.body.offsetHeight,
+            document.documentElement.offsetHeight
+        );
+
+        sidebar.style.setProperty(
+            '--sidebar-document-height',
+            tinggiDokumen + 'px'
+        );
     }
-</script>
 
-@endif
+    document.addEventListener('DOMContentLoaded', function () {
+        agroAturTinggiSidebarGuru();
+
+        window.addEventListener('load', agroAturTinggiSidebarGuru);
+        window.addEventListener('resize', agroAturTinggiSidebarGuru);
+
+        if ('ResizeObserver' in window) {
+            const pengamat = new ResizeObserver(function () {
+                agroAturTinggiSidebarGuru();
+            });
+
+            pengamat.observe(document.body);
+        }
+
+        setTimeout(agroAturTinggiSidebarGuru, 300);
+        setTimeout(agroAturTinggiSidebarGuru, 1000);
+    });
+</script>

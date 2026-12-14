@@ -1,4 +1,4 @@
-@php
+﻿@php
     $user = auth()->user();
 
     $halamanTanpaSidebar =
@@ -433,14 +433,14 @@
 
                     @if($kuisTerbuka)
                         <a href="{{ route('agroloka.soal.mulai', $bab['nomor']) }}">
-                            <span>✏️ Kuis</span>
+                            <span>✏️ Latihan</span>
                             @if($kuisSelesai)
                                 <span class="stage-check">✓</span>
                             @endif
                         </a>
                     @else
                         <a href="javascript:void(0)" class="locked">
-                            <span>🔒 Kuis</span>
+                            <span>🔒 Latihan</span>
                         </a>
                     @endif
 
