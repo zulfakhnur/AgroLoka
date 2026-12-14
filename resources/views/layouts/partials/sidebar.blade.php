@@ -1,4 +1,3 @@
-
 @php
     $user = auth()->user();
 
@@ -46,9 +45,7 @@
     ];
 
     $progresSemua = $user
-        ? \App\Models\ProgresPembelajaran::where('user_id', $user->id)
-            ->get()
-            ->keyBy('materi_slug')
+        ? \App\Models\ProgresPembelajaran::where('user_id', $user->id)->get()->keyBy('materi_slug')
         : collect();
 
     $slugAktif = request()->route('slug');
@@ -70,33 +67,22 @@
             }
         }
     }
-
-    $evaluasiTerbuka = collect($daftarBab)->every(function ($bab) use ($progresSemua) {
-        $progres = $progresSemua->get($bab['slug']);
-
-        return $progres
-            && (bool) $progres->materi_selesai
-            && (bool) $progres->video_selesai
-            && (bool) $progres->simulasi_selesai
-            && (bool) $progres->kuis_selesai;
-    });
 @endphp
 
 @if(!$halamanTanpaSidebar && $user)
 
 <style>
     .agro-sidebar {
-        position: absolute;
+        position: fixed;
         top: 0;
         left: 0;
         width: 270px;
-        height: var(--agro-document-height, 100vh);
-        min-height: 100vh;
+        height: 100vh;
         box-sizing: border-box;
         background: #244b32;
         color: white;
         z-index: 1000;
-        overflow-y: visible;
+        overflow-y: auto;
         padding: 24px 17px;
         transition: transform .3s ease;
         font-family: 'Nunito', sans-serif;
@@ -193,16 +179,6 @@
         color: #244b32;
     }
 
-    .agro-sidebar-link.locked {
-        opacity: .55;
-        cursor: not-allowed;
-    }
-
-    .agro-sidebar-link.locked:hover {
-        background: transparent;
-        color: #e5eee3;
-    }
-
     .side-icon {
         width: 23px;
         text-align: center;
@@ -283,7 +259,6 @@
     .agro-submenu a.locked {
         opacity: .4;
         cursor: not-allowed;
-        pointer-events: none;
     }
 
     .stage-check {
@@ -325,13 +300,6 @@
 
     @media(max-width: 900px) {
         .agro-sidebar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 270px;
-            height: 100vh;
-            min-height: 100vh;
-            overflow-y: auto;
             transform: translateX(-100%);
         }
 
@@ -407,14 +375,14 @@
 
             $babAktif = $slugAktif === $bab['slug'];
 
-            $materiSelesai = $progresBab && (bool) $progresBab->materi_selesai;
-            $videoSelesai = $progresBab && (bool) $progresBab->video_selesai;
-            $simulasiSelesai = $progresBab && (bool) $progresBab->simulasi_selesai;
-            $kuisSelesai = $progresBab && (bool) $progresBab->kuis_selesai;
+            $materiSelesai = $progresBab && $progresBab->materi_selesai;
+            $videoSelesai = $progresBab && $progresBab->video_selesai;
+            $simulasiSelesai = $progresBab && $progresBab->simulasi_selesai;
+            $kuisSelesai = $progresBab && $progresBab->kuis_selesai;
 
             $videoTerbuka = (bool) $materiSelesai;
-            $simulasiTerbuka = $videoTerbuka && (bool) $videoSelesai;
-            $latihanTerbuka = $simulasiTerbuka && (bool) $simulasiSelesai;
+            $simulasiTerbuka = (bool) ($materiSelesai && $videoSelesai);
+            $kuisTerbuka = (bool) ($materiSelesai && $videoSelesai && $simulasiSelesai);
         @endphp
 
         <div class="agro-bab">
@@ -445,7 +413,7 @@
                             @endif
                         </a>
                     @else
-                        <a href="javascript:void(0)" class="locked" aria-disabled="true" title="Selesaikan materi terlebih dahulu">
+                        <a href="javascript:void(0)" class="locked">
                             <span>🔒 Video</span>
                         </a>
                     @endif
@@ -458,21 +426,21 @@
                             @endif
                         </a>
                     @else
-                        <a href="javascript:void(0)" class="locked" aria-disabled="true" title="Selesaikan materi dan video terlebih dahulu">
+                        <a href="javascript:void(0)" class="locked">
                             <span>🔒 Simulasi</span>
                         </a>
                     @endif
 
-                    @if($latihanTerbuka)
+                    @if($kuisTerbuka)
                         <a href="{{ route('agroloka.soal.mulai', $bab['nomor']) }}">
-                            <span>✏️ Latihan</span>
+                            <span>✏️ Kuis</span>
                             @if($kuisSelesai)
                                 <span class="stage-check">✓</span>
                             @endif
                         </a>
                     @else
-                        <a href="javascript:void(0)" class="locked" aria-disabled="true" title="Selesaikan materi, video, dan simulasi terlebih dahulu">
-                            <span>🔒 Latihan</span>
+                        <a href="javascript:void(0)" class="locked">
+                            <span>🔒 Kuis</span>
                         </a>
                     @endif
 
@@ -484,21 +452,10 @@
 
     <div class="agro-sidebar-label">LAINNYA</div>
 
-    @if($evaluasiTerbuka)
-        <a href="{{ route('evaluasi.index') }}"
-           class="agro-sidebar-link {{ request()->routeIs('evaluasi.*') ? 'active' : '' }}">
-            <span class="side-icon">📊</span>
-            Evaluasi
-        </a>
-    @else
-        <a href="javascript:void(0)"
-           class="agro-sidebar-link locked"
-           aria-disabled="true"
-           title="Selesaikan materi, video, simulasi, dan latihan pada kelima bab terlebih dahulu">
-            <span class="side-icon">🔒</span>
-            Evaluasi
-        </a>
-    @endif
+    <a href="{{ route('evaluasi.index') }}" class="agro-sidebar-link">
+        <span class="side-icon">📊</span>
+        Evaluasi
+    </a>
 
     <div class="agro-sidebar-bottom">
         <form action="{{ route('keluar') }}" method="POST">
@@ -522,42 +479,6 @@
         sidebar.classList.toggle('open');
         overlay.classList.toggle('show');
     }
-
-    function agroAturTinggiSidebar() {
-        const sidebar = document.getElementById('agroSidebar');
-
-        if (!sidebar || window.innerWidth <= 900) return;
-
-        const tinggiDokumen = Math.max(
-            document.body.scrollHeight,
-            document.documentElement.scrollHeight,
-            document.body.offsetHeight,
-            document.documentElement.offsetHeight
-        );
-
-        sidebar.style.setProperty(
-            '--agro-document-height',
-            tinggiDokumen + 'px'
-        );
-    }
-
-    document.addEventListener('DOMContentLoaded', function () {
-        agroAturTinggiSidebar();
-
-        window.addEventListener('resize', agroAturTinggiSidebar);
-        window.addEventListener('load', agroAturTinggiSidebar);
-
-        if ('ResizeObserver' in window) {
-            const pengamat = new ResizeObserver(function () {
-                agroAturTinggiSidebar();
-            });
-
-            pengamat.observe(document.body);
-        }
-
-        setTimeout(agroAturTinggiSidebar, 300);
-        setTimeout(agroAturTinggiSidebar, 1000);
-    });
 </script>
 
 @endif

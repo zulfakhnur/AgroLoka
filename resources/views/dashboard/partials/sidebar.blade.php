@@ -1,4 +1,3 @@
-
 @php
     $user = auth()->user();
 
@@ -36,12 +35,14 @@
             'nomor' => '05',
             'judul' => 'Pola Pengolahan Tanah',
             'slug' => 'pola-pengolahan-tanah',
-            'simulasi' => 'simulasi.pola-pengolahan',
+            'simulasi' => 'simulasi.rencana-jalur',
         ],
     ];
 
     $progresSemua = $user
-        ? \App\Models\ProgresPembelajaran::where('user_id', $user->id)->get()->keyBy('materi_slug')
+        ? \App\Models\ProgresPembelajaran::where('user_id', $user->id)
+            ->get()
+            ->keyBy('materi_slug')
         : collect();
 
     $slugAktif = request()->route('slug');
@@ -348,7 +349,11 @@
     <strong>🌱 AgroLoka</strong>
 </div>
 
-<div class="agro-sidebar-overlay" id="agroSidebarOverlay" onclick="agroToggleSidebar()"></div>
+<div
+    class="agro-sidebar-overlay"
+    id="agroSidebarOverlay"
+    onclick="agroToggleSidebar()">
+</div>
 
 <aside class="agro-sidebar" id="agroSidebar">
 
@@ -378,7 +383,6 @@
     @foreach($daftarBab as $bab)
         @php
             $progresBab = $progresSemua->get($bab['slug']);
-
             $babAktif = $slugAktif === $bab['slug'];
 
             $materiSelesai = $progresBab && $progresBab->materi_selesai;
