@@ -172,6 +172,52 @@
             transform: translateY(-2px);
         }
 
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 20px 0;
+            color: #929589;
+            font-size: 12px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #E5E2D7;
+        }
+
+        .google-btn {
+            width: 100%;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: 1px solid #DDDCCF;
+            border-radius: 12px;
+            background: #FFFFFF;
+            color: #333333;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .google-btn:hover {
+            background: #F7F7F4;
+            border-color: #B8B8AD;
+            transform: translateY(-2px);
+        }
+
+        .google-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
         .login {
             text-align: center;
             margin-top: 22px;
@@ -317,6 +363,18 @@
                 Daftar Sekarang →
             </button>
         </form>
+
+        <div class="divider">ATAU DAFTAR DENGAN</div>
+
+        <a href="{{ route('google.redirect') }}" class="google-btn">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.01 13.22l7.98 6.19C11.91 13.72 17.4 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.48-4.71 7.18l7.19 5.59c4.2-3.88 6.56-9.6 6.56-17.24z"/>
+                <path fill="#FBBC05" d="M9.99 28.59A14.4 14.4 0 0 1 9.22 24c0-1.59.27-3.12.77-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.55 2.01 10.78l7.98-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.47 0 11.91-2.13 15.88-5.79l-7.19-5.59c-2 1.35-4.56 2.15-8.69 2.15-6.6 0-12.09-4.22-14.01-10.09l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+            Daftar dengan Google
+        </a>
 
         <div class="login">
             Sudah memiliki akun?

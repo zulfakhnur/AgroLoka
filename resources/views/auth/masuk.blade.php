@@ -95,7 +95,7 @@
         }
 
         .form-area {
-            padding: 65px 60px;
+            padding: 55px 60px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -118,11 +118,11 @@
         .description {
             color: #777D70;
             font-size: 14px;
-            margin-bottom: 32px;
+            margin-bottom: 25px;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 17px;
         }
 
         label {
@@ -149,10 +149,19 @@
             box-shadow: 0 0 0 3px rgba(40, 92, 58, .1);
         }
 
-        .error {
-            color: #B33A32;
+        .forgot {
+            display: block;
+            text-align: right;
+            margin-top: -5px;
+            margin-bottom: 18px;
+            color: #285C3A;
             font-size: 12px;
-            margin-top: 7px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .forgot:hover {
+            text-decoration: underline;
         }
 
         .btn {
@@ -167,12 +176,56 @@
             font-weight: 700;
             cursor: pointer;
             transition: .2s;
-            margin-top: 8px;
         }
 
         .btn:hover {
             background: #19452B;
             transform: translateY(-2px);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin: 22px 0;
+            color: #99998C;
+            font-size: 12px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #E4E1D5;
+        }
+
+        .google-btn {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #DDDCCF;
+            border-radius: 12px;
+            background: #FFFFFF;
+            color: #343A35;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: .2s;
+        }
+
+        .google-btn:hover {
+            background: #F7F7F2;
+            border-color: #285C3A;
+        }
+
+        .google-icon {
+            width: 19px;
+            height: 19px;
         }
 
         .register {
@@ -194,7 +247,7 @@
             padding: 12px;
             border-radius: 10px;
             font-size: 13px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         @media (max-width: 760px) {
@@ -238,7 +291,7 @@
             </div>
 
             <div class="visual-footer">
-                © {{ date('Y') }} AgroLoka · Belajar untuk pertanian berkelanjutan.
+                &copy; {{ date('Y') }} AgroLoka &middot; Belajar untuk pertanian berkelanjutan.
             </div>
 
             <div class="plant">🌿</div>
@@ -252,6 +305,12 @@
             @if (session('success'))
                 <div class="alert" style="background:#E5EDDF;color:#285C3A">
                     {{ session('success') }}
+                </div>
+            @endif
+
+            @if (session('status'))
+                <div class="alert" style="background:#E5EDDF;color:#285C3A">
+                    {{ session('status') }}
                 </div>
             @endif
 
@@ -287,8 +346,26 @@
                     >
                 </div>
 
-                <button type="submit" class="btn">Masuk ke AgroLoka →</button>
+                <a href="{{ route('password.request') }}" class="forgot">
+                    Lupa Password?
+                </a>
+
+                <button type="submit" class="btn">
+                    Masuk ke AgroLoka →
+                </button>
             </form>
+
+            <div class="divider">ATAU</div>
+
+            <a href="{{ route('google.redirect') }}" class="google-btn">
+                <svg class="google-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.94 46.98 31.75 46.98 24.55z"/>
+                    <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z"/>
+                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                </svg>
+                Masuk dengan Google
+            </a>
 
             <div class="register">
                 Belum memiliki akun?

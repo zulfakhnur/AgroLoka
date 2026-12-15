@@ -18,6 +18,7 @@ Route::get('/', function () {
 })->name('beranda');
 
 Route::middleware('guest')->group(function () {
+
     Route::get('/daftar', [AuthController::class, 'daftar'])
         ->name('daftar');
 
@@ -29,6 +30,27 @@ Route::middleware('guest')->group(function () {
 
     Route::post('/masuk', [AuthController::class, 'prosesMasuk'])
         ->name('masuk.proses');
+
+    // LOGIN GOOGLE
+    Route::get('/auth/google', [AuthController::class, 'redirectGoogle'])
+        ->name('google.redirect');
+
+    Route::get('/auth/google/callback', [AuthController::class, 'callbackGoogle'])
+        ->name('google.callback');
+
+    // LUPA PASSWORD
+    Route::get('/lupa-password', [AuthController::class, 'lupaPassword'])
+        ->name('password.request');
+
+    Route::post('/lupa-password', [AuthController::class, 'kirimLinkReset'])
+        ->name('password.email');
+
+    // RESET PASSWORD
+    Route::get('/reset-password/{token}', [AuthController::class, 'formResetPassword'])
+        ->name('password.reset');
+
+    Route::post('/reset-password', [AuthController::class, 'resetPassword'])
+        ->name('password.update');
 });
 
 Route::middleware('auth')->group(function () {

@@ -16,6 +16,7 @@ class User extends Authenticatable
         'password',
         'role',
         'jenis_kelamin',
+        'google_id',
     ];
 
     protected $hidden = [
@@ -28,6 +29,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'status_aktif' => 'boolean',
         ];
     }
 
