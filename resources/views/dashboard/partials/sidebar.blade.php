@@ -170,6 +170,14 @@
         background: rgba(255,255,255,.1);
     }
 
+    .sidebar-toggle {
+        display: none;
+    }
+
+    .sidebar-overlay {
+        display: none;
+    }
+
     @media (max-width: 900px) {
         .sidebar {
             position: fixed;
@@ -181,11 +189,46 @@
             overflow-y: auto;
             transform: translateX(-100%);
             transition: transform .3s ease;
-            z-index: 1000;
+            z-index: 1002;
         }
 
         .sidebar.open {
             transform: translateX(0);
+        }
+
+        .sidebar-toggle {
+            display: flex;
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            width: 45px;
+            height: 45px;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            border-radius: 12px;
+            background: #244b32;
+            color: white;
+            font-size: 25px;
+            cursor: pointer;
+            z-index: 1001;
+            box-shadow: 0 3px 10px rgba(0,0,0,.2);
+        }
+
+        .sidebar-overlay {
+            display: block;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.45);
+            opacity: 0;
+            visibility: hidden;
+            transition: .3s ease;
+            z-index: 1001;
+        }
+
+        .sidebar-overlay.show {
+            opacity: 1;
+            visibility: visible;
         }
     }
 
@@ -197,7 +240,16 @@
     }
 </style>
 
-<aside class="sidebar">
+<button type="button" class="sidebar-toggle"
+        id="sidebarGuruToggle"
+        aria-label="Buka menu"
+        aria-expanded="false">
+    ☰
+</button>
+
+<div class="sidebar-overlay" id="sidebarGuruOverlay"></div>
+
+<aside class="sidebar" id="sidebarGuru">
     <div class="brand">
         <div class="brand-icon">🌱</div>
         <div>
@@ -261,39 +313,49 @@
 </aside>
 
 <script>
-    function agroAturTinggiSidebarGuru() {
-        const sidebar = document.querySelector('.sidebar');
+(function () {
+    const sidebar = document.getElementById('sidebarGuru');
+    const toggle = document.getElementById('sidebarGuruToggle');
+    const overlay = document.getElementById('sidebarGuruOverlay');
 
-        if (!sidebar || window.innerWidth <= 900) return;
+    if (!sidebar || !toggle || !overlay) return;
 
-        const tinggiDokumen = Math.max(
-            document.body.scrollHeight,
-            document.documentElement.scrollHeight,
-            document.body.offsetHeight,
-            document.documentElement.offsetHeight
-        );
-
-        sidebar.style.setProperty(
-            '--sidebar-document-height',
-            tinggiDokumen + 'px'
-        );
+    function bukaSidebar() {
+        sidebar.classList.add('open');
+        overlay.classList.add('show');
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.innerHTML = '✕';
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
-        agroAturTinggiSidebarGuru();
+    function tutupSidebar() {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('show');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.innerHTML = '☰';
+    }
 
-        window.addEventListener('load', agroAturTinggiSidebarGuru);
-        window.addEventListener('resize', agroAturTinggiSidebarGuru);
-
-        if ('ResizeObserver' in window) {
-            const pengamat = new ResizeObserver(function () {
-                agroAturTinggiSidebarGuru();
-            });
-
-            pengamat.observe(document.body);
+    toggle.addEventListener('click', function () {
+        if (sidebar.classList.contains('open')) {
+            tutupSidebar();
+        } else {
+            bukaSidebar();
         }
-
-        setTimeout(agroAturTinggiSidebarGuru, 300);
-        setTimeout(agroAturTinggiSidebarGuru, 1000);
     });
+
+    overlay.addEventListener('click', tutupSidebar);
+
+    sidebar.querySelectorAll('.menu a').forEach(function (link) {
+        link.addEventListener('click', function () {
+            if (window.innerWidth <= 900) {
+                tutupSidebar();
+            }
+        });
+    });
+
+    window.addEventListener('resize', function () {
+        if (window.innerWidth > 900) {
+            tutupSidebar();
+        }
+    });
+})();
 </script>
